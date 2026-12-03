@@ -234,7 +234,7 @@ namespace DNPDemo.Interaction
                     _boxSize
                 );
 
-                // ローカルの箱を変換したときの各ワールド軸の半幅は、
+                // ローカルのボックスを変換したときの各ワールド軸の半幅は、
                 // 変換行列の各行の絶対値とローカル半幅の内積になる
                 Matrix4x4 m = transform.localToWorldMatrix;
 
@@ -328,7 +328,7 @@ namespace DNPDemo.Interaction
                 // ------------------------------------------
                 case ZoneShapeType.Capsule:
                 {
-                    // 芯の線分は、元の radius / height から計算する。
+                    // 中心線は、元の radius / height から計算する。
                     // marginを加えた半径では計算しない
                     // （球の半径を足しても線分の長さは変わらない）。
                     float halfSegment = Mathf.Max(

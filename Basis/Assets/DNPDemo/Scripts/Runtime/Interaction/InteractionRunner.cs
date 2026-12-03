@@ -321,7 +321,7 @@ namespace DNPDemo.Interaction
             {
                 if (_reportedMissingTools.Add(step.Id + "/" + _progress.PartIndex))
                 {
-                    Debug.LogWarning($"[DNPDemo] ステップ {step.Id} の部品 {_progress.PartIndex}（{part}）を実行できるツールがありません。運営スキップで進めてください。", this);
+                    Debug.LogWarning($"[DNPDemo] ステップ {step.Id} のパート {_progress.PartIndex}（{part}）を実行できるツールがありません。運営スキップで進めてください。", this);
                 }
             }
             else

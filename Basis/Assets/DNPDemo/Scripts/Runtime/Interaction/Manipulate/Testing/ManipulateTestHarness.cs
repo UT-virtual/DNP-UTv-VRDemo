@@ -108,7 +108,7 @@ namespace DNPDemo.Interaction.Manipulate.Testing
             string label = string.IsNullOrEmpty(setup.Label) ? "（名前なし）" : setup.Label;
             if (setup.Target == null || setup.Part == null)
             {
-                Debug.LogError($"[DNPDemo] 操作のテスト「{label}」: 対象と部品を設定してください。", this);
+                Debug.LogError($"[DNPDemo] 操作のテスト「{label}」: 対象と操作パートを設定してください。", this);
                 return;
             }
             var start = new Pose(setup.Target.position, setup.Target.rotation);

@@ -166,13 +166,13 @@ namespace DNPDemo.Tests
         }
 
         // --------------------------------------------------
-        // カプセルの芯の線分は元の radius / height で決まる
+        // カプセルの中心線は元の radius / height で決まる
         // --------------------------------------------------
 
         [Test]
         public void Capsule_OverlapsSphere_LargeProbe_SegmentNotShrunk()
         {
-            // 半径0.5 / 高さ2 → 芯の線分は y=-0.5..0.5（先端 y=±1）
+            // 半径0.5 / 高さ2 → 中心線は y=-0.5..0.5（先端 y=±1）
             var zone = NewZone(Vector3.one);
             zone.Radius = 0.5f;
             zone.Height = 2f;
