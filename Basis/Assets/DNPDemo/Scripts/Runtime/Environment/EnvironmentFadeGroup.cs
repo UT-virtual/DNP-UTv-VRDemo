@@ -119,7 +119,7 @@ namespace DNPDemo.Environment
                 if (entry.Renderer == null || fade.Length != opaque.Length)
                 {
                     Debug.LogError($"[DNPDemo] {name} のフェード対象 {i} 番の Renderer かマテリアルの数が正しくありません。" +
-                        "DNP Demo/Setup/Build Environment Presets で作り直してください。", this);
+                        "DNP Demo/Setup/Build Environment Presets で再生成してください。", this);
                     fade = opaque;
                 }
                 else

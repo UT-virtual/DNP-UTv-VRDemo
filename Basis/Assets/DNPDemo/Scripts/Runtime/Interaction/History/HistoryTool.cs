@@ -70,7 +70,7 @@ namespace DNPDemo.Interaction.History
             VenusVersion version = statue.Catalog != null ? statue.Catalog.Find(id) : null;
             if (version == null)
             {
-                Debug.LogWarning($"[DNPDemo] 履歴から復元された版「{id}」が比較台の像のカタログにありません。", this);
+                Debug.LogWarning($"[DNPDemo] 履歴から復元されたバージョン「{id}」が比較台の像のカタログにありません。", this);
                 return;
             }
             _restored = version;

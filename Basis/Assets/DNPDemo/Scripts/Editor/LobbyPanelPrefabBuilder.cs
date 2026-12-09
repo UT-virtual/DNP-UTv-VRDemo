@@ -34,7 +34,7 @@ namespace DNPDemo.Editor
         {
             if (File.Exists(PrefabPath))
             {
-                EditorUtility.DisplayDialog("DNP Demo", $"{PrefabPath} は既にあります。作り直す場合は先に削除してください。", "OK");
+                EditorUtility.DisplayDialog("DNP Demo", $"{PrefabPath} は既にあります。再生成する場合は先に削除してください。", "OK");
                 return;
             }
             GameObject prefab = CreatePrefabIfMissing(PrefabPath, "LobbyPanel", Build);

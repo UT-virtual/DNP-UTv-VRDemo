@@ -40,14 +40,14 @@ namespace DNPDemo.Venus
             var problems = new List<string>();
             if (_versions.Count == 0)
             {
-                problems.Add("版がありません。");
+                problems.Add("バージョンがありません。");
             }
             var ids = new HashSet<string>();
             var seen = new HashSet<VenusVersion>();
             for (int i = 0; i < _versions.Count; i++)
             {
                 VenusVersion version = _versions[i];
-                string label = $"版 {i}";
+                string label = $"バージョン {i}";
                 if (version == null)
                 {
                     problems.Add($"{label} が未設定です。");
@@ -77,7 +77,7 @@ namespace DNPDemo.Venus
                 // The parent has to be reached first; this also rules out a version being its own ancestor.
                 if (version.Parent != null && (version.Parent == version || !seen.Contains(version.Parent)))
                 {
-                    problems.Add($"{label}（{version.name}）の派生元（{version.Parent.name}）が、カタログでこの版より前にありません。");
+                    problems.Add($"{label}（{version.name}）の派生元（{version.Parent.name}）が、カタログでこのバージョンより前にありません。");
                 }
             }
             return problems;

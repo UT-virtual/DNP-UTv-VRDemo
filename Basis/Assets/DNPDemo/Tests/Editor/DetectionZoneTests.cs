@@ -94,7 +94,7 @@ namespace DNPDemo.Tests
         [Test]
         public void Capsule_ContainsPoint_HemisphereEnd()
         {
-            // 半径0.5 / 高さ2 → 芯は y=-0.5..0.5、端の球中心は (0,±0.5,0)
+            // 半径0.5 / 高さ2 → 中心線は y=-0.5..0.5、端の球中心は (0,±0.5,0)
             var zone = NewCapsule(0.5f, 2f);
 
             Assert.IsTrue(zone.ContainsPoint(new Vector3(0f, 0.9f, 0f)));
@@ -275,7 +275,7 @@ namespace DNPDemo.Tests
         [Test]
         public void Capsule_OverlapsSphere_EndPoint_ExactTouch()
         {
-            // 半径0.5 / 高さ2 → 芯は y=-0.5..0.5、先端は y=±1
+            // 半径0.5 / 高さ2 → 中心線は y=-0.5..0.5、先端は y=±1
             var zone = NewCapsule(0.5f, 2f);
 
             Assert.IsTrue(zone.OverlapsSphere(new Vector3(0f, 1.5f, 0f), 0.5f));

@@ -107,7 +107,7 @@ namespace DNPDemo.Editor
         public static void ResetAllFromMenu()
         {
             if (!EditorUtility.DisplayDialog("Reset Effect Materials",
-                    "選択範囲・ストローク・ゴースト・版の切り替えのマテリアルを、既定のシェーダーと値に戻します。手で調整した値は上書きされます。", "戻す", "やめる"))
+                    "選択範囲・ストローク・ゴースト・バージョンの切り替えのマテリアルを、既定のシェーダーと値に戻します。手で調整した値は上書きされます。", "戻す", "やめる"))
             {
                 return;
             }
