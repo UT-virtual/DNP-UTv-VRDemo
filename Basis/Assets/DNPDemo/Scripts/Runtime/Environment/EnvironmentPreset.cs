@@ -128,6 +128,17 @@ namespace DNPDemo.Environment
         /// eye range inside the sphere.
         /// </summary>
         public bool IsValid => CaptureHeight > 0f && Radius > CaptureHeight && EyeRange > 0f && EyeRange < Radius;
+
+        /// <summary>
+        /// The settings in the sky shader's packing (_GroundA/B and _GroundShapeA/B in EnvironmentPanorama.cginc): the floor
+        /// point and the camera height in <paramref name="ground"/>, where a height of 0 turns the projection off, and the
+        /// radius and the eye range in <paramref name="shape"/>.
+        /// </summary>
+        public void GetShaderVectors(out Vector4 ground, out Vector4 shape)
+        {
+            ground = new Vector4(Origin.x, Origin.y, Origin.z, Enabled ? CaptureHeight : 0f);
+            shape = Enabled ? new Vector4(Radius, EyeRange, 0f, 0f) : new Vector4(1f, 0f, 0f, 0f);
+        }
     }
 
     [CreateAssetMenu(menuName = "DNP Demo/Environment Preset", fileName = "EnvironmentPreset")]
@@ -206,11 +217,11 @@ namespace DNPDemo.Environment
             DistanceFogSettings distanceFog = default,
             GroundProjectionSettings groundProjection = default)
         {
-            _groundProjection = groundProjection;
             _displayName = displayName;
             _panorama = panorama;
             _exposure = exposure;
             _rotation = rotation;
+            _groundProjection = groundProjection;
             _exhibitionRoomVisible = exhibitionRoomVisible;
             _directionalLight = directionalLight;
             _spotLight = spotLight;

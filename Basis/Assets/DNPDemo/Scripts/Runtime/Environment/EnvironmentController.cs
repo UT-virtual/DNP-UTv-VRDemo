@@ -571,15 +571,13 @@ namespace DNPDemo.Environment
         }
 
         /// <summary>
-        /// Writes a ground projection in the sky shader's packing: the floor point and the camera height in one vector, where
-        /// a height of 0 turns the projection off, and the radius and the eye range in another.
+        /// Writes a ground projection to one side of the sky (see <see cref="GroundProjectionSettings.GetShaderVectors"/>).
         /// </summary>
-        void SetGround(int groundId, int shapeId, GroundProjectionSettings ground)
+        void SetGround(int groundId, int shapeId, GroundProjectionSettings settings)
         {
-            Vector3 origin = ground.Origin;
-            float height = ground.Enabled ? ground.CaptureHeight : 0f;
-            _skyboxMaterial.SetVector(groundId, new Vector4(origin.x, origin.y, origin.z, height));
-            _skyboxMaterial.SetVector(shapeId, ground.Enabled ? new Vector4(ground.Radius, ground.EyeRange, 0f, 0f) : new Vector4(1f, 0f, 0f, 0f));
+            settings.GetShaderVectors(out Vector4 ground, out Vector4 shape);
+            _skyboxMaterial.SetVector(groundId, ground);
+            _skyboxMaterial.SetVector(shapeId, shape);
         }
 
         RuntimeState CaptureCurrentState()

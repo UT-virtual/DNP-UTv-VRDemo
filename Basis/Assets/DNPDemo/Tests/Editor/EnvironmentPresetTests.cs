@@ -176,10 +176,9 @@ namespace DNPDemo.Tests
             sky.SetFloat("_ExposureB", _temple.Exposure);
             sky.SetFloat("_RotationA", _temple.Rotation);
             sky.SetFloat("_RotationB", _temple.Rotation);
-            var packed = new Vector4(ground.Origin.x, ground.Origin.y, ground.Origin.z, ground.Enabled ? ground.CaptureHeight : 0f);
+            ground.GetShaderVectors(out Vector4 packed, out Vector4 shape);
             sky.SetVector("_GroundA", packed);
             sky.SetVector("_GroundB", packed);
-            var shape = ground.Enabled ? new Vector4(ground.Radius, ground.EyeRange, 0f, 0f) : new Vector4(1f, 0f, 0f, 0f);
             sky.SetVector("_GroundShapeA", shape);
             sky.SetVector("_GroundShapeB", shape);
             return sky;
@@ -191,18 +190,17 @@ namespace DNPDemo.Tests
         public void SkyCarriesEachPresetsGroundProjectionAndTheSnapshotKeepsTheOutgoingOne()
         {
             EnvironmentFixture fixture = CreateFixture();
-            GroundProjectionSettings temple = _temple.GroundProjection;
-            var templeGround = new Vector4(temple.Origin.x, temple.Origin.y, temple.Origin.z, temple.CaptureHeight);
+            _temple.GroundProjection.GetShaderVectors(out Vector4 templeGround, out Vector4 templeShape);
 
             fixture.Controller.ApplyInstant(_temple);
             Material sky = RenderSettings.skybox;
             Assert.AreEqual(templeGround, sky.GetVector("_GroundA"));
             Assert.AreEqual(templeGround, sky.GetVector("_GroundB"));
-            Assert.AreEqual(new Vector4(temple.Radius, temple.EyeRange, 0f, 0f), sky.GetVector("_GroundShapeA"));
+            Assert.AreEqual(templeShape, sky.GetVector("_GroundShapeA"));
 
             fixture.Controller.TransitionTo(_exhibition, 2f);
             Assert.AreEqual(templeGround, sky.GetVector("_GroundA"), "The snapshot of the temple keeps its floor in place.");
-            Assert.AreEqual(new Vector4(temple.Radius, temple.EyeRange, 0f, 0f), sky.GetVector("_GroundShapeA"));
+            Assert.AreEqual(templeShape, sky.GetVector("_GroundShapeA"));
             Assert.AreEqual(0f, sky.GetVector("_GroundB").w, "The exhibition is not projected.");
 
             fixture.Controller.AdvanceTransition(1.5f);
