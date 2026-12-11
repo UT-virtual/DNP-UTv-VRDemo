@@ -100,6 +100,36 @@ namespace DNPDemo.Environment
         [Min(0f)] public float EndDistance;
     }
 
+    /// <summary>
+    /// Puts the panorama's floor on the scene's floor. The panorama is taken as seen from a camera CaptureHeight above
+    /// Origin. A view ray that reaches the horizontal plane through Origin before the sphere of Radius around that camera
+    /// shows the panorama's floor at the point it hits; the rest of the surroundings sit on the sphere. Seen from the
+    /// camera's position the sky looks as without projection; elsewhere the floor stays in place as the player moves.
+    /// Beyond EyeRange from the camera the eye counts as being at the edge of that range: the floor then slides with the
+    /// player, but the sphere, which would look like a bubble from outside, is never seen from outside.
+    /// Off leaves the panorama infinitely far away.
+    /// </summary>
+    [Serializable]
+    public struct GroundProjectionSettings
+    {
+        public bool Enabled;
+        [Tooltip("The point on the floor below the panorama's camera, in world space. The panorama's floor is put at its height.")]
+        public Vector3 Origin;
+        [Tooltip("Height of the panorama's camera above its floor, in metres. Too low makes the floor look smaller and nearer.")]
+        [Min(0f)] public float CaptureHeight;
+        [Tooltip("Distance from the panorama's camera to its walls and distant view, in metres. Must exceed the capture height.")]
+        [Min(0f)] public float Radius;
+        [Tooltip("Horizontal distance from the panorama's camera within which the view follows the eye, in metres. Further out " +
+            "the sky is drawn as from the edge of this range, so it never shows the sphere from outside. Must be below the radius.")]
+        [Min(0f)] public float EyeRange;
+
+        /// <summary>
+        /// Whether the settings describe a projection the sky can draw: a camera above the floor, inside the sphere, and an
+        /// eye range inside the sphere.
+        /// </summary>
+        public bool IsValid => CaptureHeight > 0f && Radius > CaptureHeight && EyeRange > 0f && EyeRange < Radius;
+    }
+
     [CreateAssetMenu(menuName = "DNP Demo/Environment Preset", fileName = "EnvironmentPreset")]
     public sealed class EnvironmentPreset : ScriptableObject
     {
@@ -108,6 +138,8 @@ namespace DNPDemo.Environment
         [SerializeField] Texture2D _panorama;
         [SerializeField] float _exposure;
         [SerializeField] float _rotation;
+        [Tooltip("Puts the panorama's floor on the scene's floor instead of at infinity.")]
+        [SerializeField] GroundProjectionSettings _groundProjection;
         [SerializeField] bool _exhibitionRoomVisible;
         [SerializeField] DirectionalLightSettings _directionalLight;
         [SerializeField] SpotLightSettings _spotLight;
@@ -126,6 +158,7 @@ namespace DNPDemo.Environment
         public Texture2D Panorama => _panorama;
         public float Exposure => _exposure;
         public float Rotation => _rotation;
+        public GroundProjectionSettings GroundProjection => _groundProjection;
         public bool ExhibitionRoomVisible => _exhibitionRoomVisible;
         public DirectionalLightSettings DirectionalLight => _directionalLight;
         public SpotLightSettings SpotLight => _spotLight;
@@ -170,8 +203,10 @@ namespace DNPDemo.Environment
             AmbientSettings ambient,
             ReflectionSettings reflection,
             ShadowQualitySettings shadowQuality,
-            DistanceFogSettings distanceFog = default)
+            DistanceFogSettings distanceFog = default,
+            GroundProjectionSettings groundProjection = default)
         {
+            _groundProjection = groundProjection;
             _displayName = displayName;
             _panorama = panorama;
             _exposure = exposure;

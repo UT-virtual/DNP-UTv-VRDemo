@@ -24,6 +24,10 @@ namespace DNPDemo.Environment
         static readonly int ExposureBId = Shader.PropertyToID("_ExposureB");
         static readonly int RotationAId = Shader.PropertyToID("_RotationA");
         static readonly int RotationBId = Shader.PropertyToID("_RotationB");
+        static readonly int GroundAId = Shader.PropertyToID("_GroundA");
+        static readonly int GroundBId = Shader.PropertyToID("_GroundB");
+        static readonly int GroundShapeAId = Shader.PropertyToID("_GroundShapeA");
+        static readonly int GroundShapeBId = Shader.PropertyToID("_GroundShapeB");
 
         [SerializeField] EnvironmentPreset _baselinePreset;
         [SerializeField] Light _directionalLight;
@@ -277,6 +281,8 @@ namespace DNPDemo.Environment
         RenderTexture _skySnapshotA;
         RenderTexture _skySnapshotB;
         RenderTexture _activeSkySnapshot;
+        Vector4 _snapshotGround;
+        Vector4 _snapshotGroundShape = new(1f, 0f, 0f, 0f);
         Material _originalSkybox;
         RuntimeState _originalState;
         Func<UniversalRenderPipelineAsset> _pipelineAssetProvider = PipelineAssets.Active;
@@ -519,6 +525,11 @@ namespace DNPDemo.Environment
             }
             // The snapshot shader samples the same properties as the sky, so it bakes exactly what the sky shows.
             _snapshotMaterial.CopyPropertiesFromMaterial(_skyboxMaterial);
+            // A snapshot holds one ground projection. It takes the one of the panorama that dominates the blend, which is
+            // exact for a transition that starts from a settled sky; a retarget mid-way moves the fainter floor slightly.
+            bool targetDominates = _skyboxMaterial.GetFloat(BlendId) >= 0.5f;
+            _snapshotGround = _skyboxMaterial.GetVector(targetDominates ? GroundBId : GroundAId);
+            _snapshotGroundShape = _skyboxMaterial.GetVector(targetDominates ? GroundShapeBId : GroundShapeAId);
             // Blit leaves its destination as the active render texture; put the previous one back so the snapshot is not
             // still active when it is released at the end of the transition.
             RenderTexture previousActive = RenderTexture.active;
@@ -529,7 +540,8 @@ namespace DNPDemo.Environment
 
         /// <summary>
         /// The snapshot already has the outgoing exposure and rotation baked in, so it is drawn as is. The target panorama
-        /// uses its own exposure and rotation from the first frame; only the blend factor animates.
+        /// uses its own exposure and rotation from the first frame; only the blend factor animates. The snapshot is projected
+        /// onto the floor as the panorama it was taken from was (see <see cref="CaptureCurrentSky"/>).
         /// </summary>
         void ConfigureSkyTransition(EnvironmentPreset preset)
         {
@@ -540,6 +552,9 @@ namespace DNPDemo.Environment
             _skyboxMaterial.SetFloat(ExposureBId, preset.Exposure);
             _skyboxMaterial.SetFloat(RotationAId, 0f);
             _skyboxMaterial.SetFloat(RotationBId, preset.Rotation);
+            _skyboxMaterial.SetVector(GroundAId, _snapshotGround);
+            _skyboxMaterial.SetVector(GroundShapeAId, _snapshotGroundShape);
+            SetGround(GroundBId, GroundShapeBId, preset.GroundProjection);
         }
 
         void SetSkyboxPreset(EnvironmentPreset preset)
@@ -551,6 +566,20 @@ namespace DNPDemo.Environment
             _skyboxMaterial.SetFloat(ExposureBId, preset.Exposure);
             _skyboxMaterial.SetFloat(RotationAId, preset.Rotation);
             _skyboxMaterial.SetFloat(RotationBId, preset.Rotation);
+            SetGround(GroundAId, GroundShapeAId, preset.GroundProjection);
+            SetGround(GroundBId, GroundShapeBId, preset.GroundProjection);
+        }
+
+        /// <summary>
+        /// Writes a ground projection in the sky shader's packing: the floor point and the camera height in one vector, where
+        /// a height of 0 turns the projection off, and the radius and the eye range in another.
+        /// </summary>
+        void SetGround(int groundId, int shapeId, GroundProjectionSettings ground)
+        {
+            Vector3 origin = ground.Origin;
+            float height = ground.Enabled ? ground.CaptureHeight : 0f;
+            _skyboxMaterial.SetVector(groundId, new Vector4(origin.x, origin.y, origin.z, height));
+            _skyboxMaterial.SetVector(shapeId, ground.Enabled ? new Vector4(ground.Radius, ground.EyeRange, 0f, 0f) : new Vector4(1f, 0f, 0f, 0f));
         }
 
         RuntimeState CaptureCurrentState()
@@ -741,6 +770,14 @@ namespace DNPDemo.Environment
             if (preset.Panorama == null)
             {
                 Debug.LogError($"[DNPDemo] Environment preset '{preset.name}' has no panorama texture.", preset);
+                return false;
+            }
+            if (preset.GroundProjection.Enabled && !preset.GroundProjection.IsValid)
+            {
+                Debug.LogError($"[DNPDemo] Environment preset '{preset.name}' projects its floor with a capture height of " +
+                    $"{preset.GroundProjection.CaptureHeight} m, a radius of {preset.GroundProjection.Radius} m and an eye range of " +
+                    $"{preset.GroundProjection.EyeRange} m; the height and the eye range must be above 0, and the radius larger " +
+                    "than both.", preset);
                 return false;
             }
             if (preset.Reflection.Cubemap == null)
