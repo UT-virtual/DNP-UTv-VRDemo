@@ -43,7 +43,7 @@ namespace DNPDemo.Venus
             Stop();
             if (!Curve.IsValid || _glow == null)
             {
-                Debug.LogWarning("[DNPDemo] GuideSnapEffect: カーブの端点か線が設定されていないため、演出を省きます。", this);
+                Debug.LogWarning("[DNPDemo] GuideSnapEffect: カーブの端点か線が設定されていないため、演出を省略します。", this);
                 return;
             }
             if (_baseWidth < 0f)

@@ -36,7 +36,7 @@ namespace DNPDemo.Tests
             font.HasCharacters(characters, out List<char> missing);
 
             Assert.IsEmpty(missing,
-                $"{FontAssetPath} に文字セットの文字がありません（{new string(missing.ToArray())}）。SDF を作り直してください。");
+                $"{FontAssetPath} に文字セットの文字がありません（{new string(missing.ToArray())}）。SDF を再生成してください。");
         }
 
         [Test]
@@ -152,7 +152,7 @@ namespace DNPDemo.Tests
                     }
                 }
             }
-            Assert.IsEmpty(missing, $"文字セットにない文字があります（{string.Concat(missing)}）。文字セットに加えて SDF を作り直してください。");
+            Assert.IsEmpty(missing, $"文字セットにない文字があります（{string.Concat(missing)}）。文字セットに加えて SDF を再生成してください。");
         }
     }
 }

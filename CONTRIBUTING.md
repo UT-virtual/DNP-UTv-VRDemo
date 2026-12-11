@@ -77,7 +77,7 @@
 
 ## 起動時のダイアログの確認
 
-Basis を更新したときや、権限を使う機能を足したときは、新規インストールした Quest で、起動からロビーまでに体験者が操作するダイアログが出ないことを確かめてください。
+Basis を更新したときや、権限を使う機能を追加したときは、新規インストールした Quest で、起動からロビーまでに体験者が操作するダイアログが出ないことを確認してください。
 
 Development Build の APK では、`DialogProbe`（`Basis/Assets/DNPDemo/Scripts/Runtime/Diagnostics/`）が、Basis のパネルの開閉、通知一覧に回されたポップアップ、フォーカスの出入り、権限の状態をログに出します。Android の権限ダイアログは Unity からは見えないので、フォーカスを失った時刻と、権限の状態の変化から読み取ります。
 
@@ -125,11 +125,11 @@ PowerShell で、リポジトリのルートから実行します。
 | Scholars | `Scholars.prefab` | 学者 A・B。どちらも `Scholars/Scholar.prefab` のバリアント |
 | DemoSystems | `DemoSystems.prefab` | 接続、ロール、スポーン、ロビーパネル、シナリオ（`Scenario`） |
 
-神殿の背景は、環境プリセット（`Data/Environment/EnvironmentPreset_Temple.asset`）のパノラマとライトで表示していて、`Env_Temple` は使っていません。`Env_Temple.prefab` は今は中身のない置き場で、シーンでは非表示のままです。神殿の柱などの立体物を足すときはこのプレハブに置き、キー（`ScenarioObjectBinding`）を付けて、結びのステップ（`closing`）の `SetObjectActiveCue` で表示してください。`EnvironmentController` は `Env_Temple` を操作しないので、表示の切り替えはシナリオのデータで行います。
+神殿の背景は、環境プリセット（`Data/Environment/EnvironmentPreset_Temple.asset`）のパノラマとライトで表示していて、`Env_Temple` は使っていません。`Env_Temple.prefab` は今は中身のないプレースホルダーで、シーンでは非表示のままです。神殿の柱などの立体物を追加するときはこのプレハブに置き、キー（`ScenarioObjectBinding`）を付けて、結びのステップ（`closing`）の `SetObjectActiveCue` で表示してください。`EnvironmentController` は `Env_Temple` を操作しないので、表示の切り替えはシナリオのデータで行います。
 
 - シナリオのデータ（`Data/ScenarioData.asset`）はシーンのオブジェクトを直接参照できません。キューから操作したいオブジェクトには `ScenarioObjectBinding`（キー）を、台詞を話すオブジェクトには `ScenarioSpeakerBinding`（話者、音声、字幕）を、そのオブジェクトのプレハブに付けてください。ScenarioStage が起動時にシーンから集めます。
 - データが使う話者とキーがシーンにそろっているか、重複がないかは、Editor テスト `ScenarioSceneBindingTests` で確認できます。
-- プレハブを新しく足すときだけ、シーンの編集が必要です。
+- プレハブを新しく追加するときだけ、シーンの編集が必要です。
 
 ## シーンの編集
 
@@ -165,9 +165,9 @@ git mergetool --tool=unityyamlmerge -- <衝突したファイル>
 - `Art/` は、機能ごとのフォルダに分けてから、種類（Models、Materials、Textures）で分けます。機能のフォルダには `ExhibitionRoom`（展示室）、`Venus`（像と台座）、`Scholars`（学者）などがあります。新しい機能の素材は、同じ形でフォルダを作って置いてください。
 - 複数の機能で使う素材は `Art/Common/` に置きます。
 - Blender のファイル（`.blend`）は、Unity に読み込ませないよう、名前が `~` で終わるフォルダ（例: `Art/Venus/Models/Source~/`）に置きます。Unity は `.blend` を Blender 経由で読み込むため、Blender が入っていない PC ではインポートエラーになります。Unity に読み込ませるモデルは FBX で書き出してください。
-- VRM のファイル（`.vrm`）も、`~` で終わるフォルダ（例: `Art/Assistants/Source~/`）に置きます。UniVRM は `.vrm` がインポートされるたびに同じフォルダの `<名前>.prefab` を作り直すので、`Assets` 以下に置いたままだと、clone した PC で開いたときにプレハブへ加えた Basis の設定が消えます。コミットするのは生成されたプレハブとアセットです。VRM を差し替えるときは、`.vrm` を一時的にプレハブと同じフォルダへコピーしてプレハブを作り直し、ルートに `BasisAvatar` を付けて設定し、VRM のコンポーネント（`VRMSpringBone`、`VRMBlendShapeProxy` など）を外してから、`.vrm` を `Source~/` に戻します。VRM のコンポーネントは Basis が読み込むときに消してしまうためです。設定漏れは Editor テスト `AssistantAvatarPrefabTests` が検出します。
-- 学者A・B の VRM（`Art/Scholars/Source~/ScholarA.vrm`、`ScholarB.vrm`）は、手作業ではなくメニューで取り込みます。差し替えたら「DNP Demo/Create/Scholar Avatars/1. Import VRM Models」を実行し、コンソールに両方の Import complete が出てから「2. Build Scholar Prefabs」を実行します。2 は VRM のコンポーネントを外して待機アニメーションを付け、待機ポーズの足裏を床に合わせ、各メッシュの Bounds を待機ポーズの頂点に合わせ直し（ずれていると、近づいたときに顔や髪が消えます）、音源を口、字幕を頭の上に移し、uLipSync の母音（A/I/U/E/O）を顔の `Fcl_MTH_*` につなぎます。UniVRM はインポートのたびにモデルのプレハブを作り直すので、1 のあとは必ず 2 も実行してください。ずれや設定漏れは Editor テスト `ScholarAvatarPrefabTests` が検出します。
-- UI の日本語フォント（`UI/Fonts/NotoSansJP-Regular SDF.asset`）は、文字セット `UI/Fonts/JapaneseCharacterSet-3353.txt` から作った静的な SDF です。セットにない文字は □ で表示されます。UI や台詞に新しい文字や記号を使うときは、文字セットに加えてから SDF を作り直してください（フォントアセットを選び、インスペクターの Update Atlas Texture → Generate Font Atlas → Save）。作り直し忘れは Editor テスト `UiFontTests` が検出します。作成設定の Get Font Features（`includeFontFeatures`）はオフにしています。この SDF ではカーニングが元のフォントの約 12 倍の値で取り込まれ、「Ver」の V と e が重なるためです。
+- VRM のファイル（`.vrm`）も、`~` で終わるフォルダ（例: `Art/Assistants/Source~/`）に置きます。UniVRM は `.vrm` がインポートされるたびに同じフォルダの `<名前>.prefab` を再生成するので、`Assets` 以下に置いたままだと、clone した PC で開いたときにプレハブへ加えた Basis の設定が消えます。コミットするのは生成されたプレハブとアセットです。VRM を差し替えるときは、`.vrm` を一時的にプレハブと同じフォルダへコピーしてプレハブを再生成し、ルートに `BasisAvatar` を付けて設定し、VRM のコンポーネント（`VRMSpringBone`、`VRMBlendShapeProxy` など）を外してから、`.vrm` を `Source~/` に戻します。VRM のコンポーネントは Basis が読み込むときに消してしまうためです。設定漏れは Editor テスト `AssistantAvatarPrefabTests` が検出します。
+- 学者A・B の VRM（`Art/Scholars/Source~/ScholarA.vrm`、`ScholarB.vrm`）は、手作業ではなくメニューで取り込みます。差し替えたら「DNP Demo/Create/Scholar Avatars/1. Import VRM Models」を実行し、コンソールに両方の Import complete が出てから「2. Build Scholar Prefabs」を実行します。2 は VRM のコンポーネントを外して待機アニメーションを付け、待機ポーズの足裏を床に合わせ、各メッシュの Bounds を待機ポーズの頂点に合わせ直し（ずれていると、近づいたときに顔や髪が消えます）、音源を口、字幕を頭の上に移し、uLipSync の母音（A/I/U/E/O）を顔の `Fcl_MTH_*` につなぎます。UniVRM はインポートのたびにモデルのプレハブを再生成するので、1 のあとは必ず 2 も実行してください。ずれや設定漏れは Editor テスト `ScholarAvatarPrefabTests` が検出します。
+- UI の日本語フォント（`UI/Fonts/NotoSansJP-Regular SDF.asset`）は、文字セット `UI/Fonts/JapaneseCharacterSet-3353.txt` から作った静的な SDF です。セットにない文字は □ で表示されます。UI や台詞に新しい文字や記号を使うときは、文字セットに加えてから SDF を再生成してください（フォントアセットを選び、インスペクターの Update Atlas Texture → Generate Font Atlas → Save）。再生成忘れは Editor テスト `UiFontTests` が検出します。作成設定の Get Font Features（`includeFontFeatures`）はオフにしています。この SDF ではカーニングが元のフォントの約 12 倍の値で取り込まれ、「Ver」の V と e が重なるためです。
 - Unity が自動で書き換えただけのファイルはコミットしません。例: Basis のフォントアセット（`Poppins-Regular SDF NamePlate.asset` など）、`ProjectSettings/QualitySettings.asset`、`UniversalRenderPipelineGlobalSettings.asset`、`AddressableAssetSettings.asset`。設定を意図して変えた場合だけコミットします。
 - `.meta` ファイルは Unity に生成させます。手で作らないでください。アセットを移動するときは、Unity のプロジェクトウィンドウで移動するか、`.meta` ごと移動してください（GUID が保たれ、参照が切れません）。
 - SE の mp3（`Audio/SE/`）はリポジトリに含めず、`.meta` だけを管理します。素材の利用規約で再配布が禁止されているためです。配置手順は [README.md](README.md#効果音seの配置) にあります。
@@ -179,7 +179,7 @@ git mergetool --tool=unityyamlmerge -- <衝突したファイル>
 `Basis/Assets/DNPDemo/` 以下のバイナリ（3D モデル、画像、音声、動画、フォント、ライトマップなど）は Git LFS で管理します。対象の拡張子は [.gitattributes](.gitattributes) にあります。
 
 - セットアップを済ませていれば、普段どおり `git add` するだけで LFS に入ります。`git lfs ls-files` で、LFS に入ったファイルを確認できます。
-- LFS を通さずにコミットされたバイナリがあると、PR の LFS Check が失敗します。その場合は、次のコマンドで LFS に入れ直してコミットしてください。
+- LFS を通さずにコミットされたバイナリがあると、PR の LFS Check が失敗します。その場合は、次のコマンドで LFS に再登録してコミットしてください。
 
   ```sh
   git add --renormalize Basis/Assets/DNPDemo

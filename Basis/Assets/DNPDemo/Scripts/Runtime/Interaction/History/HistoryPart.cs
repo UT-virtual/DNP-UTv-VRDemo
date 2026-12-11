@@ -44,15 +44,15 @@ namespace DNPDemo.Interaction.History
         {
             if (TargetVersion == null)
             {
-                problems.Add("履歴から復元する版が未設定です。");
+                problems.Add("履歴から復元するバージョンが未設定です。");
             }
             if (string.IsNullOrWhiteSpace(ComparisonStatueKey))
             {
-                problems.Add("復元した版を表示する像のキーが空です。");
+                problems.Add("復元したバージョンを表示する像のキーが空です。");
             }
         }
 
         public override string ToString() =>
-            $"履歴（{(TargetVersion != null ? TargetVersion.ToString() : "版が未設定")} を復元）{Instruction}";
+            $"履歴（{(TargetVersion != null ? TargetVersion.ToString() : "バージョンが未設定")} を復元）{Instruction}";
     }
 }

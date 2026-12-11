@@ -83,7 +83,7 @@ namespace DNPDemo.Editor
                 }
                 if (!hasBounds)
                 {
-                    Debug.LogWarning("[DNPDemo] サムネイルを作れる版のモデルがありません。");
+                    Debug.LogWarning("[DNPDemo] サムネイルを作れるバージョンのモデルがありません。");
                     return;
                 }
 
@@ -118,7 +118,7 @@ namespace DNPDemo.Editor
                 EditorUtility.SetDirty(version);
             }
             AssetDatabase.SaveAssets();
-            Debug.Log($"[DNPDemo] {rendered.Count} 版のサムネイルを {Folder} に作成しました。");
+            Debug.Log($"[DNPDemo] {rendered.Count} バージョン分のサムネイルを {Folder} に作成しました。");
         }
 
         /// <summary>An orthographic camera along <see cref="ViewRotation"/> that just holds <paramref name="bounds"/>.</summary>

@@ -116,7 +116,7 @@ namespace DNPDemo.Interaction.Hint
                 _zoneView.Show(_volumes);
             }
             _visible = true;
-            Debug.Log($"[DNPDemo] ステップ {_session.Step?.Id} の部品 {_session.PartIndex} のヒントを表示します（ゾーン {_volumes.Count} 個）。", this);
+            Debug.Log($"[DNPDemo] ステップ {_session.Step?.Id} のパート {_session.PartIndex} のヒントを表示します（ゾーン {_volumes.Count} 個）。", this);
             Changed?.Invoke();
         }
 

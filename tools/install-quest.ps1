@@ -1,9 +1,9 @@
-﻿<#
+<#
 .SYNOPSIS
   USB でつないだすべての Quest に APK をインストールし、マイクの権限を許可する。
 
 .DESCRIPTION
-  署名が違うアプリ（別の PC でビルドしたもの）が入っているときは、アンインストールしてから入れ直す。
+  署名が違うアプリ（別の PC でビルドしたもの）が入っているときは、アンインストールしてから再インストールする。
   終了コード: 0 = すべて成功、1 = 失敗あり、2 = インストールできる Quest がない。
   Unity のメニュー DNP Demo > Build > Release APK からも、ビルドの後に呼ばれる（DemoQuestInstaller）。
 
@@ -46,7 +46,7 @@ foreach ($serial in $serials) {
     $output = (adb -s $serial install -r $apk 2>&1 | Out-String)
 
     if ($output -match 'INSTALL_FAILED_UPDATE_INCOMPATIBLE') {
-        Write-Host "[$serial] 入っているアプリと署名が違うため、アンインストールしてから入れ直します。" -ForegroundColor Yellow
+        Write-Host "[$serial] 入っているアプリと署名が違うため、アンインストールしてから再インストールします。" -ForegroundColor Yellow
         adb -s $serial uninstall $package | Out-Null
         $output = (adb -s $serial install $apk 2>&1 | Out-String)
     }

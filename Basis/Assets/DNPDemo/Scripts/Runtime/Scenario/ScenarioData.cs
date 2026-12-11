@@ -97,23 +97,23 @@ namespace DNPDemo.Scenario
                     }
                     if (partCount == 0)
                     {
-                        problems.Add($"{label}（{step.Id}）は操作待ちですが、操作の部品がありません。");
+                        problems.Add($"{label}（{step.Id}）は操作待ちですが、操作パートがありません。");
                     }
                     else if (partCount > InteractionMessage.MaxPartCount)
                     {
-                        problems.Add($"{label}（{step.Id}）の操作の部品が上限（{InteractionMessage.MaxPartCount}）を超えています。");
+                        problems.Add($"{label}（{step.Id}）の操作パートが上限（{InteractionMessage.MaxPartCount}）を超えています。");
                     }
                 }
                 else if (partCount > 0)
                 {
-                    problems.Add($"{label}（{step.Id}）は操作待ちではないのに、操作の部品があります。");
+                    problems.Add($"{label}（{step.Id}）は操作待ちではないのに、操作パートがあります。");
                 }
                 for (int p = 0; p < partCount; p++)
                 {
                     InteractionPart part = step.Interaction[p];
                     if (part == null)
                     {
-                        problems.Add($"{label}（{step.Id}）の操作の部品 {p} の種類が未設定です。");
+                        problems.Add($"{label}（{step.Id}）の操作パート {p} の種類が未設定です。");
                         continue;
                     }
                     itemProblems.Clear();
@@ -121,7 +121,7 @@ namespace DNPDemo.Scenario
                     part.Hint?.Validate(itemProblems);
                     foreach (string problem in itemProblems)
                     {
-                        problems.Add($"{label}（{step.Id}）の操作の部品 {p}：{problem}");
+                        problems.Add($"{label}（{step.Id}）の操作パート {p}：{problem}");
                     }
                 }
                 if (step.Cues != null)

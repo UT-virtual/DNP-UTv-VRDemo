@@ -11,7 +11,7 @@ namespace DNPDemo.Editor
     /// Android がダウングレードとしてインストールを拒否する。versionCode が同じなら上書きインストールできるので、
     /// 固定値にしておけば常にインストールできる。Basis の処理の後に実行し、値を固定値に戻す。
     /// ストアなどを通して、インストール済みのアプリを置き換える必要が出たら <see cref="AndroidVersionCode"/> を上げる。
-    /// リリースビルド（<see cref="DemoReleaseBuild"/>）では、どのビルドが入っているか端末上で確かめられるよう、
+    /// リリースビルド（<see cref="DemoReleaseBuild"/>）では、どのビルドが入っているか端末上で確認できるよう、
     /// versionName をビルドの日時とコミットに置き換える。
     /// </summary>
     public class DemoBuildVersionPolicy : IPreprocessBuildWithReport
