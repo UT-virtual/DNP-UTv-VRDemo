@@ -34,14 +34,17 @@ namespace DNPDemo.Editor
         public const string TempleFloorMaterialPath = DNPDemoProjectSetup.Root + "/Art/Environment/M_TempleFloor.mat";
         public const string TempleFloorName = "TempleFloor";
 
-        // A marble disc under the statue. The panorama's floor is infinitely far away, so without it the pedestal floats and
-        // nothing receives the statue's shadow. Its top sits 1 mm below the exhibition floor (y = 0), which is still fading
-        // out while the floor appears, so the two never fight for depth.
+        public const string ShadowReceiverShaderPath = DNPDemoProjectSetup.Root + "/Scripts/Runtime/Environment/EnvironmentShadowReceiver.shader";
+
+        // A disc under the statue that receives its shadow. The sky projects the panorama's floor onto the exhibition floor
+        // (y = 0), so the disc draws only the shadow and leaves the floor to the panorama. Its top sits 1 mm below the
+        // exhibition floor, which is still fading out while the disc appears.
         const float TempleFloorRadius = 10f;
         const float TempleFloorThickness = 0.01f;
         const float TempleFloorTop = -0.001f;
-        static readonly Color TempleFloorColor = new(0.88f, 0.86f, 0.82f);
-        const float TempleFloorSmoothness = 0.3f;
+        // The panorama's floor in the shade of its columns is this fraction of the sunlit floor (linear, measured on the
+        // JPEG), after the directional light's shadow strength of 0.85 lightens it.
+        static readonly Color TempleFloorShadowColor = new(0.26f, 0.28f, 0.36f);
         const int PanoramaWidth = 512;
         const int PanoramaHeight = 256;
         const int TemplePanoramaMaxSize = 4096;
@@ -191,6 +194,22 @@ namespace DNPDemo.Editor
                     MainLightShadowmapResolution = 2048,
                     ShadowDistance = 8f,
                     CascadeCount = 1,
+                },
+                // The panorama's floor lies on the exhibition floor (y = 0), which the player stands on in every environment.
+                // The capture height is a typical standing eye height. The panorama was taken in front of the mosaic, whose
+                // centre lies 36 degrees below the horizon straight ahead (+Z), 1.6 / tan 36 = 2.2 m away; the camera stands
+                // that far behind the statue, so the mosaic lies under it and the players' spawns (z = -1.6 to -2.2) are
+                // near the camera, where the projection distorts least. The column bases lie 22 to 28 degrees below the
+                // horizon, 3 to 4 m away; the radius puts the sphere through them, so the columns do not bend where they
+                // meet the floor. The eye range covers both spawns (0.8 and 1.5 m from the camera) with a margin; further
+                // out the sky is drawn as from its edge, as the 4 m sphere would look like a bubble from outside.
+                groundProjection: new GroundProjectionSettings
+                {
+                    Enabled = true,
+                    Origin = new Vector3(0f, 0f, -2.2f),
+                    CaptureHeight = 1.6f,
+                    Radius = 4f,
+                    EyeRange = 2.5f,
                 });
             AssetDatabase.SaveAssets();
         }
@@ -280,7 +299,8 @@ namespace DNPDemo.Editor
             AmbientSettings ambient,
             ReflectionSettings reflection,
             ShadowQualitySettings shadowQuality,
-            DistanceFogSettings distanceFog = default)
+            DistanceFogSettings distanceFog = default,
+            GroundProjectionSettings groundProjection = default)
         {
             EnvironmentPreset preset = AssetDatabase.LoadAssetAtPath<EnvironmentPreset>(assetPath);
             bool created = preset == null;
@@ -303,7 +323,8 @@ namespace DNPDemo.Editor
                     ambient,
                     reflection,
                     shadowQuality,
-                    distanceFog);
+                    distanceFog,
+                    groundProjection);
                 EditorUtility.SetDirty(preset);
             }
         }
@@ -492,7 +513,7 @@ namespace DNPDemo.Editor
         }
 
         /// <summary>
-        /// Puts the marble floor in Env_Temple and binds the root as <see cref="ScenarioDataBuilder.TempleFloorKey"/>. The root
+        /// Puts the shadow-receiving floor in Env_Temple and binds the root as <see cref="ScenarioDataBuilder.TempleFloorKey"/>. The root
         /// stays hidden in the scene; the closing step shows it.
         /// </summary>
         static void ConfigureTemplePrefab()
@@ -529,23 +550,21 @@ namespace DNPDemo.Editor
             }
         }
 
+        /// <summary>
+        /// Returns the floor's shadow material. A material at the path with another shader is replaced, so it carries no
+        /// properties of that shader.
+        /// </summary>
         static Material EnsureTempleFloorMaterial()
         {
+            Shader shader = LoadShader(ShadowReceiverShaderPath);
             var material = AssetDatabase.LoadAssetAtPath<Material>(TempleFloorMaterialPath);
-            if (material != null)
+            if (material == null || material.shader != shader)
             {
-                return material;
+                material = new Material(shader) { name = Path.GetFileNameWithoutExtension(TempleFloorMaterialPath) };
+                AssetDatabase.CreateAsset(material, TempleFloorMaterialPath);
             }
-            Shader lit = Shader.Find("Universal Render Pipeline/Lit");
-            if (lit == null)
-            {
-                throw new InvalidOperationException("The URP Lit shader was not found.");
-            }
-            material = new Material(lit) { name = Path.GetFileNameWithoutExtension(TempleFloorMaterialPath) };
-            material.SetColor("_BaseColor", TempleFloorColor);
-            material.SetFloat("_Smoothness", TempleFloorSmoothness);
-            material.SetFloat("_Metallic", 0f);
-            AssetDatabase.CreateAsset(material, TempleFloorMaterialPath);
+            material.SetColor("_ShadowColor", TempleFloorShadowColor);
+            EditorUtility.SetDirty(material);
             return material;
         }
     }

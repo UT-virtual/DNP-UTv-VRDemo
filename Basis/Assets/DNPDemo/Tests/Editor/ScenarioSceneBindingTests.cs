@@ -142,6 +142,27 @@ namespace DNPDemo.Tests
             Assert.IsNotNull(room.GetComponent<EnvironmentFadeGroup>(), "EnvironmentController fades the room through its EnvironmentFadeGroup.");
         }
 
+        /// <summary>
+        /// The player walks on the exhibition room's floor collider in every environment, so a panorama whose floor the sky
+        /// projects must put it at the collider's top.
+        /// </summary>
+        [Test]
+        public void ProjectedPanoramaFloorsLieOnTheFloorThePlayerStandsOn()
+        {
+            ScenarioBindingSet bindings = ScenarioBindingSet.Collect(_scene);
+            Assert.IsTrue(bindings.TryGetObject(EnvironmentController.ExhibitionRoomKey, out UnityEngine.GameObject room));
+            UnityEngine.Transform floor = room.transform.Find("Colliders/Floor");
+            Assert.IsNotNull(floor, "Env_ExhibitionRoom has no Colliders/Floor.");
+            var collider = floor.GetComponent<BoxCollider>();
+            Assert.IsNotNull(collider);
+            float floorTop = floor.TransformPoint(collider.center + Vector3.up * (collider.size.y * 0.5f)).y;
+
+            var temple = AssetDatabase.LoadAssetAtPath<EnvironmentPreset>(EnvironmentPresetBuilder.TemplePresetPath);
+            Assert.IsTrue(temple.GroundProjection.Enabled);
+            Assert.AreEqual(floorTop, temple.GroundProjection.Origin.y, 0.005f,
+                "The temple's floor must lie on the floor collider's top.");
+        }
+
         [Test]
         public void SceneCameraClearsToTheSkybox()
         {
@@ -171,6 +192,8 @@ namespace DNPDemo.Tests
             Assert.IsTrue(renderer.receiveShadows, "The floor must receive the statue's shadow.");
             Assert.AreEqual(AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(EnvironmentPresetBuilder.TempleFloorMaterialPath),
                 renderer.sharedMaterial);
+            Assert.AreEqual(AssetDatabase.LoadAssetAtPath<Shader>(EnvironmentPresetBuilder.ShadowReceiverShaderPath), renderer.sharedMaterial.shader,
+                "The floor draws only the shadow, over the panorama's floor that the sky projects.");
 
             var data = AssetDatabase.LoadAssetAtPath<ScenarioData>(ScenarioDataBuilder.AssetPath);
             ScenarioStep closing = data.Steps.Single(step => step.Id == "closing");

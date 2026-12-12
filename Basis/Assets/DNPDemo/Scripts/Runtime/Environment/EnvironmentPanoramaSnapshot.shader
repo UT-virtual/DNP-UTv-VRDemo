@@ -1,5 +1,6 @@
 // Bakes the environment sky's current blend into an equirectangular texture. EnvironmentController blits it with a copy
-// of the sky material's properties, so a retarget mid-transition starts from what is on screen.
+// of the sky material's properties, so a retarget mid-transition starts from what is on screen. The panoramas are baked
+// as seen from their own cameras, without ground projection; the sky projects the snapshot again when it draws it.
 Shader "Hidden/DNPDemo/Environment Panorama Snapshot"
 {
     Properties
@@ -29,7 +30,8 @@ Shader "Hidden/DNPDemo/Environment Panorama Snapshot"
 
             fixed4 frag(v2f_img input) : SV_Target
             {
-                return fixed4(BlendedSky(DirectionFromUv(input.uv)), 1.0);
+                float3 direction = DirectionFromUv(input.uv);
+                return fixed4(BlendPanoramas(direction, direction), 1.0);
             }
             ENDCG
         }

@@ -96,6 +96,137 @@ namespace DNPDemo.Tests
         }
 
         [Test]
+        public void TemplePanoramaFloorIsProjectedOntoTheSceneFloor()
+        {
+            GroundProjectionSettings temple = _temple.GroundProjection;
+            Assert.IsTrue(temple.Enabled, "The temple's floor must lie on the floor the player stands on.");
+            Assert.IsTrue(temple.IsValid, $"capture height {temple.CaptureHeight} m, radius {temple.Radius} m");
+            Assert.AreEqual(0f, temple.Origin.y, 1e-4f, "The exhibition floor, which the player stands on in every environment, is at y = 0.");
+            Assert.IsFalse(_exhibition.GroundProjection.Enabled, "The exhibition's sky is behind the room's walls.");
+        }
+
+        /// <summary>
+        /// From the panorama's own camera the projected sky shows the panorama as it was made, in every direction; one metre
+        /// lower, the floor seen straight ahead and down moves, while the sky above stays when the sphere is far away.
+        /// </summary>
+        [Test]
+        public void ProjectedSkyMatchesThePanoramaFromItsCameraAndMovesTheFloorElsewhere()
+        {
+            const float Tolerance = 0.03f;
+            GroundProjectionSettings ground = _temple.GroundProjection;
+            Vector3 capture = ground.Origin + Vector3.up * ground.CaptureHeight;
+            Material plain = CreateTempleSky(default);
+            Material projected = CreateTempleSky(ground);
+            Material far = null;
+            try
+            {
+                foreach (Vector3 euler in new[]
+                         {
+                             new Vector3(0f, 0f, 0f), new Vector3(0f, 90f, 0f), new Vector3(0f, 180f, 0f), new Vector3(0f, 270f, 0f),
+                             new Vector3(-60f, 45f, 0f), new Vector3(45f, 0f, 0f), new Vector3(60f, 135f, 0f), new Vector3(89f, 0f, 0f),
+                         })
+                {
+                    Quaternion view = Quaternion.Euler(euler);
+                    Color expected = RenderSkyAverage(plain, view, capture);
+                    Color actual = RenderSkyAverage(projected, view, capture);
+                    Assert.Less(ColorDifference(expected, actual), Tolerance, $"view {euler}: plain {expected}, projected {actual}");
+                }
+
+                Vector3 lower = capture + Vector3.down;
+                Quaternion floor = Quaternion.Euler(35f, 0f, 0f);
+                Assert.Greater(ColorDifference(RenderSkyAverage(plain, floor, lower), RenderSkyAverage(projected, floor, lower)), Tolerance,
+                    "Seen from lower down, the floor ahead must come from nearer the camera.");
+                // The surroundings sit on the sphere, so with a far sphere the sky above stays where the panorama has it.
+                GroundProjectionSettings farGround = ground;
+                farGround.Radius = 1000f;
+                far = CreateTempleSky(farGround);
+                Quaternion up = Quaternion.Euler(-80f, 0f, 0f);
+                Assert.Less(ColorDifference(RenderSkyAverage(plain, up, lower), RenderSkyAverage(far, up, lower)), Tolerance,
+                    "With a far sphere the sky above barely moves.");
+
+                // Beyond the eye range the sky is drawn as from the edge of the range, never as the sphere seen from outside.
+                Vector3 edge = capture + Vector3.back * ground.EyeRange;
+                Vector3 beyond = capture + Vector3.back * (ground.Radius * 3f);
+                foreach (Vector3 euler in new[] { new Vector3(0f, 0f, 0f), new Vector3(30f, 0f, 0f), new Vector3(-30f, 90f, 0f), new Vector3(0f, 180f, 0f) })
+                {
+                    Quaternion view = Quaternion.Euler(euler);
+                    Color atEdge = RenderSkyAverage(projected, view, edge);
+                    Color outside = RenderSkyAverage(projected, view, beyond);
+                    Assert.Less(ColorDifference(atEdge, outside), Tolerance, $"view {euler}: edge {atEdge}, beyond {outside}");
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(plain);
+                Object.DestroyImmediate(projected);
+                if (far != null)
+                {
+                    Object.DestroyImmediate(far);
+                }
+            }
+        }
+
+        Material CreateTempleSky(GroundProjectionSettings ground)
+        {
+            var sky = new Material(AssetDatabase.LoadAssetAtPath<Shader>(EnvironmentPresetBuilder.CrossfadeShaderPath));
+            sky.SetTexture("_PanoramaA", _temple.Panorama);
+            sky.SetTexture("_PanoramaB", _temple.Panorama);
+            sky.SetFloat("_Blend", 0f);
+            sky.SetFloat("_ExposureA", _temple.Exposure);
+            sky.SetFloat("_ExposureB", _temple.Exposure);
+            sky.SetFloat("_RotationA", _temple.Rotation);
+            sky.SetFloat("_RotationB", _temple.Rotation);
+            ground.GetShaderVectors(out Vector4 packed, out Vector4 shape);
+            sky.SetVector("_GroundA", packed);
+            sky.SetVector("_GroundB", packed);
+            sky.SetVector("_GroundShapeA", shape);
+            sky.SetVector("_GroundShapeB", shape);
+            return sky;
+        }
+
+        static float ColorDifference(Color a, Color b) => Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b);
+
+        [Test]
+        public void SkyCarriesEachPresetsGroundProjectionAndTheSnapshotKeepsTheOutgoingOne()
+        {
+            EnvironmentFixture fixture = CreateFixture();
+            _temple.GroundProjection.GetShaderVectors(out Vector4 templeGround, out Vector4 templeShape);
+
+            fixture.Controller.ApplyInstant(_temple);
+            Material sky = RenderSettings.skybox;
+            Assert.AreEqual(templeGround, sky.GetVector("_GroundA"));
+            Assert.AreEqual(templeGround, sky.GetVector("_GroundB"));
+            Assert.AreEqual(templeShape, sky.GetVector("_GroundShapeA"));
+
+            fixture.Controller.TransitionTo(_exhibition, 2f);
+            Assert.AreEqual(templeGround, sky.GetVector("_GroundA"), "The snapshot of the temple keeps its floor in place.");
+            Assert.AreEqual(templeShape, sky.GetVector("_GroundShapeA"));
+            Assert.AreEqual(0f, sky.GetVector("_GroundB").w, "The exhibition is not projected.");
+
+            fixture.Controller.AdvanceTransition(1.5f);
+            fixture.Controller.TransitionTo(_temple, 2f);
+            Assert.AreEqual(0f, sky.GetVector("_GroundA").w, "Past the midpoint the snapshot is mostly the exhibition.");
+            Assert.AreEqual(templeGround, sky.GetVector("_GroundB"));
+
+            fixture.Controller.AdvanceTransition(2f);
+            Assert.AreEqual(templeGround, sky.GetVector("_GroundA"));
+            Assert.AreEqual(templeGround, sky.GetVector("_GroundB"));
+        }
+
+        [Test]
+        public void PresetWithAnUndrawableGroundProjectionIsRejected()
+        {
+            EnvironmentFixture fixture = CreateFixture();
+            fixture.Controller.ApplyInstant(_exhibition);
+            var ground = new GroundProjectionSettings { Enabled = true, CaptureHeight = 1.6f, Radius = 4f, EyeRange = 5f };
+            EnvironmentPreset broken = CreateVariant(fixture, _temple, _temple.Rotation, _temple.SpotLight, _temple.DistanceFog, ground);
+
+            LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex("projects its floor"));
+            fixture.Controller.ApplyInstant(broken);
+            Assert.AreSame(_exhibition.Panorama, RenderSettings.skybox.GetTexture("_PanoramaA"));
+        }
+
+        [Test]
         public void PresetsReflectCubemapsBakedFromTheirPanoramas()
         {
             foreach (EnvironmentPreset preset in new[] { _exhibition, _temple })
@@ -249,7 +380,7 @@ namespace DNPDemo.Tests
             return colors[0];
         }
 
-        static Color RenderSkyAverage(Material skybox, Quaternion view)
+        static Color RenderSkyAverage(Material skybox, Quaternion view, Vector3 position = default)
         {
             var preview = new PreviewRenderUtility();
             try
@@ -257,7 +388,7 @@ namespace DNPDemo.Tests
                 Camera camera = preview.camera;
                 camera.clearFlags = CameraClearFlags.Skybox;
                 camera.fieldOfView = 30f;
-                camera.transform.SetPositionAndRotation(Vector3.zero, view);
+                camera.transform.SetPositionAndRotation(position, view);
                 camera.gameObject.AddComponent<Skybox>().material = skybox;
                 preview.BeginStaticPreview(new Rect(0f, 0f, 32f, 32f));
                 camera.Render();
@@ -380,9 +511,87 @@ namespace DNPDemo.Tests
         static void AssertDirection(Vector3 expected, Vector3 actual) =>
             Assert.Less(Vector3.Distance(expected, actual), 1e-4f, $"expected {expected}, was {actual}");
 
-        /// <summary>C# copy of EnvironmentPanorama.cginc's mappings between a direction and equirectangular UV.</summary>
+        [Test]
+        public void GroundProjectionPinsTheFloorAndMeetsTheSphereWithoutASeam()
+        {
+            const float Height = 1.6f;
+            const float Radius = 10f;
+            const float EyeRange = 8f;
+            var shape = new Vector4(Radius, EyeRange, 0f, 0f);
+            var ground = new Vector4(2f, 0.5f, -1f, Height);
+            var floor = new Vector3(2f, 0.5f, -1f);
+            Vector3 capture = floor + Vector3.up * Height;
+
+            // From the panorama's camera every direction is kept.
+            foreach (Vector3 direction in new[] { Vector3.forward, new Vector3(1f, -1f, 0f), new Vector3(-1f, 2f, 1f), Vector3.down })
+            {
+                AssertDirection(direction.normalized, PanoramaMapping.GroundProjectedDirection(capture, direction, ground, shape).normalized);
+            }
+
+            // A point on the floor shows the same texel from any eye above the floor.
+            Vector3 point = floor + new Vector3(3f, 0f, 2f);
+            Vector3 expected = (point - capture).normalized;
+            foreach (Vector3 eye in new[] { floor + new Vector3(0f, 0.9f, 0f), floor + new Vector3(-1f, 1.7f, 1.5f), floor + new Vector3(4f, 0.3f, 1f) })
+            {
+                AssertDirection(expected, PanoramaMapping.GroundProjectedDirection(eye, point - eye, ground, shape).normalized);
+            }
+
+            // Where the floor reaches the sphere, both give the same point.
+            float rim = Mathf.Sqrt(Radius * Radius - Height * Height);
+            Vector3 eyeAtFloorLevel = floor + new Vector3(0f, 1f, 0f);
+            Vector3 justInside = floor + new Vector3(rim - 0.001f, 0f, 0f);
+            Vector3 justOutside = floor + new Vector3(rim + 0.001f, 0f, 0f);
+            Vector3 inside = PanoramaMapping.GroundProjectedDirection(eyeAtFloorLevel, justInside - eyeAtFloorLevel, ground, shape);
+            Vector3 outside = PanoramaMapping.GroundProjectedDirection(eyeAtFloorLevel, justOutside - eyeAtFloorLevel, ground, shape);
+            Assert.Less(Vector3.Distance(inside, outside), 0.01f, $"inside {inside}, outside {outside}");
+
+            // An eye beyond the eye range sees what the edge of the range at its own height sees, and never the sphere
+            // from outside.
+            Vector3 beyond = floor + new Vector3(30f, 1.2f, 0f);
+            Vector3 edge = floor + new Vector3(EyeRange, 1.2f, 0f);
+            foreach (Vector3 direction in new[] { Vector3.left, new Vector3(-1f, -0.3f, 0.5f), new Vector3(0.2f, 1f, -1f), Vector3.right })
+            {
+                Vector3 fromBeyond = PanoramaMapping.GroundProjectedDirection(beyond, direction, ground, shape);
+                Vector3 fromEdge = PanoramaMapping.GroundProjectedDirection(edge, direction, ground, shape);
+                Assert.Less(Vector3.Distance(fromEdge, fromBeyond), 1e-4f, $"direction {direction}: edge {fromEdge}, beyond {fromBeyond}");
+                Assert.LessOrEqual(fromBeyond.magnitude, Radius + 1e-3f, $"direction {direction}: the point lies on or inside the sphere");
+            }
+
+            // A height of 0 turns the projection off.
+            AssertDirection(new Vector3(0f, -1f, 1f).normalized,
+                PanoramaMapping.GroundProjectedDirection(eyeAtFloorLevel, new Vector3(0f, -1f, 1f).normalized, new Vector4(0f, 0f, 0f, 0f), shape));
+        }
+
+        /// <summary>C# copy of EnvironmentPanorama.cginc's mappings between a direction and equirectangular UV, and its ground projection.</summary>
         static class PanoramaMapping
         {
+            public static Vector3 GroundProjectedDirection(Vector3 eye, Vector3 direction, Vector4 ground, Vector4 shape)
+            {
+                if (ground.w <= 0f)
+                {
+                    return direction;
+                }
+                float radius = shape.x;
+                float eyeRange = shape.y;
+                direction.Normalize();
+                Vector3 offset = eye - (new Vector3(ground.x, ground.y, ground.z) + Vector3.up * ground.w);
+                float horizontal = new Vector2(offset.x, offset.z).magnitude;
+                if (horizontal > eyeRange)
+                {
+                    offset.x *= eyeRange / horizontal;
+                    offset.z *= eyeRange / horizontal;
+                }
+                float halfB = Vector3.Dot(offset, direction);
+                float c = Vector3.Dot(offset, offset) - radius * radius;
+                float distance = -halfB + Mathf.Sqrt(Mathf.Max(halfB * halfB - c, 0f));
+                float eyeHeight = offset.y + ground.w;
+                if (direction.y < 0f && eyeHeight > 0f)
+                {
+                    distance = Mathf.Min(distance, eyeHeight / -direction.y);
+                }
+                return offset + direction * distance;
+            }
+
             public static Vector2 UvFromDirection(Vector3 direction, float rotation)
             {
                 direction.Normalize();
@@ -934,7 +1143,8 @@ namespace DNPDemo.Tests
             CreateVariant(fixture, source, rotation, spot, source.DistanceFog);
 
         static EnvironmentPreset CreateVariant(
-            EnvironmentFixture fixture, EnvironmentPreset source, float rotation, SpotLightSettings spot, DistanceFogSettings fog)
+            EnvironmentFixture fixture, EnvironmentPreset source, float rotation, SpotLightSettings spot, DistanceFogSettings fog,
+            GroundProjectionSettings? ground = null)
         {
             EnvironmentPreset preset = fixture.Track(ScriptableObject.CreateInstance<EnvironmentPreset>());
             preset.Configure(
@@ -948,7 +1158,8 @@ namespace DNPDemo.Tests
                 source.Ambient,
                 source.Reflection,
                 source.ShadowQuality,
-                fog);
+                fog,
+                ground ?? source.GroundProjection);
             preset.SetSkyboxAmbientProbe(source.SkyboxAmbientProbe);
             return preset;
         }
