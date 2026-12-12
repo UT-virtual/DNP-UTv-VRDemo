@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2320572628381324166, guid: 4408fc1378bd80a49982a1daf0269a7c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320572628381324166, guid: 4408fc1378bd80a49982a1daf0269a7c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320572628381324166, guid: 4408fc1378bd80a49982a1daf0269a7c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320572628381324166, guid: 4408fc1378bd80a49982a1daf0269a7c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -47,6 +59,10 @@ PrefabInstance:
     - target: {fileID: 2320572628381324166, guid: 4408fc1378bd80a49982a1daf0269a7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2320572628381324166, guid: 4408fc1378bd80a49982a1daf0269a7c, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3104473874291671823, guid: 4408fc1378bd80a49982a1daf0269a7c, type: 3}
       propertyPath: m_SizeDelta.y
