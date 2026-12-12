@@ -1535,7 +1535,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dd64057c785437297711b76aff2a2e1, type: 3}
   m_Name: BasisMetaBodyTrackingFeature Android
   m_EditorClassIdentifier: Basis.Integration.MetaBodyTracking::Basis.Integration.MetaBodyTracking.BasisMetaBodyTrackingFeature
-  m_enabled: 1
+  m_enabled: 0
   nameUi: Basis Meta Body Tracking
   version: 1.0.0
   featureIdInternal: com.basis.openxr.feature.metabodytracking
