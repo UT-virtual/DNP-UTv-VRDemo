@@ -1,4 +1,4 @@
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// Which part of the current interaction step is in progress. It belongs to one scenario state

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Selection.Testing
+namespace NextGenWorkshop.Interaction.Selection.Testing
 {
     /// <summary>
     /// Lets range selection be tried in a test scene without a session, roles or scenario. Every press of the pen in
@@ -30,7 +30,7 @@ namespace DNPDemo.Interaction.Selection.Testing
         {
             if (_pen == null || _view == null)
             {
-                Debug.LogError("[DNPDemo] SelectionTestHarness: SpatialPenController と SelectionVolumeView を設定してください。", this);
+                Debug.LogError("[NextGenWorkshop] SelectionTestHarness: SpatialPenController と SelectionVolumeView を設定してください。", this);
                 return;
             }
             foreach (GameObject target in _targets)
@@ -38,7 +38,7 @@ namespace DNPDemo.Interaction.Selection.Testing
                 IDetectionVolume volume = DetectionVolumes.Find(target);
                 if (volume == null)
                 {
-                    Debug.LogError($"[DNPDemo] SelectionTestHarness: {(target != null ? target.name : "（空）")} に判定ゾーンがありません。", this);
+                    Debug.LogError($"[NextGenWorkshop] SelectionTestHarness: {(target != null ? target.name : "（空）")} に判定ゾーンがありません。", this);
                     continue;
                 }
                 _volumes.Add(volume);
@@ -65,7 +65,7 @@ namespace DNPDemo.Interaction.Selection.Testing
         void HandleFinished(IReadOnlyList<SelectionSample> samples)
         {
             SelectionVerdict verdict = SelectionJudge.Evaluate(samples, _volumes, new SelectionCriteria(_requiredInsideRatio, _requiredCoverage));
-            Debug.Log($"[DNPDemo] 範囲選択のテスト：{verdict}（メッセージ {SelectionMessage.Serialize(samples).Length} バイト）", this);
+            Debug.Log($"[NextGenWorkshop] 範囲選択のテスト：{verdict}（メッセージ {SelectionMessage.Serialize(samples).Length} バイト）", this);
             if (!verdict.Succeeded)
             {
                 _view.Clear(_rejectFadeSeconds);

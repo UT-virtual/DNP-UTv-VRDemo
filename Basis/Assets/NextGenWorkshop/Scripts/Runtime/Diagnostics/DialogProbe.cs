@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using Basis.BasisUI;
 using Basis.Scripts.Device_Management;
-using DNPDemo.Lobby;
+using NextGenWorkshop.Lobby;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace DNPDemo.Diagnostics
+namespace NextGenWorkshop.Diagnostics
 {
     /// <summary>
     /// Logs every dialog and permission prompt a visitor could see between launch and the lobby, so the ones to

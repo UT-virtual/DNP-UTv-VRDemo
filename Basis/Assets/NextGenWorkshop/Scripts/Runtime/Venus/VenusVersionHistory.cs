@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
     /// <summary>
     /// The versions a statue has reached, worked out from the step index like every other lasting state.

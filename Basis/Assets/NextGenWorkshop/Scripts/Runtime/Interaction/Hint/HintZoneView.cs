@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using DNPDemo.Common;
+using NextGenWorkshop.Common;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Interaction.Hint
+namespace NextGenWorkshop.Interaction.Hint
 {
     /// <summary>
     /// Lights up detection zones for a hint: each zone's shape (sphere, capsule or box) is drawn translucent and pulses
@@ -61,7 +61,7 @@ namespace DNPDemo.Interaction.Hint
             }
             if (_zones.Count > 0 && _material == null)
             {
-                Debug.LogError("[DNPDemo] HintZoneView: マテリアルが設定されていません。", this);
+                Debug.LogError("[NextGenWorkshop] HintZoneView: マテリアルが設定されていません。", this);
             }
             _shownAt = Time.unscaledTime;
         }

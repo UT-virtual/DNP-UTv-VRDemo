@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     /// <summary>Outcome of judging a stroke, with what was measured for the log.</summary>
     public readonly struct StrokeVerdict

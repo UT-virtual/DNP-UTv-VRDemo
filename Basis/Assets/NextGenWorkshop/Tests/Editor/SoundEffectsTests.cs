@@ -1,18 +1,18 @@
 using System.Collections.Generic;
-using DNPDemo.Audio;
-using DNPDemo.Editor;
-using DNPDemo.Interaction;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class SoundEffectsTests
     {
-        const string InstallMenu = "DNP Demo/Setup/Install Sound Effects";
+        const string InstallMenu = "NextGen Workshop/Setup/Install Sound Effects";
 
         [Test]
         public void CatalogEntryWithoutClipIsSilent()

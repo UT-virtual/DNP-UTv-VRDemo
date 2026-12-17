@@ -1,14 +1,14 @@
 using System;
 using System.IO;
 using Basis.Scripts.UI;
-using DNPDemo.Presentation;
+using NextGenWorkshop.Presentation;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>Shared helpers for the editor code that generates the demo's world-space uGUI prefabs.</summary>
     public static class WorldUiBuilder
@@ -41,7 +41,7 @@ namespace DNPDemo.Editor
                 build(root);
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
-                Debug.Log($"[DNPDemo] Created {path}");
+                Debug.Log($"[NextGenWorkshop] Created {path}");
                 return prefab;
             }
             finally

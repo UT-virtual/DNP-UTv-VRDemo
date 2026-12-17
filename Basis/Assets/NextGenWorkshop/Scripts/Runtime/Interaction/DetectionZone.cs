@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     public enum ZoneShapeType
     {

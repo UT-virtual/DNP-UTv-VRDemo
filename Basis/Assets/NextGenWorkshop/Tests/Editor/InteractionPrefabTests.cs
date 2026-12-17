@@ -1,31 +1,31 @@
-using DNPDemo.Editor;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Background;
-using DNPDemo.Interaction.Hint;
-using DNPDemo.Interaction.History;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Interaction.Selection;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Pen;
-using DNPDemo.Scenario;
-using DNPDemo.TaskHud;
-using DNPDemo.Venus;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Background;
+using NextGenWorkshop.Interaction.Hint;
+using NextGenWorkshop.Interaction.History;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Selection;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.TaskHud;
+using NextGenWorkshop.Venus;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class InteractionPrefabTests
     {
-        const string SpatialPenPrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/Pen/SpatialPen.prefab";
+        const string SpatialPenPrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/Pen/SpatialPen.prefab";
 
         [Test]
         public void DummyToolPanelIsOnUILayer()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(InteractionPrefabBuilder.DummyToolPath);
-            Assert.IsNotNull(prefab, $"{InteractionPrefabBuilder.DummyToolPath} (create it from DNP Demo/Create/Interaction Prefabs)");
+            Assert.IsNotNull(prefab, $"{InteractionPrefabBuilder.DummyToolPath} (create it from NextGen Workshop/Create/Interaction Prefabs)");
 
             int uiLayer = LayerMask.NameToLayer(WorldUiBuilder.UILayerName);
             Transform panel = prefab.transform.Find("Panel");
@@ -41,7 +41,7 @@ namespace DNPDemo.Tests
         public void HistoryPanelCanvasIsOnUILayerAndPreviewIsOutsideIt()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(InteractionPrefabBuilder.HistoryToolPath);
-            Assert.IsNotNull(prefab, $"{InteractionPrefabBuilder.HistoryToolPath} (create it from DNP Demo/Create/Interaction Prefabs)");
+            Assert.IsNotNull(prefab, $"{InteractionPrefabBuilder.HistoryToolPath} (create it from NextGen Workshop/Create/Interaction Prefabs)");
             var panel = prefab.GetComponentInChildren<HistoryPanel>(true);
             Assert.IsNotNull(panel);
             var so = new SerializedObject(panel);
@@ -108,7 +108,7 @@ namespace DNPDemo.Tests
         public void BackgroundPanelCanvasIsOnUILayerAndWired()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(InteractionPrefabBuilder.BackgroundToolPath);
-            Assert.IsNotNull(prefab, $"{InteractionPrefabBuilder.BackgroundToolPath} (create it from DNP Demo/Create/Interaction Prefabs)");
+            Assert.IsNotNull(prefab, $"{InteractionPrefabBuilder.BackgroundToolPath} (create it from NextGen Workshop/Create/Interaction Prefabs)");
             var panel = prefab.GetComponentInChildren<BackgroundPanel>(true);
             Assert.IsNotNull(panel);
             var so = new SerializedObject(panel);
@@ -150,7 +150,7 @@ namespace DNPDemo.Tests
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
             Assert.IsNotNull(runner);
             var background = runner.GetComponentInChildren<BackgroundTool>(true);
-            Assert.IsNotNull(background, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(background, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
 
             var panel = (BackgroundPanel)new SerializedObject(background).FindProperty("_panel").objectReferenceValue;
             Assert.IsNotNull(panel, "BackgroundTool needs its panel.");
@@ -175,7 +175,7 @@ namespace DNPDemo.Tests
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
             Assert.IsNotNull(runner);
             var history = runner.GetComponentInChildren<HistoryTool>(true);
-            Assert.IsNotNull(history, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(history, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
 
             var tool = new SerializedObject(history);
             Assert.IsNotNull(tool.FindProperty("_stage").objectReferenceValue, "HistoryTool needs the scenario stage.");
@@ -198,7 +198,7 @@ namespace DNPDemo.Tests
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ScenarioInstaller.DemoSystemsPrefabPath);
             Assert.IsNotNull(prefab);
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
-            Assert.IsNotNull(runner, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(runner, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
 
             var so = new SerializedObject(runner);
             Assert.IsNotNull(so.FindProperty("_director").objectReferenceValue);
@@ -219,7 +219,7 @@ namespace DNPDemo.Tests
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
             Assert.IsNotNull(runner);
             var selection = runner.GetComponentInChildren<SelectionTool>(true);
-            Assert.IsNotNull(selection, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(selection, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
 
             var tool = new SerializedObject(selection);
             Assert.IsNotNull(tool.FindProperty("_pen").objectReferenceValue, "SelectionTool needs the pen controller.");
@@ -248,7 +248,7 @@ namespace DNPDemo.Tests
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
             Assert.IsNotNull(runner);
             var stroke = runner.GetComponentInChildren<StrokeTool>(true);
-            Assert.IsNotNull(stroke, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(stroke, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
 
             var tool = new SerializedObject(stroke);
             Assert.IsNotNull(tool.FindProperty("_pen").objectReferenceValue, "StrokeTool needs the pen controller.");
@@ -274,7 +274,7 @@ namespace DNPDemo.Tests
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
             Assert.IsNotNull(runner);
             var manipulate = runner.GetComponentInChildren<ManipulateTool>(true);
-            Assert.IsNotNull(manipulate, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(manipulate, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
 
             var tool = new SerializedObject(manipulate);
             Assert.IsNotNull(tool.FindProperty("_pen").objectReferenceValue, "ManipulateTool needs the pen controller.");
@@ -302,7 +302,7 @@ namespace DNPDemo.Tests
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
             Assert.IsNotNull(runner);
             var voice = runner.GetComponentInChildren<VoiceCommandTool>(true);
-            Assert.IsNotNull(voice, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(voice, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
             Assert.IsNotNull(new SerializedObject(voice).FindProperty("_pen").objectReferenceValue, "VoiceCommandTool needs the pen controller.");
 
             SerializedProperty tools = new SerializedObject(runner).FindProperty("_tools");
@@ -322,7 +322,7 @@ namespace DNPDemo.Tests
             var runner = prefab.GetComponentInChildren<InteractionRunner>(true);
             Assert.IsNotNull(runner);
             var presenter = runner.GetComponentInChildren<InteractionHintPresenter>(true);
-            Assert.IsNotNull(presenter, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(presenter, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
 
             var so = new SerializedObject(presenter);
             Assert.AreEqual(runner, so.FindProperty("_runner").objectReferenceValue, "InteractionHintPresenter needs the runner.");

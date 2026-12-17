@@ -1,11 +1,11 @@
 using System;
 using Basis.Network.Core;
-using DNPDemo.Audio;
-using DNPDemo.Pen;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     /// <summary>
     /// Runs <see cref="StrokePart"/>.
@@ -61,7 +61,7 @@ namespace DNPDemo.Interaction.Stroke
         {
             if (_pen == null || _stage == null || _view == null)
             {
-                Debug.LogError("[DNPDemo] StrokeTool needs SpatialPenController, ScenarioStage and StrokeView references.", this);
+                Debug.LogError("[NextGenWorkshop] StrokeTool needs SpatialPenController, ScenarioStage and StrokeView references.", this);
                 return;
             }
             _recorder = new StrokeRecorder(_pen, _view, _set);
@@ -151,7 +151,7 @@ namespace DNPDemo.Interaction.Stroke
             }
             if (!StrokeMessage.TryApply(payload, _set, out StrokeUpdate update))
             {
-                Debug.LogWarning("[DNPDemo] StrokeTool: 線のデータを読み取れませんでした。", this);
+                Debug.LogWarning("[NextGenWorkshop] StrokeTool: 線のデータを読み取れませんでした。", this);
                 return;
             }
             switch (update.Kind)
@@ -200,11 +200,11 @@ namespace DNPDemo.Interaction.Stroke
                 : StrokeJudge.Sketch(_set, _part.MinExtent);
             if (verdict.Succeeded)
             {
-                Debug.Log($"[DNPDemo] 線画を確定しました。{verdict}", this);
+                Debug.Log($"[NextGenWorkshop] 線画を確定しました。{verdict}", this);
                 _session.Complete();
                 return;
             }
-            Debug.Log($"[DNPDemo] 線画はまだ完了していません。{verdict}", this);
+            Debug.Log($"[NextGenWorkshop] 線画はまだ完了していません。{verdict}", this);
             // A sketch that is not big enough yet is still being drawn; only a guide line that misses is rejected.
             if (_part.Goal == StrokeGoal.Guide)
             {
@@ -255,7 +255,7 @@ namespace DNPDemo.Interaction.Stroke
             _end = DetectionVolumes.Resolve(_stage, _part.EndZoneKey);
             if (_start == null || _end == null)
             {
-                Debug.LogError("[DNPDemo] ガイドの始点・終点ゾーンがそろっていないため、判定は常に失敗します。運営スキップで進めてください。", this);
+                Debug.LogError("[NextGenWorkshop] ガイドの始点・終点ゾーンがそろっていないため、判定は常に失敗します。運営スキップで進めてください。", this);
             }
         }
 

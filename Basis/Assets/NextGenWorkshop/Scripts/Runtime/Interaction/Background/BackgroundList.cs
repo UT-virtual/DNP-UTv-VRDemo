@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using DNPDemo.Environment;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Environment;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 
-namespace DNPDemo.Interaction.Background
+namespace NextGenWorkshop.Interaction.Background
 {
     /// <summary>
     /// The backgrounds the background panel lists, worked out from the step index like every other lasting state, so both

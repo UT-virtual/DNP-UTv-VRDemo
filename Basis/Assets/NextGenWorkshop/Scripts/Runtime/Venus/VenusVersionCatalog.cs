@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
     /// <summary>
     /// Every version of the statue, in the order the scenario reaches them. <see cref="VenusStatue"/> builds the models
     /// of all of them up front so that switching never instantiates during the demo.
     /// </summary>
-    [CreateAssetMenu(menuName = "DNP Demo/Venus Version Catalog", fileName = "VenusVersions")]
+    [CreateAssetMenu(menuName = "NextGen Workshop/Venus Version Catalog", fileName = "VenusVersions")]
     public sealed class VenusVersionCatalog : ScriptableObject
     {
         [SerializeField] List<VenusVersion> _versions = new();

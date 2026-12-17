@@ -1,4 +1,4 @@
-namespace DNPDemo.BasisPolicy
+namespace NextGenWorkshop.BasisPolicy
 {
     /// <summary>
     /// Removes the Basis controller actions the demo does not use. Basis rebuilds its bindings on startup and on every

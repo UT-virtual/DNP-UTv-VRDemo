@@ -1,21 +1,21 @@
 using System;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
-namespace DNPDemo.Environment
+namespace NextGenWorkshop.Environment
 {
     /// <summary>Applies an environment preset and owns its interruptible, scene-wide transition.</summary>
     [DisallowMultipleComponent]
     public sealed class EnvironmentController : MonoBehaviour, IStageResettable
     {
-        /// <summary>Default <see cref="DNPDemo.Scenario.ScenarioObjectBinding"/> key of the object that holds this controller.</summary>
+        /// <summary>Default <see cref="NextGenWorkshop.Scenario.ScenarioObjectBinding"/> key of the object that holds this controller.</summary>
         public const string EnvironmentKey = "Environment";
         /// <summary>Key of the exhibition room, whose <see cref="EnvironmentFadeGroup"/> fades out when a preset hides the room.</summary>
         public const string ExhibitionRoomKey = "ExhibitionRoom";
-        const string PanoramaShaderName = "DNPDemo/Environment Crossfade Panorama";
+        const string PanoramaShaderName = "NextGenWorkshop/Environment Crossfade Panorama";
 
         static readonly int PanoramaAId = Shader.PropertyToID("_PanoramaA");
         static readonly int PanoramaBId = Shader.PropertyToID("_PanoramaB");
@@ -702,7 +702,7 @@ namespace DNPDemo.Environment
             }
             if (_exhibitionRoom == null && !_reportedMissingRoom)
             {
-                Debug.LogWarning($"[DNPDemo] キー「{ExhibitionRoomKey}」のオブジェクトに EnvironmentFadeGroup がないため、展示室をフェードできません。", this);
+                Debug.LogWarning($"[NextGenWorkshop] キー「{ExhibitionRoomKey}」のオブジェクトに EnvironmentFadeGroup がないため、展示室をフェードできません。", this);
                 _reportedMissingRoom = true;
             }
             return _exhibitionRoom != null;
@@ -716,7 +716,7 @@ namespace DNPDemo.Environment
             }
             if (_baselinePreset == null || _directionalLight == null || _spotLight == null)
             {
-                Debug.LogError("[DNPDemo] EnvironmentController needs a baseline preset, directional light, and spot light.", this);
+                Debug.LogError("[NextGenWorkshop] EnvironmentController needs a baseline preset, directional light, and spot light.", this);
                 return false;
             }
             if (_crossfadeShader == null)
@@ -725,13 +725,13 @@ namespace DNPDemo.Environment
             }
             if (_crossfadeShader == null)
             {
-                Debug.LogError($"[DNPDemo] Skybox shader '{PanoramaShaderName}' was not found.", this);
+                Debug.LogError($"[NextGenWorkshop] Skybox shader '{PanoramaShaderName}' was not found.", this);
                 return false;
             }
             // A Hidden shader is only in a build when something references it, so it is never looked up by name.
             if (_snapshotShader == null)
             {
-                Debug.LogError("[DNPDemo] EnvironmentController needs the panorama snapshot shader.", this);
+                Debug.LogError("[NextGenWorkshop] EnvironmentController needs the panorama snapshot shader.", this);
                 return false;
             }
             _originalSkybox = RenderSettings.skybox;
@@ -762,17 +762,17 @@ namespace DNPDemo.Environment
         {
             if (preset == null)
             {
-                Debug.LogError("[DNPDemo] EnvironmentCue has no target preset.", this);
+                Debug.LogError("[NextGenWorkshop] EnvironmentCue has no target preset.", this);
                 return false;
             }
             if (preset.Panorama == null)
             {
-                Debug.LogError($"[DNPDemo] Environment preset '{preset.name}' has no panorama texture.", preset);
+                Debug.LogError($"[NextGenWorkshop] Environment preset '{preset.name}' has no panorama texture.", preset);
                 return false;
             }
             if (preset.GroundProjection.Enabled && !preset.GroundProjection.IsValid)
             {
-                Debug.LogError($"[DNPDemo] Environment preset '{preset.name}' projects its floor with a capture height of " +
+                Debug.LogError($"[NextGenWorkshop] Environment preset '{preset.name}' projects its floor with a capture height of " +
                     $"{preset.GroundProjection.CaptureHeight} m, a radius of {preset.GroundProjection.Radius} m and an eye range of " +
                     $"{preset.GroundProjection.EyeRange} m; the height and the eye range must be above 0, and the radius larger " +
                     "than both.", preset);
@@ -780,19 +780,19 @@ namespace DNPDemo.Environment
             }
             if (preset.Reflection.Cubemap == null)
             {
-                Debug.LogError($"[DNPDemo] Environment preset '{preset.name}' has no reflection cubemap. " +
-                    "Run DNP Demo/Setup/Bake Environment Lighting.", preset);
+                Debug.LogError($"[NextGenWorkshop] Environment preset '{preset.name}' has no reflection cubemap. " +
+                    "Run NextGen Workshop/Setup/Bake Environment Lighting.", preset);
                 return false;
             }
             if (preset.Ambient.Mode == AmbientMode.Custom)
             {
-                Debug.LogError($"[DNPDemo] Environment preset '{preset.name}' uses the Custom ambient mode; use Skybox for the panorama's light.", preset);
+                Debug.LogError($"[NextGenWorkshop] Environment preset '{preset.name}' uses the Custom ambient mode; use Skybox for the panorama's light.", preset);
                 return false;
             }
             if (preset.Ambient.Mode == AmbientMode.Skybox && !preset.HasSkyboxAmbientProbe)
             {
-                Debug.LogError($"[DNPDemo] Environment preset '{preset.name}' has no ambient light baked from its panorama. " +
-                    "Run DNP Demo/Setup/Bake Environment Lighting.", preset);
+                Debug.LogError($"[NextGenWorkshop] Environment preset '{preset.name}' has no ambient light baked from its panorama. " +
+                    "Run NextGen Workshop/Setup/Bake Environment Lighting.", preset);
                 return false;
             }
             return true;

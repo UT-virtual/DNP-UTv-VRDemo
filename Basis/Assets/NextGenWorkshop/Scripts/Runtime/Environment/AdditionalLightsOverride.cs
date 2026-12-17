@@ -1,7 +1,7 @@
 using System;
 using UnityEngine.Rendering.Universal;
 
-namespace DNPDemo.Environment
+namespace NextGenWorkshop.Environment
 {
     /// <summary>
     /// Keeps the URP asset's additional lights on. Basis' Very Low graphics quality, the default on Quest, turns them off

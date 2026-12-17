@@ -7,7 +7,7 @@ using UnityEditor.Build.Reporting;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// 展示で使うリリース APK をビルドする。
@@ -15,7 +15,7 @@ namespace DNPDemo.Editor
     /// APK のファイル名と versionName には、ビルドした日時とコミットを入れる。
     /// メニューから実行したときは、続けてつないでいる Quest にインストールする（<see cref="DemoQuestInstaller"/>）。
     /// バッチモードではビルドだけ行う:
-    /// Unity.exe -batchmode -quit -projectPath Basis -buildTarget Android -executeMethod DNPDemo.Editor.DemoReleaseBuild.BuildFromCommandLine -logFile Logs/release-build.log
+    /// Unity.exe -batchmode -quit -projectPath Basis -buildTarget Android -executeMethod NextGenWorkshop.Editor.DemoReleaseBuild.BuildFromCommandLine -logFile Logs/release-build.log
     /// </summary>
     public static class DemoReleaseBuild
     {
@@ -23,7 +23,7 @@ namespace DNPDemo.Editor
 
         static string RepoRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
 
-        [MenuItem("DNP Demo/Build/Release APK")]
+        [MenuItem("NextGen Workshop/Build/Release APK")]
         public static void BuildFromMenu()
         {
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
@@ -57,7 +57,7 @@ namespace DNPDemo.Editor
         {
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
             {
-                Debug.LogError("[DNPDemo] Release APK: -buildTarget Android を付けて実行してください。");
+                Debug.LogError("[NextGenWorkshop] Release APK: -buildTarget Android を付けて実行してください。");
                 EditorApplication.Exit(1);
                 return;
             }
@@ -65,7 +65,7 @@ namespace DNPDemo.Editor
             GitState git = GitState.Read(RepoRoot);
             if (git.ChangedFileCount > 0)
             {
-                Debug.LogWarning($"[DNPDemo] Release APK: コミットしていない変更が {git.ChangedFileCount} 件あります。APK にはこれらの変更も含まれます。");
+                Debug.LogWarning($"[NextGenWorkshop] Release APK: コミットしていない変更が {git.ChangedFileCount} 件あります。APK にはこれらの変更も含まれます。");
             }
 
             EditorApplication.Exit(Build(git, out _) ? 0 : 1);
@@ -73,12 +73,12 @@ namespace DNPDemo.Editor
 
         static bool Build(GitState git, out string apkPath)
         {
-            DNPDemoProjectSetup.RunAll();
+            NextGenWorkshopProjectSetup.RunAll();
             EditorUserBuildSettings.buildAppBundle = false;
             EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
 
             string label = $"{DateTime.Now:yyyyMMdd-HHmm}-{git.ShortCommit}";
-            apkPath = Path.Combine(RepoRoot, "Builds", "Release", $"DNPDemo_{label}.apk");
+            apkPath = Path.Combine(RepoRoot, "Builds", "Release", $"NextGenWorkshop_{label}.apk");
             Directory.CreateDirectory(Path.GetDirectoryName(apkPath));
 
             var options = new BuildPlayerOptions
@@ -106,11 +106,11 @@ namespace DNPDemo.Editor
 
             if (report.summary.result != BuildResult.Succeeded)
             {
-                Debug.LogError($"[DNPDemo] Release APK: ビルドに失敗しました（{report.summary.result}、エラー {report.summary.totalErrors} 件）。");
+                Debug.LogError($"[NextGenWorkshop] Release APK: ビルドに失敗しました（{report.summary.result}、エラー {report.summary.totalErrors} 件）。");
                 return false;
             }
 
-            Debug.Log($"[DNPDemo] Release APK: {apkPath}（versionName {label}）");
+            Debug.Log($"[NextGenWorkshop] Release APK: {apkPath}（versionName {label}）");
             return true;
         }
 
@@ -153,7 +153,7 @@ namespace DNPDemo.Editor
                 }
                 catch (Exception exception)
                 {
-                    Debug.LogWarning($"[DNPDemo] Release APK: git を実行できませんでした（{exception.Message}）。");
+                    Debug.LogWarning($"[NextGenWorkshop] Release APK: git を実行できませんでした（{exception.Message}）。");
                     return null;
                 }
             }

@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Collections;
 using System.Reflection;
-using DNPDemo.Venus;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Venus;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class ModelTransitionTests
     {
@@ -64,13 +64,13 @@ namespace DNPDemo.Tests
         static Shader FindTestShader()
         {
             Shader shader = AssetDatabase.LoadAssetAtPath<Shader>(
-                "Assets/DNPDemo/Art/Venus/Materials/ModelTransition.shader");
+                "Assets/NextGenWorkshop/Art/Venus/Materials/ModelTransition.shader");
             if (shader != null)
             {
                 return shader;
             }
-            Debug.LogError("ModelTransitionTest: Assets/DNPDemo/Art/Venus/Materials/ModelTransition.shader was not found.");
-            throw new System.InvalidOperationException("ModelTransitionTest: DNPDemo/ModelTransition shader is missing.");
+            Debug.LogError("ModelTransitionTest: Assets/NextGenWorkshop/Art/Venus/Materials/ModelTransition.shader was not found.");
+            throw new System.InvalidOperationException("ModelTransitionTest: NextGenWorkshop/ModelTransition shader is missing.");
         }
 
         void SetProfile(ModelTransition transition, ModelTransitionProfile profile)
@@ -324,7 +324,7 @@ namespace DNPDemo.Tests
             get
             {
                 var catalog = AssetDatabase.LoadAssetAtPath<VenusVersionCatalog>(
-                    "Assets/DNPDemo/Data/Venus/VenusVersions.asset");
+                    "Assets/NextGenWorkshop/Data/Venus/VenusVersions.asset");
                 if (catalog == null)
                 {
                     yield break;
@@ -371,7 +371,7 @@ namespace DNPDemo.Tests
         VenusVersion FindCatalogVersion(string id)
         {
             var catalog = AssetDatabase.LoadAssetAtPath<VenusVersionCatalog>(
-                "Assets/DNPDemo/Data/Venus/VenusVersions.asset");
+                "Assets/NextGenWorkshop/Data/Venus/VenusVersions.asset");
             return catalog != null ? catalog.Find(id) : null;
         }
 
@@ -547,8 +547,8 @@ namespace DNPDemo.Tests
 
             GameObject focus = Track(new GameObject("FocusZone"));
             focus.transform.position = new Vector3(4f, 1f, -2f);
-            var zone = focus.AddComponent<DNPDemo.Interaction.DetectionZone>();
-            zone.ShapeType = DNPDemo.Interaction.ZoneShapeType.Box;
+            var zone = focus.AddComponent<NextGenWorkshop.Interaction.DetectionZone>();
+            zone.ShapeType = NextGenWorkshop.Interaction.ZoneShapeType.Box;
             zone.BoxSize = new Vector3(0.5f, 0.6f, 0.7f);
             TestBinding.Bind(focus, "FocusZone");
 
@@ -693,7 +693,7 @@ namespace DNPDemo.Tests
             directorSo.FindProperty("_scenario").objectReferenceValue = scenario;
             directorSo.ApplyModifiedPropertiesWithoutUndo();
 
-            var roles = directorGo.AddComponent<DNPDemo.Roles.DemoRoleService>();
+            var roles = directorGo.AddComponent<NextGenWorkshop.Roles.DemoRoleService>();
             directorSo = new SerializedObject(director);
             directorSo.FindProperty("_roles").objectReferenceValue = roles;
             directorSo.ApplyModifiedPropertiesWithoutUndo();

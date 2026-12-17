@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>Pauses the timeline.</summary>
     [Serializable]

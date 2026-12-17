@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
     [DisallowMultipleComponent]
     [RequireComponent(typeof(VenusStatue))]

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
     /// <summary>
     /// One version of the statue (armless, Ver 1.0 … Ver 3.1): the whole-body model shown for it and the name players see.
@@ -10,10 +10,10 @@ namespace DNPDemo.Venus
     /// <see cref="Parent"/>, <see cref="StartsBranch"/> and <see cref="Thumbnail"/> are for the branch view of the history
     /// panel: the parent is the version this one was made from, a version that starts a branch (another person's take on
     /// the parent) is drawn on a row of its own, and the thumbnail is an image of the model made in the editor
-    /// (DNP Demo/Create/Venus Thumbnails), to be made again whenever the model is replaced.
+    /// (NextGen Workshop/Create/Venus Thumbnails), to be made again whenever the model is replaced.
     /// </para>
     /// </summary>
-    [CreateAssetMenu(menuName = "DNP Demo/Venus Version", fileName = "VenusVersion")]
+    [CreateAssetMenu(menuName = "NextGen Workshop/Venus Version", fileName = "VenusVersion")]
     public sealed class VenusVersion : ScriptableObject
     {
         [Tooltip("Stable identifier, used in logs and when a version travels over the network. Keep it unchanged when the model is replaced.")]
@@ -34,7 +34,7 @@ namespace DNPDemo.Venus
         [Tooltip("True when this version starts a new branch off its parent instead of continuing the parent's line. Drawn on a new row of the history panel's branch view.")]
         [SerializeField] bool _startsBranch;
 
-        [Tooltip("Image of the model for the history panel's branch view. Made by DNP Demo/Create/Venus Thumbnails; make it again after replacing the model.")]
+        [Tooltip("Image of the model for the history panel's branch view. Made by NextGen Workshop/Create/Venus Thumbnails; make it again after replacing the model.")]
         [SerializeField] Texture2D _thumbnail;
 
         public string Id => _id;

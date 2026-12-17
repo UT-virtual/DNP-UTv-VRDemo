@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// Which version of the history the detail view of the panel shows, and stepping back and forth through the list.

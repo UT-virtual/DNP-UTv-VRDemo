@@ -1,16 +1,16 @@
 using System.Collections.Generic;
-using DNPDemo.Editor;
-using DNPDemo.Environment;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Background;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Environment;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Background;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class BackgroundTests
     {

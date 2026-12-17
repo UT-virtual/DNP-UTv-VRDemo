@@ -1,4 +1,4 @@
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// Render queues that let the history preview stand behind the panel and still show over its background.

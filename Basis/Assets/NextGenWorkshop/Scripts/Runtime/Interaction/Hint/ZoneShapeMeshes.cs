@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Hint
+namespace NextGenWorkshop.Interaction.Hint
 {
     /// <summary>
     /// Meshes of the <see cref="DetectionZone"/> shapes, in the zone's local space, for <see cref="HintZoneView"/>.

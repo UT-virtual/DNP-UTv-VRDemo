@@ -1,9 +1,9 @@
 using System;
-using DNPDemo.Interaction.Stroke;
+using NextGenWorkshop.Interaction.Stroke;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class StrokeMessageTests
     {

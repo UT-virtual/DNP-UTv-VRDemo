@@ -1,7 +1,7 @@
 // Dissolve effect included by ModelTransition.shader. The including shader declares the properties
 // (inside its UnityPerMaterial buffer) and passes them in, so this file holds functions only.
-#ifndef DNPDEMO_DISSOLVE_INCLUDED
-#define DNPDEMO_DISSOLVE_INCLUDED
+#ifndef NEXTGENWORKSHOP_DISSOLVE_INCLUDED
+#define NEXTGENWORKSHOP_DISSOLVE_INCLUDED
 
 // Noise (0..1) at a world position, read from a tiling noise texture on the three axis planes and blended by the
 // normal (triplanar), so it needs no UVs and stays put on a model that does not move. Scale is repeats per metre.

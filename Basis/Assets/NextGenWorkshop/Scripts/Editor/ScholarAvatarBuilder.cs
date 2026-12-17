@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.Events;
@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Puts the VRoid models (VRM 0.x) of scholar A and B into their prefab variants.
@@ -28,9 +28,9 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class ScholarAvatarBuilder
     {
-        const string ArtFolder = DNPDemoProjectSetup.Root + "/Art/Scholars";
+        const string ArtFolder = NextGenWorkshopProjectSetup.Root + "/Art/Scholars";
         const string SourceFolder = ArtFolder + "/Source~";
-        const string PrefabFolder = DNPDemoProjectSetup.Root + "/Prefabs";
+        const string PrefabFolder = NextGenWorkshopProjectSetup.Root + "/Prefabs";
         public const string ScholarsPrefabPath = PrefabFolder + "/Scholars.prefab";
         public const string IdleControllerPath = ArtFolder + "/AC_ScholarIdle.controller";
         const string IdleClipSourcePath = "Packages/com.unity.3rdpersondemo/Stand--Idle.anim.fbx";
@@ -115,7 +115,7 @@ namespace DNPDemo.Editor
             public Vector3 SubtitleAnchorPosition => new Vector3(Head.x, TopY + SubtitleClearance, Head.z) + Lift;
         }
 
-        [MenuItem("DNP Demo/Create/Scholar Avatars/1. Import VRM Models")]
+        [MenuItem("NextGen Workshop/Create/Scholar Avatars/1. Import VRM Models")]
         public static void ImportModels()
         {
             foreach (ScholarAvatar scholar in Scholars)
@@ -128,10 +128,10 @@ namespace DNPDemo.Editor
                 EnsureFolder(scholar.ModelFolder);
                 VRM.vrmAssetPostprocessor.ImportVrmAndCreatePrefab(vrmPath, UniGLTF.UnityPath.FromUnityPath(scholar.ModelPrefabPath));
             }
-            Debug.Log("[DNPDemo] Importing the scholar VRMs. When the console shows 'Import complete' for both, run DNP Demo/Create/Scholar Avatars/2. Build Scholar Prefabs.");
+            Debug.Log("[NextGenWorkshop] Importing the scholar VRMs. When the console shows 'Import complete' for both, run NextGen Workshop/Create/Scholar Avatars/2. Build Scholar Prefabs.");
         }
 
-        [MenuItem("DNP Demo/Create/Scholar Avatars/2. Build Scholar Prefabs")]
+        [MenuItem("NextGen Workshop/Create/Scholar Avatars/2. Build Scholar Prefabs")]
         public static void BuildPrefabs()
         {
             AnimatorController idle = CreateOrUpdateIdleController();
@@ -149,7 +149,7 @@ namespace DNPDemo.Editor
                 IdlePose pose = poses[i];
                 GameObject model = PrepareModel(scholar, idle, pose);
                 BuildVariant(scholar, model, pose);
-                Debug.Log($"[DNPDemo] {scholar.Name}: soles at {pose.FootY:F3} m, top at {pose.TopY:F3} m, mouth at {pose.Mouth.y:F3} m before the lift.");
+                Debug.Log($"[NextGenWorkshop] {scholar.Name}: soles at {pose.FootY:F3} m, top at {pose.TopY:F3} m, mouth at {pose.Mouth.y:F3} m before the lift.");
                 LogBounds(scholar, model, pose);
             }
             RevertBoundsOverridesInScholarsPrefab();
@@ -289,7 +289,7 @@ namespace DNPDemo.Editor
                 string path = AnimationUtility.CalculateTransformPath(renderer.transform, model.transform);
                 Bounds bounds = renderer.localBounds;
                 float floorHeight = pose.BoundsSpaceToModel[path].MultiplyPoint3x4(bounds.center).y + pose.Lift.y;
-                Debug.Log($"[DNPDemo] {scholar.Name}/{path}: localBounds centre {bounds.center:F3}, extents {bounds.extents:F3} " +
+                Debug.Log($"[NextGenWorkshop] {scholar.Name}/{path}: localBounds centre {bounds.center:F3}, extents {bounds.extents:F3} " +
                     $"in '{BoundsSpace(renderer).name}'; centre {floorHeight:F3} m above the floor in the idle pose.");
             }
         }
@@ -304,7 +304,7 @@ namespace DNPDemo.Editor
 
         static GameObject LoadImportedModel(ScholarAvatar scholar) =>
             AssetDatabase.LoadAssetAtPath<GameObject>(scholar.ModelPrefabPath)
-            ?? throw new InvalidOperationException($"{scholar.ModelPrefabPath} is missing. Run DNP Demo/Create/Scholar Avatars/1. Import VRM Models first.");
+            ?? throw new InvalidOperationException($"{scholar.ModelPrefabPath} is missing. Run NextGen Workshop/Create/Scholar Avatars/1. Import VRM Models first.");
 
         static Vector3 MovedVertexCentre(Mesh mesh, string blendShape, Vector3[] posedVertices)
         {
@@ -514,7 +514,7 @@ namespace DNPDemo.Editor
             string[] missing = Vowels.Where(v => lipSync.profile.mfccs.All(m => m.name != v)).ToArray();
             if (missing.Length > 0)
             {
-                Debug.LogWarning($"[DNPDemo] {scholar.Name}: the uLipSync profile {lipSync.profile.name} has no {string.Join(", ", missing)}; the mouth never makes those vowels.", lipSync.profile);
+                Debug.LogWarning($"[NextGenWorkshop] {scholar.Name}: the uLipSync profile {lipSync.profile.name} has no {string.Join(", ", missing)}; the mouth never makes those vowels.", lipSync.profile);
             }
 
             if (!root.TryGetComponent(out uLipSync.uLipSyncBlendShape mouth))
@@ -608,7 +608,7 @@ namespace DNPDemo.Editor
         {
             if (count > 0)
             {
-                Debug.Log($"[DNPDemo] Reverted {count} bounds override(s) of the scholar meshes in {path}.");
+                Debug.Log($"[NextGenWorkshop] Reverted {count} bounds override(s) of the scholar meshes in {path}.");
             }
         }
 

@@ -4,7 +4,7 @@ using System.Net.Sockets;
 using TMPro;
 using UnityEngine;
 
-namespace DNPDemo.Lobby
+namespace NextGenWorkshop.Lobby
 {
     /// <summary>
     /// Numeric keypad for typing the host's IPv4 address in VR, where a system keyboard is awkward.

@@ -1,10 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using DNPDemo.Editor;
-using DNPDemo.Environment;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Environment;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -14,7 +14,7 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class EnvironmentPresetTests
     {
@@ -416,7 +416,7 @@ namespace DNPDemo.Tests
             var room = AssetDatabase.LoadAssetAtPath<GameObject>(EnvironmentPresetBuilder.ExhibitionRoomPrefabPath);
             Assert.IsNotNull(room, EnvironmentPresetBuilder.ExhibitionRoomPrefabPath);
             var group = room.GetComponent<EnvironmentFadeGroup>();
-            Assert.IsNotNull(group, "Env_ExhibitionRoom needs an EnvironmentFadeGroup. Run DNP Demo/Setup/Build Environment Presets.");
+            Assert.IsNotNull(group, "Env_ExhibitionRoom needs an EnvironmentFadeGroup. Run NextGen Workshop/Setup/Build Environment Presets.");
 
             Renderer[] renderers = room.GetComponentsInChildren<Renderer>(true);
             var listed = new HashSet<Renderer>();

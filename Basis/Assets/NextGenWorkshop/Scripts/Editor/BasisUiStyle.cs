@@ -3,9 +3,9 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using static DNPDemo.Editor.WorldUiBuilder;
+using static NextGenWorkshop.Editor.WorldUiBuilder;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Builds world-space uGUI parts that look like the Basis menus, from the sprites, icons and colours of the Basis SDK

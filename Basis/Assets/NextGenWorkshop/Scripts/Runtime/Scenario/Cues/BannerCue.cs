@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>Fades the full-view banner (for example "WORKSHOP COMPLETE") in or out. Persistent.</summary>
     [Serializable]

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static DNPDemo.Interaction.PayloadCodec;
+using static NextGenWorkshop.Interaction.PayloadCodec;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>
     /// Payload of <see cref="SelectionTool"/> progress (inside an <see cref="InteractionMessage"/>): a confirmed

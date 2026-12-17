@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// The branch view of the history panel: a card per reached version, placed by <see cref="HistoryTree"/> and joined

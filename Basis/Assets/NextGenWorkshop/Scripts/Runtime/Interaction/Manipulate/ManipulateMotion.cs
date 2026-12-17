@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     /// <summary>
     /// Moves a manipulated object's transform in world space in one of three ways: placed at once (the actor's own drag,

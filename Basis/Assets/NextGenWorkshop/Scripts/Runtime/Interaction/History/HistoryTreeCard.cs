@@ -1,10 +1,10 @@
 using System;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// One version in the branch view of the history panel: its thumbnail and name on a button. The version the statue

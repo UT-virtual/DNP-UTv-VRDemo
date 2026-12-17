@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Environment;
+using NextGenWorkshop.Environment;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Background
+namespace NextGenWorkshop.Interaction.Background
 {
     /// <summary>
     /// Applying a generated background from the background panel. While the part is current, <see cref="TargetPreset"/>

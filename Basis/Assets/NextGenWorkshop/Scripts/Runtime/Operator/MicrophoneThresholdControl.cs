@@ -1,9 +1,9 @@
-using DNPDemo.Interaction.Voice;
+using NextGenWorkshop.Interaction.Voice;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Operator
+namespace NextGenWorkshop.Operator
 {
     /// <summary>
     /// Operator panel section for tuning the voice command threshold (<see cref="VoiceCommandSettings"/>) to the venue.

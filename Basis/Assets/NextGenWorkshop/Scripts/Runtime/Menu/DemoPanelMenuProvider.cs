@@ -1,6 +1,6 @@
 using Basis.BasisUI;
 
-namespace DNPDemo.Menu
+namespace NextGenWorkshop.Menu
 {
     /// <summary>
     /// A menu entry that opens a Basis menu panel next to the hotbar. Pressing the hotbar button toggles the panel.

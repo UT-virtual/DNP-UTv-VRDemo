@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     /// <summary>
     /// How far a manipulated object has been moved from where the part started. Only the field of the constraint's kind

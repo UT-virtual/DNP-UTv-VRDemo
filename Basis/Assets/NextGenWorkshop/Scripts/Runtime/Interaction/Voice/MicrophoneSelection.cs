@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>
     /// Which microphone Basis records from. Basis opens a device by name and keeps the choice per device mode (desktop,
@@ -83,7 +83,7 @@ namespace DNPDemo.Interaction.Voice
             }
 #if !BASIS_DISABLE_MICROPHONE
             SMDMicrophone.SetMicrophone(next);
-            Debug.Log($"[DNPDemo] マイクを「{next}」に切り替えました。");
+            Debug.Log($"[NextGenWorkshop] マイクを「{next}」に切り替えました。");
 #endif
         }
 

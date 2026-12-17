@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// A region the tools test against: a single <see cref="DetectionZone"/> or a <see cref="DetectionZoneGroup"/>.
@@ -54,7 +54,7 @@ namespace DNPDemo.Interaction
             IDetectionVolume volume = Find(target);
             if (volume == null)
             {
-                Debug.LogError($"[DNPDemo] キー「{key}」のオブジェクトに DetectionZoneGroup も DetectionZone もありません。", target);
+                Debug.LogError($"[NextGenWorkshop] キー「{key}」のオブジェクトに DetectionZoneGroup も DetectionZone もありません。", target);
             }
             return volume;
         }

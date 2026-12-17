@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.IO;
-using DNPDemo.Audio;
+using NextGenWorkshop.Audio;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Sets up the sound effects: the catalog (<see cref="SeCatalog"/>) that maps each <see cref="SeEvent"/> to its file
@@ -18,8 +18,8 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class SoundEffectsSetup
     {
-        public const string Folder = DNPDemoProjectSetup.Root + "/Audio/SE";
-        public const string CatalogPath = DNPDemoProjectSetup.Root + "/Data/SeCatalog.asset";
+        public const string Folder = NextGenWorkshopProjectSetup.Root + "/Audio/SE";
+        public const string CatalogPath = NextGenWorkshopProjectSetup.Root + "/Data/SeCatalog.asset";
 
         /// <summary>File of each event in <see cref="Folder"/>. Keep it in line with the table in README.md.</summary>
         public static readonly IReadOnlyDictionary<SeEvent, string> FileNames = new Dictionary<SeEvent, string>
@@ -35,7 +35,7 @@ namespace DNPDemo.Editor
             [SeEvent.Fail] = "se_fail.mp3",
         };
 
-        [MenuItem("DNP Demo/Setup/Install Sound Effects")]
+        [MenuItem("NextGen Workshop/Setup/Install Sound Effects")]
         public static void InstallFromMenu()
         {
             SeCatalog catalog = CreateOrUpdateCatalog();
@@ -53,11 +53,11 @@ namespace DNPDemo.Editor
             }
             if (missing.Count > 0)
             {
-                Debug.LogWarning($"[DNPDemo] 効果音のファイルが {missing.Count} 件ありません。置いたあとにもう一度実行してください（無いものは無音になります）。\n{string.Join("\n", missing)}", catalog);
+                Debug.LogWarning($"[NextGenWorkshop] 効果音のファイルが {missing.Count} 件ありません。置いたあとにもう一度実行してください（無いものは無音になります）。\n{string.Join("\n", missing)}", catalog);
             }
             else
             {
-                Debug.Log($"[DNPDemo] 効果音を設定しました（{FileNames.Count} 件）。", catalog);
+                Debug.Log($"[NextGenWorkshop] 効果音を設定しました（{FileNames.Count} 件）。", catalog);
             }
         }
 
@@ -79,7 +79,7 @@ namespace DNPDemo.Editor
                 catalog = ScriptableObject.CreateInstance<SeCatalog>();
                 Directory.CreateDirectory(Path.GetDirectoryName(CatalogPath));
                 AssetDatabase.CreateAsset(catalog, CatalogPath);
-                Debug.Log($"[DNPDemo] Created {CatalogPath}");
+                Debug.Log($"[NextGenWorkshop] Created {CatalogPath}");
             }
             Undo.RecordObject(catalog, "Update SE Catalog");
             bool changed = false;

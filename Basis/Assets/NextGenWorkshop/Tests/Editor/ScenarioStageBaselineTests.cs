@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
     /// <see cref="ScenarioStage.ResetToBaseline"/> returns keyed objects to their state at scene load, so what a tool or a

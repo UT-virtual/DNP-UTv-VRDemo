@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     /// <summary>
     /// Draws a translucent copy (the ghost) of a manipulated object at the pose it should reach. The meshes of the
@@ -52,7 +52,7 @@ namespace DNPDemo.Interaction.Manipulate
             }
             if (_material == null)
             {
-                Debug.LogError("[DNPDemo] ManipulateGhostView: マテリアルが設定されていません。", this);
+                Debug.LogError("[NextGenWorkshop] ManipulateGhostView: マテリアルが設定されていません。", this);
                 return;
             }
             target.GetComponentsInChildren(false, _filters);

@@ -1,7 +1,7 @@
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 using UnityEngine;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>
     /// What another device needs, besides the pose, to draw a player's pen: its mode, the selection radius, the

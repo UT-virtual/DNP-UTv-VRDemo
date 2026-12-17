@@ -1,4 +1,4 @@
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// What the spatial pen does. Players pick the pen's mode on the main menu (<see cref="Pen.PenModeSelection"/>);

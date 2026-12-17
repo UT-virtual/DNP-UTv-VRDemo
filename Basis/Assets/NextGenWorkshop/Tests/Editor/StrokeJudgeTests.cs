@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Stroke;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Stroke;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class StrokeJudgeTests
     {

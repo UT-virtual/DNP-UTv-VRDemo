@@ -1,6 +1,6 @@
 using System;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     public enum InteractionMessageType : byte
     {

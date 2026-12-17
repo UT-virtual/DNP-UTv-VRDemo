@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// The turning miniature of a version on the history panel. A <see cref="VenusStatue"/> under this transform builds

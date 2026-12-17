@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace DNPDemo.Audio
+namespace NextGenWorkshop.Audio
 {
     /// <summary>
     /// Lowers sound effects while a voice line plays, so a line stays clear over an effect that overlaps it. The gain moves
     /// to <see cref="LineGain"/> while a line plays and back to 1 afterwards, over <see cref="FadeSeconds"/> rather than at
     /// once. It multiplies the source's own volume, on top of the per-event volumes (catalog, sound cue). Used for the
-    /// interaction effects (<see cref="SePlayer"/>) and the scenario's effects (<see cref="DNPDemo.Scenario.ScenarioStage"/>).
+    /// interaction effects (<see cref="SePlayer"/>) and the scenario's effects (<see cref="NextGenWorkshop.Scenario.ScenarioStage"/>).
     /// </summary>
     public sealed class SeDucking
     {

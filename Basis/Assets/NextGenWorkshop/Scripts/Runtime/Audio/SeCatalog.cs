@@ -2,20 +2,20 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Audio
+namespace NextGenWorkshop.Audio
 {
     /// <summary>
     /// The clip and volume of each <see cref="SeEvent"/>, and the master volume of every sound effect. The clips are not
     /// in the repository (see README), so any entry may have no clip; such an event is silent. Generated from the menu
-    /// "DNP Demo/Setup/Install Sound Effects".
+    /// "NextGen Workshop/Setup/Install Sound Effects".
     /// <para>
     /// The master volume (<see cref="MasterVolume"/>) is the one place to set how loud the effects are: the interaction
-    /// effects (<see cref="SePlayer"/>) and the scenario's sound cues (<see cref="DNPDemo.Scenario.ScenarioStage"/>) both
+    /// effects (<see cref="SePlayer"/>) and the scenario's sound cues (<see cref="NextGenWorkshop.Scenario.ScenarioStage"/>) both
     /// play at it. The per-event volume here and the volume of a sound cue default to 1 and only lower one sound against
     /// the others. Lowering the effects while a line plays is separate (<see cref="SeDucking"/>).
     /// </para>
     /// </summary>
-    [CreateAssetMenu(menuName = "DNP Demo/SE Catalog", fileName = "SeCatalog")]
+    [CreateAssetMenu(menuName = "NextGen Workshop/SE Catalog", fileName = "SeCatalog")]
     public sealed class SeCatalog : ScriptableObject
     {
         [Serializable]

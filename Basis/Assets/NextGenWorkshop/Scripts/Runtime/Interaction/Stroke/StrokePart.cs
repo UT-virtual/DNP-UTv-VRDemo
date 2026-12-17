@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     /// <summary>What a stroke part asks the actor to draw.</summary>
     public enum StrokeGoal

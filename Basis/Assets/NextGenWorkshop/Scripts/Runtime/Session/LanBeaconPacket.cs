@@ -1,18 +1,18 @@
 using System;
 using System.Text;
 
-namespace DNPDemo.Session
+namespace NextGenWorkshop.Session
 {
     /// <summary>
     /// Payload of the UDP broadcast Player A's device sends so Player B can find it.
-    /// Layout: "DNPD" (4) | version (1) | server port, little endian (2) | name length (1) | name, UTF-8.
+    /// Layout: "NGWS" (4) | version (1) | server port, little endian (2) | name length (1) | name, UTF-8.
     /// </summary>
     public readonly struct LanBeaconPacket : IEquatable<LanBeaconPacket>
     {
         public const byte CurrentVersion = 1;
         public const int MaxSessionNameBytes = 64;
 
-        static readonly byte[] Magic = { (byte)'D', (byte)'N', (byte)'P', (byte)'D' };
+        static readonly byte[] Magic = { (byte)'N', (byte)'G', (byte)'W', (byte)'S' };
         const int HeaderLength = 4 + 1 + 2 + 1;
 
         public readonly ushort ServerPort;

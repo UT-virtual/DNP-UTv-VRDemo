@@ -1,14 +1,14 @@
 using System.Collections.Generic;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// The whole scenario as data. Revisions of the script are made by editing this asset;
-    /// the initial asset is generated from the menu "DNP Demo/Create/Scenario Data".
+    /// the initial asset is generated from the menu "NextGen Workshop/Create/Scenario Data".
     /// </summary>
-    [CreateAssetMenu(menuName = "DNP Demo/Scenario Data", fileName = "ScenarioData")]
+    [CreateAssetMenu(menuName = "NextGen Workshop/Scenario Data", fileName = "ScenarioData")]
     public sealed class ScenarioData : ScriptableObject
     {
         /// <summary>Step indices travel as 16-bit values on the network.</summary>

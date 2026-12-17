@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>
     /// Estimates how much of a zone's volume a selection covers. Probe points are laid on a regular grid over the

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Hint
+namespace NextGenWorkshop.Interaction.Hint
 {
     /// <summary>
     /// Shows the hint of the running interaction part (<see cref="InteractionPart.Hint"/>) when the part is still not done
@@ -45,7 +45,7 @@ namespace DNPDemo.Interaction.Hint
         {
             if (_runner == null)
             {
-                Debug.LogError("[DNPDemo] InteractionHintPresenter needs an InteractionRunner reference.", this);
+                Debug.LogError("[NextGenWorkshop] InteractionHintPresenter needs an InteractionRunner reference.", this);
                 return;
             }
             _runner.StateChanged += Sync;
@@ -116,7 +116,7 @@ namespace DNPDemo.Interaction.Hint
                 _zoneView.Show(_volumes);
             }
             _visible = true;
-            Debug.Log($"[DNPDemo] ステップ {_session.Step?.Id} のパート {_session.PartIndex} のヒントを表示します（ゾーン {_volumes.Count} 個）。", this);
+            Debug.Log($"[NextGenWorkshop] ステップ {_session.Step?.Id} のパート {_session.PartIndex} のヒントを表示します（ゾーン {_volumes.Count} 個）。", this);
             Changed?.Invoke();
         }
 

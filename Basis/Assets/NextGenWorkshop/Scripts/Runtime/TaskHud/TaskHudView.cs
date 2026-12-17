@@ -1,12 +1,12 @@
 using System.Text;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Hint;
-using DNPDemo.Pen;
-using DNPDemo.Presentation;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Hint;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Presentation;
 using TMPro;
 using UnityEngine;
 
-namespace DNPDemo.TaskHud
+namespace NextGenWorkshop.TaskHud
 {
     /// <summary>
     /// The task HUD: a small panel above the player's free hand that shows the running step (<see cref="TaskHudContent"/>)

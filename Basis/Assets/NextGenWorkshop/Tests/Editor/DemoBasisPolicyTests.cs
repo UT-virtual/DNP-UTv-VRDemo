@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Basis.BasisUI;
-using DNPDemo.BasisPolicy;
-using DNPDemo.Menu;
+using NextGenWorkshop.BasisPolicy;
+using NextGenWorkshop.Menu;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class DemoBasisPolicyTests
     {

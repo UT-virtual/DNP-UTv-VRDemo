@@ -1,8 +1,8 @@
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>Gives test objects a scenario key, as <see cref="ScenarioObjectBinding"/> does in the scene.</summary>
     static class TestBinding

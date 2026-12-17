@@ -1,8 +1,8 @@
 using Basis.BasisUI;
-using DNPDemo.Interaction.Background;
+using NextGenWorkshop.Interaction.Background;
 using UnityEngine;
 
-namespace DNPDemo.Menu
+namespace NextGenWorkshop.Menu
 {
     /// <summary>Menu entry that closes the main menu and opens the background panel (<see cref="BackgroundPanel"/>) in front of the view.</summary>
     public sealed class BackgroundMenuProvider : DemoMenuProvider
@@ -19,7 +19,7 @@ namespace DNPDemo.Menu
             BackgroundPanel panel = BackgroundPanel.Active;
             if (panel == null)
             {
-                Debug.LogWarning("[DNPDemo] シーンに BackgroundPanel がないため、背景パネルを開けません。");
+                Debug.LogWarning("[NextGenWorkshop] シーンに BackgroundPanel がないため、背景パネルを開けません。");
                 return;
             }
             BasisMainMenu.Close();

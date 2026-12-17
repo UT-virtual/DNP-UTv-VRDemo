@@ -1,4 +1,4 @@
-namespace DNPDemo
+namespace NextGenWorkshop
 {
     /// <summary>
     /// Player roles from the scenario. Which device gets which role is decided by <see cref="Roles.DemoRoleService"/>.

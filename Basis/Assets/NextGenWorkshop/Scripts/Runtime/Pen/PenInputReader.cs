@@ -4,7 +4,7 @@ using Basis.Scripts.TransformBinders.BoneControl;
 using Basis.Scripts.UI;
 using UnityEngine.InputSystem;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>One frame of the controls that operate a held pen.</summary>
     public struct PenInputFrame

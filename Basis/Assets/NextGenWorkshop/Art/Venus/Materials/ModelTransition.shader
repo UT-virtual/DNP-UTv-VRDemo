@@ -3,7 +3,7 @@
 // new one dissolves in (Dissolve.hlsl), and a scan line runs down both (ScanLine.hlsl).
 // Driven by ModelTransition every frame: _Cutoff (0 shown .. 1 hidden), _ScanFade (0..1, fades the scan line in and out
 // over the transition) and _BoundsMin / _BoundsMax (the box the scan line runs through). The rest are for tuning.
-Shader "DNPDemo/ModelTransition"
+Shader "NextGenWorkshop/ModelTransition"
 {
     Properties
     {

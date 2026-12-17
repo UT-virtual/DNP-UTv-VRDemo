@@ -1,10 +1,10 @@
 using System;
-using DNPDemo.Environment;
+using NextGenWorkshop.Environment;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Interaction.Background
+namespace NextGenWorkshop.Interaction.Background
 {
     /// <summary>
     /// One background on the background panel: its panorama and name on a button. The background on show is framed, and

@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using Basis.Scripts.Device_Management.Devices;
 using Basis.Scripts.TransformBinders.BoneControl;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 using UnityEngine;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>
     /// Operates the local player's pen and is the one source of pen input for the tools.

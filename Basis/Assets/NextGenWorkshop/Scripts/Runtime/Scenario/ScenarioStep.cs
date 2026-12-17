@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Interaction;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Scenario.Cues;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// One step of the scenario. Entering a step plays its cues in order; <see cref="Completion"/> decides

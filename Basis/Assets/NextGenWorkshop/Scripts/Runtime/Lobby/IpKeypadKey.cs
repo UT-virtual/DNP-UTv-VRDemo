@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Lobby
+namespace NextGenWorkshop.Lobby
 {
     /// <summary>One key of <see cref="IpKeypad"/>. Place under the keypad; it is discovered automatically.</summary>
     [RequireComponent(typeof(Button))]

@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 using UnityEngine;
 
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>
     /// Plays the <see cref="GuideSnapEffect"/> on the object bound to <see cref="Key"/> and waits until its line has
@@ -38,7 +38,7 @@ namespace DNPDemo.Scenario.Cues
             }
             if (!target.TryGetComponent(out GuideSnapEffect effect))
             {
-                Debug.LogWarning($"[DNPDemo] キー「{Key}」のオブジェクトに GuideSnapEffect がありません。", target);
+                Debug.LogWarning($"[NextGenWorkshop] キー「{Key}」のオブジェクトに GuideSnapEffect がありません。", target);
                 yield break;
             }
             effect.Play(TravelSeconds);

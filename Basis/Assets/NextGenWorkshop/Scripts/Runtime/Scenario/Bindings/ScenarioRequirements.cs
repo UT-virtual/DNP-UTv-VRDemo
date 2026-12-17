@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// The scene bindings a scenario relies on, gathered from its cues (<see cref="Cues.ScenarioCue.CollectRequirements"/>).

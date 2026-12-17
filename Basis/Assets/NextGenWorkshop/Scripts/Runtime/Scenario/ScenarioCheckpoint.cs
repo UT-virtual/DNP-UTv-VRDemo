@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// Remembers on the device with scenario authority which step the run is at, so that a run cut short by a restart of
@@ -11,7 +11,7 @@ namespace DNPDemo.Scenario
     /// </summary>
     public static class ScenarioCheckpoint
     {
-        const string LastStepIdKey = "DNPDemo.Scenario.LastStepId";
+        const string LastStepIdKey = "NextGenWorkshop.Scenario.LastStepId";
 
         /// <summary>Stores <paramref name="stepId"/> as the step the run is at.</summary>
         public static void Save(string stepId)

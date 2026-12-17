@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// Progress payload of <see cref="HistoryTool"/>: the <see cref="Venus.VenusVersion.Id"/> of the version the actor

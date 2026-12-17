@@ -1,11 +1,11 @@
 using System.Text;
-using DNPDemo.Presentation;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Presentation;
+using NextGenWorkshop.Scenario;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Operator
+namespace NextGenWorkshop.Operator
 {
     /// <summary>
     /// Hidden panel for exhibition staff: shows the current step and moves the scenario next / back, to any chosen step,
@@ -58,7 +58,7 @@ namespace DNPDemo.Operator
         {
             if (_director == null)
             {
-                Debug.LogError("[DNPDemo] OperatorPanel needs a ScenarioDirector reference.", this);
+                Debug.LogError("[NextGenWorkshop] OperatorPanel needs a ScenarioDirector reference.", this);
                 return;
             }
             _director.StepChanged += Refresh;

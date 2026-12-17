@@ -1,4 +1,4 @@
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// Decides when the hint of the running part appears: <see cref="InteractionHint.DelaySeconds"/> after

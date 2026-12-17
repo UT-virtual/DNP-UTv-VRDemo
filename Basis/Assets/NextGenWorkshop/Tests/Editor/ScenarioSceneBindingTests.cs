@@ -1,24 +1,24 @@
 using System.Collections.Generic;
 using System.Linq;
-using DNPDemo.Editor;
-using DNPDemo.Environment;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Interaction.Selection;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
-using DNPDemo.Venus;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Environment;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Selection;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
+using NextGenWorkshop.Venus;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
-    /// Checks that DNPDemo_Main provides every speaker and object key the scenario data refers to,
+    /// Checks that NextGenWorkshop_Main provides every speaker and object key the scenario data refers to,
     /// and that no binding is declared twice.
     /// </summary>
     public class ScenarioSceneBindingTests
@@ -29,10 +29,10 @@ namespace DNPDemo.Tests
         [OneTimeSetUp]
         public void OpenScene()
         {
-            _scene = SceneManager.GetSceneByPath(DNPDemoProjectSetup.MainScenePath);
+            _scene = SceneManager.GetSceneByPath(NextGenWorkshopProjectSetup.MainScenePath);
             if (!_scene.isLoaded)
             {
-                _scene = EditorSceneManager.OpenScene(DNPDemoProjectSetup.MainScenePath, OpenSceneMode.Additive);
+                _scene = EditorSceneManager.OpenScene(NextGenWorkshopProjectSetup.MainScenePath, OpenSceneMode.Additive);
                 _openedByTest = true;
             }
         }
@@ -57,7 +57,7 @@ namespace DNPDemo.Tests
         public void SceneProvidesEverythingTheScenarioUses()
         {
             var data = AssetDatabase.LoadAssetAtPath<ScenarioData>(ScenarioDataBuilder.AssetPath);
-            Assert.IsNotNull(data, $"{ScenarioDataBuilder.AssetPath} (create it from DNP Demo/Create/Scenario Data)");
+            Assert.IsNotNull(data, $"{ScenarioDataBuilder.AssetPath} (create it from NextGen Workshop/Create/Scenario Data)");
 
             List<string> missing = data.CollectRequirements().FindMissing(ScenarioBindingSet.Collect(_scene));
             Assert.IsEmpty(missing, string.Join("\n", missing));
@@ -71,7 +71,7 @@ namespace DNPDemo.Tests
             {
                 count += root.GetComponentsInChildren<ScenarioStage>(true).Length;
             }
-            Assert.AreEqual(1, count, "DNPDemo_Main must contain exactly one ScenarioStage (in the DemoSystems prefab).");
+            Assert.AreEqual(1, count, "NextGenWorkshop_Main must contain exactly one ScenarioStage (in the DemoSystems prefab).");
         }
 
         [Test]
@@ -169,7 +169,7 @@ namespace DNPDemo.Tests
             UnityEngine.Camera sceneCamera = _scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<UnityEngine.Camera>(true))
                 .SingleOrDefault(camera => camera.name == "SceneCamera");
-            Assert.IsNotNull(sceneCamera, "DNPDemo_Main has no SceneCamera.");
+            Assert.IsNotNull(sceneCamera, "NextGenWorkshop_Main has no SceneCamera.");
             Assert.AreEqual(UnityEngine.CameraClearFlags.Skybox, sceneCamera.clearFlags,
                 "EnvironmentController shows each environment through RenderSettings.skybox, so a solid colour background would hide the panorama.");
         }

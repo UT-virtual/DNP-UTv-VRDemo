@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-namespace DNPDemo.Environment
+namespace NextGenWorkshop.Environment
 {
     internal static class PipelineAssets
     {

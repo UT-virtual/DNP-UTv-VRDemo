@@ -1,8 +1,8 @@
-using DNPDemo.Pen;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Players
+namespace NextGenWorkshop.Players
 {
     /// <summary>
     /// Gets this device ready for the next visitor whenever the run enters the lobby step (the run starting, or the
@@ -23,7 +23,7 @@ namespace DNPDemo.Players
         {
             if (_director == null || _spawn == null || _pen == null)
             {
-                Debug.LogError("[DNPDemo] VisitorReset needs ScenarioDirector, DemoSpawnService and SpatialPenController references.", this);
+                Debug.LogError("[NextGenWorkshop] VisitorReset needs ScenarioDirector, DemoSpawnService and SpatialPenController references.", this);
                 enabled = false;
                 return;
             }

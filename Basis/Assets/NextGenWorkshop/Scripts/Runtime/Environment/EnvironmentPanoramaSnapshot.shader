@@ -1,7 +1,7 @@
 // Bakes the environment sky's current blend into an equirectangular texture. EnvironmentController blits it with a copy
 // of the sky material's properties, so a retarget mid-transition starts from what is on screen. The panoramas are baked
 // as seen from their own cameras, without ground projection; the sky projects the snapshot again when it draws it.
-Shader "Hidden/DNPDemo/Environment Panorama Snapshot"
+Shader "Hidden/NextGenWorkshop/Environment Panorama Snapshot"
 {
     Properties
     {

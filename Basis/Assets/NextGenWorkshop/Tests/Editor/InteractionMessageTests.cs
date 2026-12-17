@@ -1,8 +1,8 @@
 using System;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class InteractionMessageTests
     {

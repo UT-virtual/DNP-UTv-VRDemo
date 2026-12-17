@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using DNPDemo.Environment;
+using NextGenWorkshop.Environment;
 using UnityEngine;
 
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>Transitions to an environment preset. Persistent: later steps and late joins apply it instantly.</summary>
     [Serializable]
@@ -82,7 +82,7 @@ namespace DNPDemo.Scenario.Cues
             {
                 return true;
             }
-            Debug.LogWarning($"[DNPDemo] キー「{EnvironmentKey}」のオブジェクトに EnvironmentController がありません。", target);
+            Debug.LogWarning($"[NextGenWorkshop] キー「{EnvironmentKey}」のオブジェクトに EnvironmentController がありません。", target);
             return false;
         }
     }

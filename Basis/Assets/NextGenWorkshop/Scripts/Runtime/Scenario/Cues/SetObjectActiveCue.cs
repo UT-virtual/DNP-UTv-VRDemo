@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>Shows or hides the scene object bound to <see cref="Key"/> (<see cref="ScenarioObjectBinding"/>). Persistent.</summary>
     [Serializable]

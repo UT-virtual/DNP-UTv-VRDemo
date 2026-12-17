@@ -1,7 +1,7 @@
 // Scan line effect included by ModelTransition.shader. Functions only; the including shader declares
 // the properties.
-#ifndef DNPDEMO_SCANLINE_INCLUDED
-#define DNPDEMO_SCANLINE_INCLUDED
+#ifndef NEXTGENWORKSHOP_SCANLINE_INCLUDED
+#define NEXTGENWORKSHOP_SCANLINE_INCLUDED
 
 // Brightness (0..1) of a thin band that runs from the top (height01 = 1) to the bottom (0) and starts again, speed times
 // a second. width is the band's half height in the same 0..1 units.

@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Text;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Assigns the recorded voice clips to the <see cref="LineCue"/>s of the scenario asset. The n-th line in play order
@@ -15,7 +15,7 @@ namespace DNPDemo.Editor
     public static class VoiceClipAssigner
     {
         /// <summary>Folder of the current voice set. One clip per line, numbered from 1 in play order.</summary>
-        public const string VoiceFolder = DNPDemoProjectSetup.Root + "/Audio/Voice/SS_voice_2.2";
+        public const string VoiceFolder = NextGenWorkshopProjectSetup.Root + "/Audio/Voice/SS_voice_2.2";
 
         /// <summary>Number of lines the voice set was recorded for.</summary>
         public const int ExpectedLineCount = 31;
@@ -27,7 +27,7 @@ namespace DNPDemo.Editor
 
         public static string ClipPath(int lineNumber) => $"{VoiceFolder}/{lineNumber:00}.wav";
 
-        [MenuItem("DNP Demo/Setup/Assign Voice Clips")]
+        [MenuItem("NextGen Workshop/Setup/Assign Voice Clips")]
         public static void AssignFromMenu()
         {
             var data = AssetDatabase.LoadAssetAtPath<ScenarioData>(ScenarioDataBuilder.AssetPath);
@@ -64,7 +64,7 @@ namespace DNPDemo.Editor
 
             int changed = 0;
             var report = new StringBuilder();
-            report.AppendLine($"[DNPDemo] {ScenarioDataBuilder.AssetPath} に音声を割り当てました（{lines.Count} 件）。");
+            report.AppendLine($"[NextGenWorkshop] {ScenarioDataBuilder.AssetPath} に音声を割り当てました（{lines.Count} 件）。");
             for (int i = 0; i < lines.Count; i++)
             {
                 SerializedProperty voice = lines[i].Voice;
@@ -107,7 +107,7 @@ namespace DNPDemo.Editor
 
         static void Fail(string message)
         {
-            Debug.LogError($"[DNPDemo] {message}");
+            Debug.LogError($"[NextGenWorkshop] {message}");
             EditorUtility.DisplayDialog(DialogTitle, message, "OK");
         }
 

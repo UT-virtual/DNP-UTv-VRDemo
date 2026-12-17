@@ -1,8 +1,8 @@
-using DNPDemo.Audio;
-using DNPDemo.Pen;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Pen;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>
     /// Runs <see cref="VoicePart"/> on the actor's device.
@@ -36,7 +36,7 @@ namespace DNPDemo.Interaction.Voice
         {
             if (_pen == null)
             {
-                Debug.LogError("[DNPDemo] VoiceCommandTool needs a SpatialPenController reference.", this);
+                Debug.LogError("[NextGenWorkshop] VoiceCommandTool needs a SpatialPenController reference.", this);
                 return;
             }
             _listener = new VoiceCommandListener(_pen);
@@ -95,7 +95,7 @@ namespace DNPDemo.Interaction.Voice
             {
                 return;
             }
-            Debug.Log($"[DNPDemo] 音声指示を認識しました。トリガーを離すと完了します。{utterance}", this);
+            Debug.Log($"[NextGenWorkshop] 音声指示を認識しました。トリガーを離すと完了します。{utterance}", this);
             _session.SetStatus(FormatResult(_part.Transcript));
         }
 
@@ -110,7 +110,7 @@ namespace DNPDemo.Interaction.Voice
                 _session.Complete(SeEvent.VoiceEnd);
                 return;
             }
-            Debug.Log($"[DNPDemo] 音声指示の発話が足りません（必要 {_part.RequiredSpeechSeconds:0.##} 秒）。{utterance}", this);
+            Debug.Log($"[NextGenWorkshop] 音声指示の発話が足りません（必要 {_part.RequiredSpeechSeconds:0.##} 秒）。{utterance}", this);
             _session.SetStatus(RetryStatus);
             // In place of the end-of-listening sound: two sounds at the same moment would blur the rejection.
             _session.PlayFeedback(SeEvent.Fail);

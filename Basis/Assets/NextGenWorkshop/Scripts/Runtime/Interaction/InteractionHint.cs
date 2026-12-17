@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// The hint of an interaction part (<see cref="InteractionPart.Hint"/>): when the part is still not done

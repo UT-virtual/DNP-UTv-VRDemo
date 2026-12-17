@@ -5,10 +5,10 @@ using Basis.Network.Core;
 using Basis.Scripts.BasisSdk.Players;
 using Basis.Scripts.Networking;
 using Basis.Scripts.Networking.NetworkedAvatar;
-using DNPDemo.Roles;
+using NextGenWorkshop.Roles;
 using UnityEngine;
 
-namespace DNPDemo.Session
+namespace NextGenWorkshop.Session
 {
     public enum DemoSessionState
     {
@@ -30,7 +30,7 @@ namespace DNPDemo.Session
     /// </summary>
     public sealed class DemoSessionService : MonoBehaviour
     {
-        const string LastHostAddressKey = "DNPDemo.LastHostAddress";
+        const string LastHostAddressKey = "NextGenWorkshop.LastHostAddress";
         const string HostAddress = "localhost";
 
         [SerializeField] DemoNetworkSettings _settings = new();
@@ -179,7 +179,7 @@ namespace DNPDemo.Session
             target.Set(ConnectionTarget.Keys.Port, portText);
             var entry = new ServerDirectoryEntry
             {
-                Id = "dnpdemo-lan",
+                Id = "nextgenworkshop-lan",
                 DisplayName = _settings.SessionName,
                 Password = _settings.Password,
                 HasPassword = true,

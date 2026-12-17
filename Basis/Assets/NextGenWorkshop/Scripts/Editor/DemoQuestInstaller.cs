@@ -6,7 +6,7 @@ using System.Text;
 using UnityEditor;
 using Debug = UnityEngine.Debug;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// USB でつないだ Quest へ APK をインストールする。処理は tools/install-quest.ps1 に任せ、
@@ -16,7 +16,7 @@ namespace DNPDemo.Editor
     public static class DemoQuestInstaller
     {
         const string DialogTitle = "Quest へのインストール";
-        const string LogPrefix = "[DNPDemo] Install: ";
+        const string LogPrefix = "[NextGenWorkshop] Install: ";
 
         // install-quest.ps1 の終了コード。
         const int ExitSucceeded = 0;

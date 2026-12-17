@@ -1,13 +1,13 @@
 using Basis.Scripts.BasisSdk;
-using DNPDemo.Editor;
-using DNPDemo.Players;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Players;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
     /// The assistant avatars are loaded by address through Basis, which only installs a prefab that carries a

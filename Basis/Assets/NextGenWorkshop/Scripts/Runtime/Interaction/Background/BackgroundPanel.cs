@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Environment;
-using DNPDemo.Presentation;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Environment;
+using NextGenWorkshop.Presentation;
+using NextGenWorkshop.Scenario;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Interaction.Background
+namespace NextGenWorkshop.Interaction.Background
 {
     /// <summary>
     /// The background panel: opened from「背景」on the main menu (<see cref="Menu.BackgroundMenuProvider"/>), it is put in

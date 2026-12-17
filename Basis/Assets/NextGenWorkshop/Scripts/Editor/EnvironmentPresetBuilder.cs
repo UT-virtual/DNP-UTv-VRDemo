@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using DNPDemo.Environment;
+using NextGenWorkshop.Environment;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Creates the environment presets and the exhibition's temporary panorama, configures the temple panorama's
@@ -14,27 +14,27 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class EnvironmentPresetBuilder
     {
-        public const string DataFolder = DNPDemoProjectSetup.Root + "/Data/Environment";
+        public const string DataFolder = NextGenWorkshopProjectSetup.Root + "/Data/Environment";
         /// <summary>Display names of the presets (<see cref="EnvironmentPreset.DisplayName"/>).</summary>
         public const string ExhibitionDisplayName = "展示室";
         public const string TempleDisplayName = "神殿";
 
         public const string ExhibitionPresetPath = DataFolder + "/EnvironmentPreset_Exhibition.asset";
         public const string TemplePresetPath = DataFolder + "/EnvironmentPreset_Temple.asset";
-        public const string ExhibitionPanoramaPath = DNPDemoProjectSetup.Root + "/Art/Environment/Environment_Exhibition_Panorama.png";
-        public const string TemplePanoramaPath = DNPDemoProjectSetup.Root + "/Art/Environment/Environment_Temple_Panorama.jpg";
-        public const string CrossfadeShaderPath = DNPDemoProjectSetup.Root + "/Scripts/Runtime/Environment/EnvironmentCrossfadePanorama.shader";
-        public const string SnapshotShaderPath = DNPDemoProjectSetup.Root + "/Scripts/Runtime/Environment/EnvironmentPanoramaSnapshot.shader";
+        public const string ExhibitionPanoramaPath = NextGenWorkshopProjectSetup.Root + "/Art/Environment/Environment_Exhibition_Panorama.png";
+        public const string TemplePanoramaPath = NextGenWorkshopProjectSetup.Root + "/Art/Environment/Environment_Temple_Panorama.jpg";
+        public const string CrossfadeShaderPath = NextGenWorkshopProjectSetup.Root + "/Scripts/Runtime/Environment/EnvironmentCrossfadePanorama.shader";
+        public const string SnapshotShaderPath = NextGenWorkshopProjectSetup.Root + "/Scripts/Runtime/Environment/EnvironmentPanoramaSnapshot.shader";
 
-        const string LightingPrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/Lighting.prefab";
-        public const string ExhibitionRoomPrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/Env_ExhibitionRoom.prefab";
-        public const string ExhibitionRoomFadeMaterialFolder = DNPDemoProjectSetup.Root + "/Art/ExhibitionRoom/Materials/Fade";
+        const string LightingPrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/Lighting.prefab";
+        public const string ExhibitionRoomPrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/Env_ExhibitionRoom.prefab";
+        public const string ExhibitionRoomFadeMaterialFolder = NextGenWorkshopProjectSetup.Root + "/Art/ExhibitionRoom/Materials/Fade";
         const string UrpLitShaderName = "Universal Render Pipeline/Lit";
-        public const string TemplePrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/Env_Temple.prefab";
-        public const string TempleFloorMaterialPath = DNPDemoProjectSetup.Root + "/Art/Environment/M_TempleFloor.mat";
+        public const string TemplePrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/Env_Temple.prefab";
+        public const string TempleFloorMaterialPath = NextGenWorkshopProjectSetup.Root + "/Art/Environment/M_TempleFloor.mat";
         public const string TempleFloorName = "TempleFloor";
 
-        public const string ShadowReceiverShaderPath = DNPDemoProjectSetup.Root + "/Scripts/Runtime/Environment/EnvironmentShadowReceiver.shader";
+        public const string ShadowReceiverShaderPath = NextGenWorkshopProjectSetup.Root + "/Scripts/Runtime/Environment/EnvironmentShadowReceiver.shader";
 
         // A disc under the statue that receives its shadow. The sky projects the panorama's floor onto the exhibition floor
         // (y = 0), so the disc draws only the shadow and leaves the floor to the panorama. Its top sits 1 mm below the
@@ -49,7 +49,7 @@ namespace DNPDemo.Editor
         const int PanoramaHeight = 256;
         const int TemplePanoramaMaxSize = 4096;
 
-        [MenuItem("DNP Demo/Setup/Build Environment Presets")]
+        [MenuItem("NextGen Workshop/Setup/Build Environment Presets")]
         public static void BuildAssetsAndPrefabs()
         {
             CreatePresetsIfMissing();
@@ -60,7 +60,7 @@ namespace DNPDemo.Editor
             ScenarioDataBuilder.EnsureEnvironmentCueInExistingAsset();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[DNPDemo] Environment presets and prefab bindings are ready.");
+            Debug.Log("[NextGenWorkshop] Environment presets and prefab bindings are ready.");
         }
 
         public static void CreatePresetsIfMissing()

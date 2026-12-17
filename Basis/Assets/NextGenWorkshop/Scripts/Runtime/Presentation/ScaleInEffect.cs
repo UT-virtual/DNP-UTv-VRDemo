@@ -1,7 +1,7 @@
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Presentation
+namespace NextGenWorkshop.Presentation
 {
     /// <summary>
     /// Grows <see cref="_visual"/> from nothing to its own size, for an object that appears as the result of an operation

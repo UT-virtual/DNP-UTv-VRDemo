@@ -1,13 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
-using DNPDemo.Venus;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
+using NextGenWorkshop.Venus;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>The set guide curve of step 11 and the effect that runs along it as the step completes.</summary>
     public class GuideSnapTests

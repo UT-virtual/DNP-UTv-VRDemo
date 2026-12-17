@@ -1,12 +1,12 @@
 using System.IO;
-using DNPDemo.Editor;
-using DNPDemo.Lobby;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Lobby;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class LobbyPanelPrefabTests
     {
@@ -31,9 +31,9 @@ namespace DNPDemo.Tests
             Assert.IsNotNull(prefab, LobbyPanelPrefabBuilder.PrefabPath);
 
             Transform credits = prefab.transform.Find($"{LobbyPanelPrefabBuilder.RolePageName}/{LobbyPanelPrefabBuilder.CreditsName}");
-            Assert.IsNotNull(credits, "DNP Demo > Setup > Install Lobby Credits を実行してください。");
+            Assert.IsNotNull(credits, "NextGen Workshop > Setup > Install Lobby Credits を実行してください。");
             var text = credits.GetComponent<TMP_Text>();
-            Assert.AreEqual(DemoCredits.Text, text.text, "DNP Demo > Setup > Install Lobby Credits を実行してください。");
+            Assert.AreEqual(DemoCredits.Text, text.text, "NextGen Workshop > Setup > Install Lobby Credits を実行してください。");
             Assert.AreEqual(LobbyPanelPrefabBuilder.CreditsFontSize, text.fontSize, "ボタンより小さな文字にすること。");
             Assert.IsFalse(text.raycastTarget, "クレジットがボタンへのレーザーを遮らないこと。");
         }

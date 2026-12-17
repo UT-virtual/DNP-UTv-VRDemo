@@ -1,24 +1,24 @@
 using System;
 using System.IO;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Background;
-using DNPDemo.Interaction.Hint;
-using DNPDemo.Interaction.History;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Interaction.Selection;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Interaction.Stroke.Testing;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Menu;
-using DNPDemo.Venus;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Background;
+using NextGenWorkshop.Interaction.Hint;
+using NextGenWorkshop.Interaction.History;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Selection;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Interaction.Stroke.Testing;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Menu;
+using NextGenWorkshop.Venus;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using static DNPDemo.Editor.WorldUiBuilder;
+using static NextGenWorkshop.Editor.WorldUiBuilder;
 using Object = UnityEngine.Object;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Generates the initial prefabs of the interaction tools. Existing prefabs are kept as they are;
@@ -26,7 +26,7 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class InteractionPrefabBuilder
     {
-        const string Folder = DNPDemoProjectSetup.Root + "/Prefabs/Interaction";
+        const string Folder = NextGenWorkshopProjectSetup.Root + "/Prefabs/Interaction";
         public const string DummyToolPath = Folder + "/DummyTool.prefab";
         public const string SelectionToolPath = Folder + "/SelectionTool.prefab";
         public const string StrokeToolPath = Folder + "/StrokeTool.prefab";
@@ -43,27 +43,27 @@ namespace DNPDemo.Editor
         public const string BackgroundPanelObjectName = "BackgroundPanel";
         public const string StrokeTestPanelPath = Folder + "/Testing/StrokeTestPanel.prefab";
 
-        public const string SelectionVolumeShaderName = "DNPDemo/SelectionVolume";
-        public const string SelectionVolumeMaterialPath = DNPDemoProjectSetup.Root + "/Art/Interaction/Selection/SelectionVolume.mat";
+        public const string SelectionVolumeShaderName = "NextGenWorkshop/SelectionVolume";
+        public const string SelectionVolumeMaterialPath = NextGenWorkshopProjectSetup.Root + "/Art/Interaction/Selection/SelectionVolume.mat";
 
-        public const string StrokeLineMaterialPath = DNPDemoProjectSetup.Root + "/Art/Interaction/Stroke/StrokeLine.mat";
+        public const string StrokeLineMaterialPath = NextGenWorkshopProjectSetup.Root + "/Art/Interaction/Stroke/StrokeLine.mat";
 
         /// <summary>Shader of the hint zones' translucent overlay.</summary>
         public const string TransparentUnlitShaderName = "Universal Render Pipeline/Unlit";
 
         public const string HistoryPanelBackgroundShaderName = "UI/Default";
-        public const string HistoryPanelBackgroundMaterialPath = DNPDemoProjectSetup.Root + "/Art/Interaction/History/HistoryPanelBackground.mat";
-        public const string HistoryPanelDepthShaderName = "DNPDemo/HistoryPanelDepth";
-        public const string HistoryPanelDepthMaterialPath = DNPDemoProjectSetup.Root + "/Art/Interaction/History/HistoryPanelDepth.mat";
-        public const string ManipulateGhostMaterialPath = DNPDemoProjectSetup.Root + "/Art/Interaction/Manipulate/ManipulateGhost.mat";
-        public const string HintZoneMaterialPath = DNPDemoProjectSetup.Root + "/Art/Interaction/Hint/HintZone.mat";
+        public const string HistoryPanelBackgroundMaterialPath = NextGenWorkshopProjectSetup.Root + "/Art/Interaction/History/HistoryPanelBackground.mat";
+        public const string HistoryPanelDepthShaderName = "NextGenWorkshop/HistoryPanelDepth";
+        public const string HistoryPanelDepthMaterialPath = NextGenWorkshopProjectSetup.Root + "/Art/Interaction/History/HistoryPanelDepth.mat";
+        public const string ManipulateGhostMaterialPath = NextGenWorkshopProjectSetup.Root + "/Art/Interaction/Manipulate/ManipulateGhost.mat";
+        public const string HintZoneMaterialPath = NextGenWorkshopProjectSetup.Root + "/Art/Interaction/Hint/HintZone.mat";
 
         static readonly Color PanelBackground = new(0.06f, 0.08f, 0.14f, 0.92f);
 
         // Warm yellow, apart from the teal selection and the light blue ghost. HintZoneView replaces it with its own colour.
         static readonly Color HintZoneColor = new(1f, 0.85f, 0.2f, 0.3f);
 
-        [MenuItem("DNP Demo/Create/Interaction Prefabs")]
+        [MenuItem("NextGen Workshop/Create/Interaction Prefabs")]
         public static void CreateAllIfMissing()
         {
             CreateDummyTool();
@@ -97,7 +97,7 @@ namespace DNPDemo.Editor
                 Assign(tool, "_view", view);
                 Directory.CreateDirectory(Path.GetDirectoryName(SelectionToolPath));
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, SelectionToolPath);
-                Debug.Log($"[DNPDemo] Created {SelectionToolPath}");
+                Debug.Log($"[NextGenWorkshop] Created {SelectionToolPath}");
                 return prefab;
             }
             finally
@@ -132,7 +132,7 @@ namespace DNPDemo.Editor
                 ScenarioBindingEditor.Bind(root, StrokeTool.BindingKey);
                 Directory.CreateDirectory(Path.GetDirectoryName(StrokeToolPath));
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, StrokeToolPath);
-                Debug.Log($"[DNPDemo] Created {StrokeToolPath}");
+                Debug.Log($"[NextGenWorkshop] Created {StrokeToolPath}");
                 return prefab;
             }
             finally
@@ -165,7 +165,7 @@ namespace DNPDemo.Editor
                 Assign(tool, "_ghost", ghost);
                 Directory.CreateDirectory(Path.GetDirectoryName(ManipulateToolPath));
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, ManipulateToolPath);
-                Debug.Log($"[DNPDemo] Created {ManipulateToolPath}");
+                Debug.Log($"[NextGenWorkshop] Created {ManipulateToolPath}");
                 return prefab;
             }
             finally
@@ -191,7 +191,7 @@ namespace DNPDemo.Editor
                 root.AddComponent<VoiceCommandTool>();
                 Directory.CreateDirectory(Path.GetDirectoryName(VoiceCommandToolPath));
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, VoiceCommandToolPath);
-                Debug.Log($"[DNPDemo] Created {VoiceCommandToolPath}");
+                Debug.Log($"[NextGenWorkshop] Created {VoiceCommandToolPath}");
                 return prefab;
             }
             finally
@@ -221,7 +221,7 @@ namespace DNPDemo.Editor
                 Assign(presenter, "_zoneView", view);
                 Directory.CreateDirectory(Path.GetDirectoryName(HintPresenterPath));
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, HintPresenterPath);
-                Debug.Log($"[DNPDemo] Created {HintPresenterPath}");
+                Debug.Log($"[NextGenWorkshop] Created {HintPresenterPath}");
                 return prefab;
             }
             finally
@@ -268,7 +268,7 @@ namespace DNPDemo.Editor
             material.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             AssetDatabase.CreateAsset(material, path);
-            Debug.Log($"[DNPDemo] Created {path}");
+            Debug.Log($"[NextGenWorkshop] Created {path}");
             return material;
         }
 
@@ -301,7 +301,7 @@ namespace DNPDemo.Editor
             var material = new Material(shader) { renderQueue = renderQueue };
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             AssetDatabase.CreateAsset(material, path);
-            Debug.Log($"[DNPDemo] Created {path}");
+            Debug.Log($"[NextGenWorkshop] Created {path}");
             return material;
         }
 
@@ -309,7 +309,7 @@ namespace DNPDemo.Editor
         /// Panel of the pen test scene that switches <see cref="StrokeTestHarness"/> between the guide and the sketch
         /// and shows the last verdict. Its harness is a scene object, so it is wired where the panel is placed.
         /// </summary>
-        [MenuItem("DNP Demo/Create/Stroke Test Panel")]
+        [MenuItem("NextGen Workshop/Create/Stroke Test Panel")]
         public static GameObject CreateStrokeTestPanel() =>
             CreatePrefabIfMissing(StrokeTestPanelPath, "StrokeTestPanel", root =>
             {

@@ -1,15 +1,15 @@
-using DNPDemo.Lobby;
-using DNPDemo.Session;
+using NextGenWorkshop.Lobby;
+using NextGenWorkshop.Session;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class LanBeaconPacketTests
     {
         [Test]
         public void EncodeThenDecode_RoundTrips()
         {
-            var packet = new LanBeaconPacket(4296, "DNP UTv デモ");
+            var packet = new LanBeaconPacket(4296, "次世代コミュニケーションワークショップ");
             byte[] data = packet.Encode();
 
             Assert.IsTrue(LanBeaconPacket.TryDecode(data, data.Length, out LanBeaconPacket decoded));

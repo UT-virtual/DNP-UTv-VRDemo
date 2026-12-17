@@ -1,22 +1,22 @@
 using System.Collections.Generic;
 using System.IO;
-using DNPDemo.Audio;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Background;
-using DNPDemo.Interaction.History;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Interaction.Selection;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Environment;
-using DNPDemo.Menu;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
-using DNPDemo.Venus;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Background;
+using NextGenWorkshop.Interaction.History;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Selection;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Environment;
+using NextGenWorkshop.Menu;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
+using NextGenWorkshop.Venus;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Generates the initial scenario asset from the script (docs/SCENARIO.md ver.4.0, steps of docs/PLAN.md §3).
@@ -24,7 +24,7 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class ScenarioDataBuilder
     {
-        public const string AssetPath = DNPDemoProjectSetup.Root + "/Data/ScenarioData.asset";
+        public const string AssetPath = NextGenWorkshopProjectSetup.Root + "/Data/ScenarioData.asset";
 
         /// <summary>Key of the statue spotlight (<see cref="ScenarioObjectBinding"/> on Lighting/Spot_Statue).</summary>
         public const string SpotlightKey = "Spotlight";
@@ -169,12 +169,12 @@ namespace DNPDemo.Editor
         /// <summary>Hint of every voice command (<see cref="InteractionPart.Hint"/>).</summary>
         public const string VoiceHint = "トリガーを押している間に、指示の文をはっきり読み上げてください";
 
-        [MenuItem("DNP Demo/Create/Scenario Data")]
+        [MenuItem("NextGen Workshop/Create/Scenario Data")]
         public static void CreateFromMenu()
         {
             if (File.Exists(AssetPath))
             {
-                EditorUtility.DisplayDialog("DNP Demo", $"{AssetPath} は既にあります。再生成する場合は先に削除してください。", "OK");
+                EditorUtility.DisplayDialog("NextGen Workshop", $"{AssetPath} は既にあります。再生成する場合は先に削除してください。", "OK");
                 return;
             }
             EditorGUIUtility.PingObject(CreateIfMissing());
@@ -197,7 +197,7 @@ namespace DNPDemo.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(AssetPath));
             AssetDatabase.CreateAsset(data, AssetPath);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[DNPDemo] Created {AssetPath}");
+            Debug.Log($"[NextGenWorkshop] Created {AssetPath}");
             return data;
         }
 
@@ -266,14 +266,14 @@ namespace DNPDemo.Editor
 
         /// <summary>
         /// Adds the sound cues of <see cref="VersionSounds"/> to the existing asset, or moves them or fills their empty
-        /// clips, and saves it. Run from "DNP Demo/Setup/Install Sound Effects".
+        /// clips, and saves it. Run from "NextGen Workshop/Setup/Install Sound Effects".
         /// </summary>
         public static void EnsureVersionSoundsInExistingAsset()
         {
             ScenarioData data = AssetDatabase.LoadAssetAtPath<ScenarioData>(AssetPath);
             if (data == null)
             {
-                Debug.LogWarning($"[DNPDemo] {AssetPath} がないため、効果音のキューを追加できません。");
+                Debug.LogWarning($"[NextGenWorkshop] {AssetPath} がないため、効果音のキューを追加できません。");
                 return;
             }
             Undo.RecordObject(data, "Add SE Cues");
@@ -281,7 +281,7 @@ namespace DNPDemo.Editor
             {
                 EditorUtility.SetDirty(data);
                 AssetDatabase.SaveAssetIfDirty(data);
-                Debug.Log($"[DNPDemo] {AssetPath} に効果音のキューを追加しました。", data);
+                Debug.Log($"[NextGenWorkshop] {AssetPath} に効果音のキューを追加しました。", data);
             }
         }
 
@@ -300,7 +300,7 @@ namespace DNPDemo.Editor
                 ScenarioStep step = FindStep(steps, stepId);
                 if (step?.Cues == null || step.Cues.FindIndex(cue => cue is LineCue) < 0)
                 {
-                    Debug.LogWarning($"[DNPDemo] ステップ {stepId} に台詞がないため、効果音のキューを置けません。");
+                    Debug.LogWarning($"[NextGenWorkshop] ステップ {stepId} に台詞がないため、効果音のキューを置けません。");
                     continue;
                 }
                 AudioClip clip = SoundEffectsSetup.LoadClip(sound);

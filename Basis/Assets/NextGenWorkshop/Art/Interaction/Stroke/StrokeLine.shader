@@ -1,6 +1,6 @@
 // Pen lines (StrokeView). Each line is a LineRenderer whose texture coordinate runs from 0 at the first point to 1 at the
 // last one (Texture Mode = Stretch), so the end being drawn glows slightly. Opaque: a line that fades out narrows instead.
-Shader "DNPDemo/StrokeLine"
+Shader "NextGenWorkshop/StrokeLine"
 {
     Properties
     {

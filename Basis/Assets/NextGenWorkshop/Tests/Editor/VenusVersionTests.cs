@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using DNPDemo.Editor;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
-using DNPDemo.Venus;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
+using NextGenWorkshop.Venus;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>The statue versions: the catalog, switching a <see cref="VenusStatue"/>, and the history worked out from the steps.</summary>
     public class VenusVersionTests
@@ -60,7 +60,7 @@ namespace DNPDemo.Tests
         public void CatalogAssetIsValidAndFollowsThePlan()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<VenusVersionCatalog>(VenusAssetBuilder.CatalogPath);
-            Assert.IsNotNull(catalog, $"{VenusAssetBuilder.CatalogPath} (create it from DNP Demo/Create/Venus Versions)");
+            Assert.IsNotNull(catalog, $"{VenusAssetBuilder.CatalogPath} (create it from NextGen Workshop/Create/Venus Versions)");
             List<string> problems = catalog.Validate();
             Assert.IsEmpty(problems, string.Join("\n", problems));
 
@@ -101,7 +101,7 @@ namespace DNPDemo.Tests
             Assert.IsNotNull(catalog);
             foreach (VenusVersion version in catalog.Versions)
             {
-                Assert.IsNotNull(version.Thumbnail, $"{version} has no thumbnail (create it from DNP Demo/Create/Venus Thumbnails).");
+                Assert.IsNotNull(version.Thumbnail, $"{version} has no thumbnail (create it from NextGen Workshop/Create/Venus Thumbnails).");
             }
         }
 

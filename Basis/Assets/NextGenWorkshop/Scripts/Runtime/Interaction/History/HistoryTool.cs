@@ -1,10 +1,10 @@
 using System;
 using Basis.Network.Core;
-using DNPDemo.Scenario;
-using DNPDemo.Venus;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Venus;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// Runs <see cref="HistoryPart"/> through the <see cref="HistoryPanel"/>. On the actor's device it enables
@@ -70,7 +70,7 @@ namespace DNPDemo.Interaction.History
             VenusVersion version = statue.Catalog != null ? statue.Catalog.Find(id) : null;
             if (version == null)
             {
-                Debug.LogWarning($"[DNPDemo] 履歴から復元されたバージョン「{id}」が比較台の像のカタログにありません。", this);
+                Debug.LogWarning($"[NextGenWorkshop] 履歴から復元されたバージョン「{id}」が比較台の像のカタログにありません。", this);
                 return;
             }
             _restored = version;
@@ -99,7 +99,7 @@ namespace DNPDemo.Interaction.History
             }
             else
             {
-                Debug.LogWarning($"[DNPDemo] {version.name} の Id「{version.Id}」は送信できません。", version);
+                Debug.LogWarning($"[NextGenWorkshop] {version.name} の Id「{version.Id}」は送信できません。", version);
             }
 
             if (version == _part.TargetVersion)
@@ -122,7 +122,7 @@ namespace DNPDemo.Interaction.History
             }
             if (!target.TryGetComponent(out statue))
             {
-                Debug.LogWarning($"[DNPDemo] キー「{_part.ComparisonStatueKey}」のオブジェクトに VenusStatue がありません。", target);
+                Debug.LogWarning($"[NextGenWorkshop] キー「{_part.ComparisonStatueKey}」のオブジェクトに VenusStatue がありません。", target);
                 return false;
             }
             return true;

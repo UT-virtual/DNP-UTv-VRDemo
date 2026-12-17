@@ -6,7 +6,7 @@
 // sphere that wins a pixel is not always the outermost one, the rim also shows faintly along sphere seams inside the
 // shape; keep _RimIntensity low, or 0 to remove it.
 // _BaseColor is overwritten per draw by the view (its alpha fades the selection out), so every term scales with its alpha.
-Shader "DNPDemo/SelectionVolume"
+Shader "NextGenWorkshop/SelectionVolume"
 {
     Properties
     {

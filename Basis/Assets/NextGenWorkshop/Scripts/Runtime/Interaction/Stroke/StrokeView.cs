@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     /// <summary>
     /// Draws the lines of a <see cref="StrokeSet"/>, one pooled <see cref="LineRenderer"/> per line, in world space.
@@ -38,7 +38,7 @@ namespace DNPDemo.Interaction.Stroke
         {
             if (_material == null)
             {
-                Debug.LogError("[DNPDemo] StrokeView: マテリアルが設定されていません。", this);
+                Debug.LogError("[NextGenWorkshop] StrokeView: マテリアルが設定されていません。", this);
             }
         }
 

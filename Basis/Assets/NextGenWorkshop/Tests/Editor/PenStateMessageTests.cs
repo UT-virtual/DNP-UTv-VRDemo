@@ -1,8 +1,8 @@
-using DNPDemo.Interaction;
-using DNPDemo.Pen;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Pen;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class PenStateMessageTests
     {

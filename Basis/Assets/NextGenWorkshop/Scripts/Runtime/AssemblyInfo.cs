@@ -1,4 +1,4 @@
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("DNPDemo.Editor")]
-[assembly: InternalsVisibleTo("DNPDemo.Tests.Editor")]
+[assembly: InternalsVisibleTo("NextGenWorkshop.Editor")]
+[assembly: InternalsVisibleTo("NextGenWorkshop.Tests.Editor")]

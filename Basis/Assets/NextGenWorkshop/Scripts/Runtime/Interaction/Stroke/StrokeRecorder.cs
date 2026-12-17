@@ -1,7 +1,7 @@
 using System;
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     /// <summary>
     /// Draws lines with the local pen into a <see cref="StrokeSet"/> and shows them, and runs the eraser at the butt.
@@ -115,7 +115,7 @@ namespace DNPDemo.Interaction.Stroke
             _current = _set.Begin(_pen.TipPosition);
             if (_current == null)
             {
-                UnityEngine.Debug.LogWarning("[DNPDemo] 線の数か点の数が上限に達したため、これ以上描けません。消しゴムで消してください。");
+                UnityEngine.Debug.LogWarning("[NextGenWorkshop] 線の数か点の数が上限に達したため、これ以上描けません。消しゴムで消してください。");
                 return;
             }
             _view.Show(_current);

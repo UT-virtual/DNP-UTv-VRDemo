@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>Pacing of spoken lines. Lines without a voice clip use an estimate from their length.</summary>
     [Serializable]

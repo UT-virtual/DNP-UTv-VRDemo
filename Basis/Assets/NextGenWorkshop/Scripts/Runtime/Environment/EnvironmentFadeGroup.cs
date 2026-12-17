@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Environment
+namespace NextGenWorkshop.Environment
 {
     /// <summary>
     /// Renderers that an environment preset fades in and out, such as the exhibition room. The renderers and their transparent
@@ -118,8 +118,8 @@ namespace DNPDemo.Environment
                 Material[] fade = entry.FadeMaterials ?? Array.Empty<Material>();
                 if (entry.Renderer == null || fade.Length != opaque.Length)
                 {
-                    Debug.LogError($"[DNPDemo] {name} のフェード対象 {i} 番の Renderer かマテリアルの数が正しくありません。" +
-                        "DNP Demo/Setup/Build Environment Presets で再生成してください。", this);
+                    Debug.LogError($"[NextGenWorkshop] {name} のフェード対象 {i} 番の Renderer かマテリアルの数が正しくありません。" +
+                        "NextGen Workshop/Setup/Build Environment Presets で再生成してください。", this);
                     fade = opaque;
                 }
                 else

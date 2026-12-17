@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// Registers this GameObject with <see cref="ScenarioStage"/> under <see cref="Key"/>, so cues (which live in an asset

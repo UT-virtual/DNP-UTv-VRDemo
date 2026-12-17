@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>
     /// Range selection: while the trigger is held, the pen's tip sphere marks the path it sweeps; releasing it confirms

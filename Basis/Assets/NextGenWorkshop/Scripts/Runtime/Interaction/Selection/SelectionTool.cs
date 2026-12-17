@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Basis.Network.Core;
-using DNPDemo.Audio;
-using DNPDemo.Pen;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>
     /// Runs <see cref="SelectionPart"/>.
@@ -51,7 +51,7 @@ namespace DNPDemo.Interaction.Selection
         {
             if (_pen == null || _stage == null || _view == null)
             {
-                Debug.LogError("[DNPDemo] SelectionTool needs SpatialPenController, ScenarioStage and SelectionVolumeView references.", this);
+                Debug.LogError("[NextGenWorkshop] SelectionTool needs SpatialPenController, ScenarioStage and SelectionVolumeView references.", this);
                 return;
             }
             _recorder = new SelectionRecorder(_pen, _view, new SelectionSampler(_spacingFactor, _maxSamples));
@@ -107,7 +107,7 @@ namespace DNPDemo.Interaction.Selection
             }
             else
             {
-                Debug.LogWarning("[DNPDemo] SelectionTool: 範囲選択のデータを読み取れませんでした。", this);
+                Debug.LogWarning("[NextGenWorkshop] SelectionTool: 範囲選択のデータを読み取れませんでした。", this);
             }
         }
 
@@ -120,7 +120,7 @@ namespace DNPDemo.Interaction.Selection
             SelectionVerdict verdict = SelectionJudge.Evaluate(samples, _targets, _part.Criteria);
             if (!_targetsComplete || !verdict.Succeeded)
             {
-                Debug.Log($"[DNPDemo] 範囲選択をやり直します。{verdict}", this);
+                Debug.Log($"[NextGenWorkshop] 範囲選択をやり直します。{verdict}", this);
                 _view.Clear(_rejectFadeSeconds);
                 // Missing zone keys are a setup problem the player cannot fix, so only a rejected selection sounds.
                 if (_targetsComplete)
@@ -129,7 +129,7 @@ namespace DNPDemo.Interaction.Selection
                 }
                 return;
             }
-            Debug.Log($"[DNPDemo] 範囲選択を確定しました。{verdict}", this);
+            Debug.Log($"[NextGenWorkshop] 範囲選択を確定しました。{verdict}", this);
             InteractionSession session = _session;
             session.SendProgress(SelectionMessage.Serialize(samples), DeliveryMethod.ReliableOrdered);
             session.Complete(SeEvent.SelectConfirm);
@@ -158,7 +158,7 @@ namespace DNPDemo.Interaction.Selection
             }
             if (!_targetsComplete)
             {
-                Debug.LogError("[DNPDemo] 範囲選択の対象ゾーンがそろっていないため、判定は常に失敗します。運営スキップで進めてください。", this);
+                Debug.LogError("[NextGenWorkshop] 範囲選択の対象ゾーンがそろっていないため、判定は常に失敗します。運営スキップで進めてください。", this);
             }
         }
 

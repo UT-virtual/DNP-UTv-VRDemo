@@ -1,13 +1,13 @@
-using DNPDemo.Operator;
-using DNPDemo.Presentation;
-using DNPDemo.TaskHud;
+using NextGenWorkshop.Operator;
+using NextGenWorkshop.Presentation;
+using NextGenWorkshop.TaskHud;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using static DNPDemo.Editor.WorldUiBuilder;
+using static NextGenWorkshop.Editor.WorldUiBuilder;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Generates the initial prefabs the scenario presents through: subtitles, the closing banner, the operator panel and
@@ -16,7 +16,7 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class ScenarioPrefabBuilder
     {
-        const string Folder = DNPDemoProjectSetup.Root + "/Prefabs/Scenario";
+        const string Folder = NextGenWorkshopProjectSetup.Root + "/Prefabs/Scenario";
         public const string SpeakerSubtitlePath = Folder + "/SpeakerSubtitle.prefab";
         public const string NarratorSubtitlePath = Folder + "/NarratorSubtitle.prefab";
         public const string BannerPath = Folder + "/Banner.prefab";
@@ -41,7 +41,7 @@ namespace DNPDemo.Editor
         const float StepJumpButtonWidth = 140;
         public const string OperatorRestartLabel = "ロビーへ戻す（次の体験者へ）";
 
-        [MenuItem("DNP Demo/Create/Scenario Prefabs")]
+        [MenuItem("NextGen Workshop/Create/Scenario Prefabs")]
         public static void CreateAllIfMissing()
         {
             CreateSpeakerSubtitle();
@@ -142,7 +142,7 @@ namespace DNPDemo.Editor
                 }
                 SetLayerRecursively(root.transform, LayerMask.NameToLayer(UILayerName));
                 PrefabUtility.SaveAsPrefabAsset(root, OperatorPanelPath);
-                Debug.Log($"[DNPDemo] Updated {OperatorPanelPath}.");
+                Debug.Log($"[NextGenWorkshop] Updated {OperatorPanelPath}.");
                 return true;
             }
             finally
@@ -163,7 +163,7 @@ namespace DNPDemo.Editor
             Transform stepButtons = content != null ? content.Find("StepButtons") : null;
             if (panel == null || stepButtons == null)
             {
-                Debug.LogError($"[DNPDemo] {OperatorPanelPath} に OperatorPanel か Content/StepButtons がありません。プレハブを確認してください。");
+                Debug.LogError($"[NextGenWorkshop] {OperatorPanelPath} に OperatorPanel か Content/StepButtons がありません。プレハブを確認してください。");
                 return false;
             }
             var so = new SerializedObject(panel);
@@ -340,7 +340,7 @@ namespace DNPDemo.Editor
                 var view = root.GetComponent<TaskHudView>();
                 if (view == null)
                 {
-                    Debug.LogWarning($"[DNPDemo] {TaskHudPath} に TaskHudView がないため、ヒントの行を追加できません。");
+                    Debug.LogWarning($"[NextGenWorkshop] {TaskHudPath} に TaskHudView がないため、ヒントの行を追加できません。");
                     return false;
                 }
                 var so = new SerializedObject(view);
@@ -352,7 +352,7 @@ namespace DNPDemo.Editor
                 var status = so.FindProperty("_statusText").objectReferenceValue as TMP_Text;
                 if (status == null)
                 {
-                    Debug.LogWarning($"[DNPDemo] {TaskHudPath} の TaskHudView に状態の行（_statusText）がないため、ヒントの行を追加できません。手動で追加してください。");
+                    Debug.LogWarning($"[NextGenWorkshop] {TaskHudPath} の TaskHudView に状態の行（_statusText）がないため、ヒントの行を追加できません。手動で追加してください。");
                     return false;
                 }
                 TMP_Text hint = CreateTaskHudHintText(status.transform.parent);
@@ -361,7 +361,7 @@ namespace DNPDemo.Editor
                 hintProperty.objectReferenceValue = hint;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.SaveAsPrefabAsset(root, TaskHudPath);
-                Debug.Log($"[DNPDemo] Added the hint line to {TaskHudPath}.");
+                Debug.Log($"[NextGenWorkshop] Added the hint line to {TaskHudPath}.");
                 return true;
             }
             finally

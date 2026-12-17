@@ -1,4 +1,4 @@
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// The replicated scenario state: the current step and a sequence number that changes on every transition.

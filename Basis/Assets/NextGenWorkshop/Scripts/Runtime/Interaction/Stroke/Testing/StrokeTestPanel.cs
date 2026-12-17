@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Interaction.Stroke.Testing
+namespace NextGenWorkshop.Interaction.Stroke.Testing
 {
     /// <summary>
     /// World-space panel for the pen test scene: shows what <see cref="StrokeTestHarness"/> judges released lines
@@ -21,7 +21,7 @@ namespace DNPDemo.Interaction.Stroke.Testing
         {
             if (_harness == null)
             {
-                Debug.LogError("[DNPDemo] StrokeTestPanel: StrokeTestHarness を設定してください。", this);
+                Debug.LogError("[NextGenWorkshop] StrokeTestPanel: StrokeTestHarness を設定してください。", this);
                 return;
             }
             _harness.GoalChanged += HandleGoalChanged;

@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Presentation;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Presentation;
 using UnityEngine;
 
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>
     /// Shows the object bound to <see cref="Key"/> where the sketch of the step <see cref="SketchStepId"/> was drawn: at
@@ -101,7 +101,7 @@ namespace DNPDemo.Scenario.Cues
             }
             if (!tool.TryGetComponent(out StrokeTool strokes))
             {
-                Debug.LogWarning($"[DNPDemo] キー「{StrokesKey}」のオブジェクトに StrokeTool がありません。", tool);
+                Debug.LogWarning($"[NextGenWorkshop] キー「{StrokesKey}」のオブジェクトに StrokeTool がありません。", tool);
                 return null;
             }
             return strokes.LastResult;

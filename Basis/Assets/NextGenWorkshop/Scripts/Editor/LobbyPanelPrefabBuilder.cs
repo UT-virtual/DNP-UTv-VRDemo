@@ -1,12 +1,12 @@
 using System.IO;
-using DNPDemo.Lobby;
+using NextGenWorkshop.Lobby;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
-using static DNPDemo.Editor.WorldUiBuilder;
+using static NextGenWorkshop.Editor.WorldUiBuilder;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Creates the initial LobbyPanel prefab with every reference wired. It never overwrites an existing
@@ -16,7 +16,7 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class LobbyPanelPrefabBuilder
     {
-        public const string PrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/LobbyPanel.prefab";
+        public const string PrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/LobbyPanel.prefab";
         static readonly Vector2 PanelSize = new(900, 820);
         static readonly Color BackgroundColor = new(0.08f, 0.08f, 0.1f, 0.92f);
         static readonly Color ErrorColor = new(1f, 0.55f, 0.5f);
@@ -29,12 +29,12 @@ namespace DNPDemo.Editor
         const float CreditsHeight = 64;
         static readonly Color CreditsColor = new(0.62f, 0.62f, 0.66f);
 
-        [MenuItem("DNP Demo/Create/Lobby Panel Prefab")]
+        [MenuItem("NextGen Workshop/Create/Lobby Panel Prefab")]
         public static void Create()
         {
             if (File.Exists(PrefabPath))
             {
-                EditorUtility.DisplayDialog("DNP Demo", $"{PrefabPath} は既にあります。再生成する場合は先に削除してください。", "OK");
+                EditorUtility.DisplayDialog("NextGen Workshop", $"{PrefabPath} は既にあります。再生成する場合は先に削除してください。", "OK");
                 return;
             }
             GameObject prefab = CreatePrefabIfMissing(PrefabPath, "LobbyPanel", Build);
@@ -45,12 +45,12 @@ namespace DNPDemo.Editor
         /// Adds the credits to the role page of the existing prefab, or updates their text to
         /// <see cref="DemoCredits"/>, and saves the prefab when anything changed.
         /// </summary>
-        [MenuItem("DNP Demo/Setup/Install Lobby Credits")]
+        [MenuItem("NextGen Workshop/Setup/Install Lobby Credits")]
         public static void InstallCredits()
         {
             if (!File.Exists(PrefabPath))
             {
-                Debug.LogWarning($"[DNPDemo] {PrefabPath} がないため、クレジットを追加できません。");
+                Debug.LogWarning($"[NextGenWorkshop] {PrefabPath} がないため、クレジットを追加できません。");
                 return;
             }
             GameObject root = PrefabUtility.LoadPrefabContents(PrefabPath);
@@ -59,13 +59,13 @@ namespace DNPDemo.Editor
                 Transform rolePage = root.transform.Find(RolePageName);
                 if (rolePage == null)
                 {
-                    Debug.LogWarning($"[DNPDemo] {PrefabPath} に {RolePageName} がないため、クレジットを追加できません。");
+                    Debug.LogWarning($"[NextGenWorkshop] {PrefabPath} に {RolePageName} がないため、クレジットを追加できません。");
                     return;
                 }
                 if (EnsureCredits(rolePage))
                 {
                     PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
-                    Debug.Log($"[DNPDemo] {PrefabPath} のクレジットを更新しました。");
+                    Debug.Log($"[NextGenWorkshop] {PrefabPath} のクレジットを更新しました。");
                 }
             }
             finally
@@ -105,7 +105,7 @@ namespace DNPDemo.Editor
             SetupWorldCanvas(root, PanelSize, interactive: true);
             root.AddComponent<Image>().color = BackgroundColor;
 
-            TMP_Text title = CreateText("Title", root.transform, "DNP×UTv 復元ワークショップ", 48, TextAlignmentOptions.Center);
+            TMP_Text title = CreateText("Title", root.transform, "次世代コミュニケーションワークショップ", 38, TextAlignmentOptions.Center);
             Anchor((RectTransform)title.transform, new Vector2(0, 1), new Vector2(1, 1), new Vector2(40, -110), new Vector2(-40, -30));
 
             TMP_Text error = CreateText("ErrorText", root.transform, string.Empty, 28, TextAlignmentOptions.Center);

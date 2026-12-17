@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Presentation;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Presentation;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
     /// <see cref="PlaceAtSketchCue"/> puts an object where a sketch was drawn, within reach of its marker, and

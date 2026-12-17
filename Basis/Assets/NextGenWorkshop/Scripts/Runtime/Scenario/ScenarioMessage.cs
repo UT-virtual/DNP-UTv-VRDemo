@@ -1,4 +1,4 @@
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     public enum ScenarioMessageType : byte
     {

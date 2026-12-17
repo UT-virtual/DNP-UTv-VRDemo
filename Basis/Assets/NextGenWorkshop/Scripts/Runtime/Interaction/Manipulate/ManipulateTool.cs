@@ -1,11 +1,11 @@
 using System;
 using Basis.Network.Core;
-using DNPDemo.Audio;
-using DNPDemo.Pen;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     /// <summary>
     /// Runs <see cref="ManipulatePart"/>.
@@ -74,7 +74,7 @@ namespace DNPDemo.Interaction.Manipulate
         {
             if (_pen == null || _stage == null || _ghost == null)
             {
-                Debug.LogError("[DNPDemo] ManipulateTool needs SpatialPenController, ScenarioStage and ManipulateGhostView references.", this);
+                Debug.LogError("[NextGenWorkshop] ManipulateTool needs SpatialPenController, ScenarioStage and ManipulateGhostView references.", this);
                 return;
             }
             _grabber = new ManipulateGrabber(_pen);
@@ -165,7 +165,7 @@ namespace DNPDemo.Interaction.Manipulate
             }
             if (!ManipulateMessage.TryParse(payload, out ManipulateMessage message))
             {
-                Debug.LogWarning("[DNPDemo] ManipulateTool: 操作のデータを読み取れませんでした。", this);
+                Debug.LogWarning("[NextGenWorkshop] ManipulateTool: 操作のデータを読み取れませんでした。", this);
                 return;
             }
             if (_hasReceived && !ManipulateMessage.IsNewer(message.Counter, _latestReceived))
@@ -227,11 +227,11 @@ namespace DNPDemo.Interaction.Manipulate
             }
             if (!_constraint.TryComplete(_value, out ManipulateValue result))
             {
-                Debug.Log($"[DNPDemo] 操作はまだ完了していません。{_constraint.Describe(_value)}", this);
+                Debug.Log($"[NextGenWorkshop] 操作はまだ完了していません。{_constraint.Describe(_value)}", this);
                 Send(ManipulateMessageKind.Release, DeliveryMethod.ReliableOrdered);
                 return;
             }
-            Debug.Log($"[DNPDemo] 操作を確定しました。{_constraint.Describe(_value)}", this);
+            Debug.Log($"[NextGenWorkshop] 操作を確定しました。{_constraint.Describe(_value)}", this);
             SetValue(result);
             _grabber.SetValue(result);
             if (result.Snapped)
@@ -287,12 +287,12 @@ namespace DNPDemo.Interaction.Manipulate
             }
             if (!constraint.IsGoalReachable)
             {
-                Debug.LogWarning($"[DNPDemo] 目標マーカー「{part.GoalKey}」が最大距離 {part.MaxDistance:0.##}m より遠いため、届きません。", this);
+                Debug.LogWarning($"[NextGenWorkshop] 目標マーカー「{part.GoalKey}」が最大距離 {part.MaxDistance:0.##}m より遠いため、届きません。", this);
             }
             _grabZone = DetectionVolumes.Resolve(_stage, part.EffectiveGrabZoneKey);
             if (_grabZone == null)
             {
-                Debug.LogError($"[DNPDemo] 操作の掴む範囲「{part.EffectiveGrabZoneKey}」が見つからないため、掴めません。運営スキップで進めてください。", this);
+                Debug.LogError($"[NextGenWorkshop] 操作の掴む範囲「{part.EffectiveGrabZoneKey}」が見つからないため、掴めません。運営スキップで進めてください。", this);
             }
             _constraint = constraint;
             _motion = new ManipulateMotion(target);
@@ -312,7 +312,7 @@ namespace DNPDemo.Interaction.Manipulate
 
         void Fail(string what)
         {
-            Debug.LogError($"[DNPDemo] {what}が見つからないため、この操作は行えません。運営スキップで進めてください。", this);
+            Debug.LogError($"[NextGenWorkshop] {what}が見つからないため、この操作は行えません。運営スキップで進めてください。", this);
         }
 
         void SetValue(ManipulateValue value)

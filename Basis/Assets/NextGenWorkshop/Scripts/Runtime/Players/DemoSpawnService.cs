@@ -1,8 +1,8 @@
 using Basis.Scripts.BasisSdk.Players;
-using DNPDemo.Roles;
+using NextGenWorkshop.Roles;
 using UnityEngine;
 
-namespace DNPDemo.Players
+namespace NextGenWorkshop.Players
 {
     /// <summary>
     /// Moves the local player to the spawn point of their role once it is assigned,
@@ -20,7 +20,7 @@ namespace DNPDemo.Players
         {
             if (_roleService == null)
             {
-                Debug.LogError("[DNPDemo] DemoSpawnService needs a DemoRoleService reference.", this);
+                Debug.LogError("[NextGenWorkshop] DemoSpawnService needs a DemoRoleService reference.", this);
                 return;
             }
             _roleService.LocalRoleChanged += HandleLocalRoleChanged;

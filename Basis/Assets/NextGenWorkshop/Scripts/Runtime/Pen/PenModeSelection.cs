@@ -1,8 +1,8 @@
 using System;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 using UnityEngine;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>
     /// The mode the local player picked for their pen, on the main menu or with the pen's mode button

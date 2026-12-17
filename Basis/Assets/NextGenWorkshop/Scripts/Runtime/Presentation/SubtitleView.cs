@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace DNPDemo.Presentation
+namespace NextGenWorkshop.Presentation
 {
     /// <summary>A subtitle box: an optional speaker label above the line. Hidden through the canvas group so the layout is kept.</summary>
     public sealed class SubtitleView : MonoBehaviour

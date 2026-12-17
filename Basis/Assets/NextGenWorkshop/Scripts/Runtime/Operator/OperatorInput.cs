@@ -1,11 +1,11 @@
 using Basis.Scripts.Device_Management;
 using Basis.Scripts.Device_Management.Devices;
 using Basis.Scripts.TransformBinders.BoneControl;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace DNPDemo.Operator
+namespace NextGenWorkshop.Operator
 {
     /// <summary>
     /// Staff controls. In VR, pressing both thumbsticks in for <see cref="_holdSeconds"/> toggles the operator panel;

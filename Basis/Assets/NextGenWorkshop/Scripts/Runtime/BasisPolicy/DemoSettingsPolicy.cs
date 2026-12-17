@@ -3,7 +3,7 @@ using Basis;
 using Basis.BasisUI;
 using Basis.Scripts.Device_Management;
 
-namespace DNPDemo.BasisPolicy
+namespace NextGenWorkshop.BasisPolicy
 {
     /// <summary>
     /// Pins Basis settings that decide what a visitor can grab or move, and hides the microphone icon.

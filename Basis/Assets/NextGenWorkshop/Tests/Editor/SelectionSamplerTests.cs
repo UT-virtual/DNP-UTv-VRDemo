@@ -1,8 +1,8 @@
-using DNPDemo.Interaction.Selection;
+using NextGenWorkshop.Interaction.Selection;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class SelectionSamplerTests
     {

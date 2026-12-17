@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using DNPDemo.Interaction;
-using DNPDemo.Menu;
-using DNPDemo.Pen;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Menu;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Scenario;
 
-namespace DNPDemo.TaskHud
+namespace NextGenWorkshop.TaskHud
 {
     /// <summary>Where a part of the step stands, as the task HUD marks it.</summary>
     public enum TaskHudLineState : byte

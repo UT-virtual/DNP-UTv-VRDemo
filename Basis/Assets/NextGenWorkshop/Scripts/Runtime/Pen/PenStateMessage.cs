@@ -1,7 +1,7 @@
 using System;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>
     /// Wire format of <see cref="SpatialPenSync"/>: one message per state, numbered so that a late packet never

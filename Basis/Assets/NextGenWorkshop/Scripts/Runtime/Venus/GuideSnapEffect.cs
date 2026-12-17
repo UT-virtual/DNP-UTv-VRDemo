@@ -1,7 +1,7 @@
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
     /// <summary>
     /// The arm snapping along the guide (docs/PLAN.md §3, step 11): a glowing line grows along <see cref="GuideCurve"/>
@@ -43,7 +43,7 @@ namespace DNPDemo.Venus
             Stop();
             if (!Curve.IsValid || _glow == null)
             {
-                Debug.LogWarning("[DNPDemo] GuideSnapEffect: カーブの端点か線が設定されていないため、演出を省略します。", this);
+                Debug.LogWarning("[NextGenWorkshop] GuideSnapEffect: カーブの端点か線が設定されていないため、演出を省略します。", this);
                 return;
             }
             if (_baseWidth < 0f)

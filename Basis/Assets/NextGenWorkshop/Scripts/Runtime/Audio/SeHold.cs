@@ -1,4 +1,4 @@
-namespace DNPDemo.Audio
+namespace NextGenWorkshop.Audio
 {
     /// <summary>
     /// Keeps a sound effect from playing over a voice line (<see cref="SePlayer"/>). A request while a line plays is held

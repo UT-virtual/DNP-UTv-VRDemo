@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>
     /// Records range selections from the local pen and shows them while they are drawn. One press of the pen's trigger

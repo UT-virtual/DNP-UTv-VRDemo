@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace DNPDemo.Environment
+namespace NextGenWorkshop.Environment
 {
     /// <summary>
     /// Writes a preset's main light shadow quality into the active URP asset. Basis' shadow quality setting

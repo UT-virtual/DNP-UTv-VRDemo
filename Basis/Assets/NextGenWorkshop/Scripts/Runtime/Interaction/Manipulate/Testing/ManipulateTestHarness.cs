@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Manipulate.Testing
+namespace NextGenWorkshop.Interaction.Manipulate.Testing
 {
     /// <summary>
     /// Lets manipulation be tried in a test scene without a session, roles or scenario. Each setup is one object with its
@@ -61,7 +61,7 @@ namespace DNPDemo.Interaction.Manipulate.Testing
         {
             if (_pen == null)
             {
-                Debug.LogError("[DNPDemo] ManipulateTestHarness: SpatialPenController を設定してください。", this);
+                Debug.LogError("[NextGenWorkshop] ManipulateTestHarness: SpatialPenController を設定してください。", this);
                 return;
             }
             foreach (Setup setup in _setups)
@@ -108,20 +108,20 @@ namespace DNPDemo.Interaction.Manipulate.Testing
             string label = string.IsNullOrEmpty(setup.Label) ? "（名前なし）" : setup.Label;
             if (setup.Target == null || setup.Part == null)
             {
-                Debug.LogError($"[DNPDemo] 操作のテスト「{label}」: 対象と操作パートを設定してください。", this);
+                Debug.LogError($"[NextGenWorkshop] 操作のテスト「{label}」: 対象と操作パートを設定してください。", this);
                 return;
             }
             var start = new Pose(setup.Target.position, setup.Target.rotation);
             setup.Constraint = ManipulateConstraint.FromPart(setup.Part, start, setup.Goal, setup.Pivot);
             if (setup.Constraint == null)
             {
-                Debug.LogError($"[DNPDemo] 操作のテスト「{label}」: 目標マーカーか支点が足りないか、回転軸が 0 です。", this);
+                Debug.LogError($"[NextGenWorkshop] 操作のテスト「{label}」: 目標マーカーか支点が足りないか、回転軸が 0 です。", this);
                 return;
             }
             IDetectionVolume grabZone = DetectionVolumes.Find(setup.GrabZone != null ? setup.GrabZone : setup.Target.gameObject);
             if (grabZone == null)
             {
-                Debug.LogError($"[DNPDemo] 操作のテスト「{label}」: 掴む範囲に DetectionZoneGroup か DetectionZone がありません。", this);
+                Debug.LogError($"[NextGenWorkshop] 操作のテスト「{label}」: 掴む範囲に DetectionZoneGroup か DetectionZone がありません。", this);
                 return;
             }
             setup.Motion = new ManipulateMotion(setup.Target);
@@ -145,7 +145,7 @@ namespace DNPDemo.Interaction.Manipulate.Testing
             }
             string measured = setup.Constraint.Describe(value);
             bool succeeded = setup.Constraint.TryComplete(value, out ManipulateValue result);
-            Debug.Log($"[DNPDemo] 操作のテスト「{label}」：{(succeeded ? "成功" : "未達")}：{measured}", this);
+            Debug.Log($"[NextGenWorkshop] 操作のテスト「{label}」：{(succeeded ? "成功" : "未達")}：{measured}", this);
             if (succeeded)
             {
                 setup.Grabber.SetValue(result);

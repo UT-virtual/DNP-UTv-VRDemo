@@ -1,4 +1,4 @@
-namespace DNPDemo.Audio
+namespace NextGenWorkshop.Audio
 {
     /// <summary>
     /// Moments that have a sound effect. <see cref="SeCatalog"/> maps each to a clip. The values are serialized in the

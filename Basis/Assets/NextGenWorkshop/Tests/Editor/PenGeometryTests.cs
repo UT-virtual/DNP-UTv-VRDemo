@@ -1,8 +1,8 @@
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class PenGeometryTests
     {

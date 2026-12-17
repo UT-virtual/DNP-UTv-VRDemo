@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Session
+namespace NextGenWorkshop.Session
 {
     /// <summary>
     /// Holds Android's WifiManager.MulticastLock, without which the Wi-Fi stack may filter out
@@ -27,13 +27,13 @@ namespace DNPDemo.Session
                 using AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
                 using AndroidJavaObject context = activity.Call<AndroidJavaObject>("getApplicationContext");
                 using AndroidJavaObject wifi = context.Call<AndroidJavaObject>("getSystemService", "wifi");
-                _lock = wifi.Call<AndroidJavaObject>("createMulticastLock", "DNPDemoDiscovery");
+                _lock = wifi.Call<AndroidJavaObject>("createMulticastLock", "NextGenWorkshopDiscovery");
                 _lock.Call("setReferenceCounted", false);
                 _lock.Call("acquire");
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[DNPDemo] Could not acquire the multicast lock; host discovery may not receive beacons. {e.Message}");
+                Debug.LogWarning($"[NextGenWorkshop] Could not acquire the multicast lock; host discovery may not receive beacons. {e.Message}");
                 _lock?.Dispose();
                 _lock = null;
             }
@@ -53,7 +53,7 @@ namespace DNPDemo.Session
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[DNPDemo] Releasing the multicast lock failed: {e.Message}");
+                Debug.LogWarning($"[NextGenWorkshop] Releasing the multicast lock failed: {e.Message}");
             }
             _lock.Dispose();
             _lock = null;

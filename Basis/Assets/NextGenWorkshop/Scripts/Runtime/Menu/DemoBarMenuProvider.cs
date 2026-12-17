@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Basis.BasisUI;
 using UnityEngine;
 
-namespace DNPDemo.Menu
+namespace NextGenWorkshop.Menu
 {
     /// <summary>
     /// A menu entry that opens a second row of buttons right above the hotbar, styled like the hotbar itself.

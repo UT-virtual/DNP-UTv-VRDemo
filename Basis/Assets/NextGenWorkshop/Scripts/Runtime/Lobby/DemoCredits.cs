@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace DNPDemo.Lobby
+namespace NextGenWorkshop.Lobby
 {
     /// <summary>
     /// The credits shown in the app, on the role page of the lobby. Every name is also listed in THIRD_PARTY_NOTICES.md

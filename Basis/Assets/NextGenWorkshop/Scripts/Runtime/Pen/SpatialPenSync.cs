@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using Basis;
 using Basis.Network.Core;
 using Basis.Scripts.Networking.NetworkedAvatar;
-using DNPDemo.Roles;
+using NextGenWorkshop.Roles;
 using UnityEngine;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>
     /// Owns the two pens in the world, one per role, and keeps what Basis's pickup sync does not carry in step
@@ -46,7 +46,7 @@ namespace DNPDemo.Pen
         {
             if (_roles == null || _controller == null || _playerAPen == null || _playerBPen == null)
             {
-                Debug.LogError("[DNPDemo] SpatialPenSync needs DemoRoleService, SpatialPenController and both pens.", this);
+                Debug.LogError("[NextGenWorkshop] SpatialPenSync needs DemoRoleService, SpatialPenController and both pens.", this);
                 enabled = false;
                 return;
             }

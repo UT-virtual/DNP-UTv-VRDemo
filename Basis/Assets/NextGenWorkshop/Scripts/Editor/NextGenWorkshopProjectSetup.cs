@@ -2,32 +2,32 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
-    /// Project-level setup for the DNP x UTv demo: player settings and build scene order.
-    /// Run from the menu, or headless: Unity.exe -batchmode -projectPath Basis -executeMethod DNPDemo.Editor.DNPDemoProjectSetup.RunAll -quit
+    /// Project-level setup for NextGen Workshop: player settings and build scene order.
+    /// Run from the menu, or headless: Unity.exe -batchmode -projectPath Basis -executeMethod NextGenWorkshop.Editor.NextGenWorkshopProjectSetup.RunAll -quit
     /// </summary>
-    public static class DNPDemoProjectSetup
+    public static class NextGenWorkshopProjectSetup
     {
-        public const string Root = "Assets/DNPDemo";
-        public const string MainScenePath = Root + "/Scenes/DNPDemo_Main.unity";
+        public const string Root = "Assets/NextGenWorkshop";
+        public const string MainScenePath = Root + "/Scenes/NextGenWorkshop_Main.unity";
         const string InitScenePath = "Packages/com.basis.framework/Scenes/initialization.unity";
 
-        public const string ProductName = "DNP UTv VR Demo";
-        public const string CompanyName = "DNP UTv";
-        public const string AndroidAppId = "com.dnputv.vrdemo";
+        public const string ProductName = "NextGen Workshop";
+        public const string CompanyName = "UT-Virtual";
+        public const string AndroidAppId = "com.utvirtual.nextgenworkshop";
 
-        [MenuItem("DNP Demo/Setup/Run All")]
+        [MenuItem("NextGen Workshop/Setup/Run All")]
         public static void RunAll()
         {
             ApplyPlayerSettings();
             ApplyBuildScenes();
             AssetDatabase.SaveAssets();
-            Debug.Log("[DNPDemo] Setup complete.");
+            Debug.Log("[NextGenWorkshop] Setup complete.");
         }
 
-        [MenuItem("DNP Demo/Setup/Apply Player Settings")]
+        [MenuItem("NextGen Workshop/Setup/Apply Player Settings")]
         public static void ApplyPlayerSettings()
         {
             PlayerSettings.productName = ProductName;
@@ -36,7 +36,7 @@ namespace DNPDemo.Editor
             DemoBuildVersionPolicy.Apply();
         }
 
-        [MenuItem("DNP Demo/Setup/Apply Build Scenes")]
+        [MenuItem("NextGen Workshop/Setup/Apply Build Scenes")]
         public static void ApplyBuildScenes()
         {
             // The demo scene boots directly as the world (it carries its own BasisScene).

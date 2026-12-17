@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using DNPDemo.Audio;
-using DNPDemo.Presentation;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Presentation;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// The scene side of the scenario. <see cref="ScenarioData"/> is an asset and cannot reference scene objects,
@@ -241,7 +241,7 @@ namespace DNPDemo.Scenario
             _bindings = ScenarioBindingSet.Collect(gameObject.scene);
             foreach (string problem in _bindings.Problems)
             {
-                Debug.LogError("[DNPDemo] " + problem, this);
+                Debug.LogError("[NextGenWorkshop] " + problem, this);
             }
             foreach (GameObject target in _bindings.Objects.Values)
             {
@@ -268,7 +268,7 @@ namespace DNPDemo.Scenario
         {
             if (_reportedMissing.Add(id))
             {
-                Debug.LogWarning("[DNPDemo] " + message, this);
+                Debug.LogWarning("[NextGenWorkshop] " + message, this);
             }
         }
     }

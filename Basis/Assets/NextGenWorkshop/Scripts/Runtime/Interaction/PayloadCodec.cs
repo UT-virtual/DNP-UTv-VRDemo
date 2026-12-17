@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// Little-endian reading and writing shared by the tools' progress payloads (<see cref="Selection.SelectionMessage"/>,

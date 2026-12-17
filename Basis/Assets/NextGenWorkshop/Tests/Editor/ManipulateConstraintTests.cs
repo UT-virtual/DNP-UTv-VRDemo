@@ -1,8 +1,8 @@
-using DNPDemo.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Manipulate;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class ManipulateConstraintTests
     {

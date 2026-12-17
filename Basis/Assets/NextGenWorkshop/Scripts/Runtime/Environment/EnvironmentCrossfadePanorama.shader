@@ -2,7 +2,7 @@
 // and ground projection, which puts the panorama's floor on the scene's floor as seen from the eye.
 // Unity draws every pass of the skybox material, so this shader has exactly one pass. The snapshot that lets a retarget
 // start from what is on screen lives in EnvironmentPanoramaSnapshot.shader.
-Shader "DNPDemo/Environment Crossfade Panorama"
+Shader "NextGenWorkshop/Environment Crossfade Panorama"
 {
     Properties
     {

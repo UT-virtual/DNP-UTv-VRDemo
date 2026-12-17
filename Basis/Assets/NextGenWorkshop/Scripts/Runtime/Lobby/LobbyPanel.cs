@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Text;
-using DNPDemo.Roles;
-using DNPDemo.Session;
+using NextGenWorkshop.Roles;
+using NextGenWorkshop.Session;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Lobby
+namespace NextGenWorkshop.Lobby
 {
     /// <summary>
     /// World-space lobby: choose a role, find or type the host, then show the connection status.
@@ -68,7 +68,7 @@ namespace DNPDemo.Lobby
         {
             if (_session == null || _roleService == null)
             {
-                Debug.LogError("[DNPDemo] LobbyPanel needs DemoSessionService and DemoRoleService references.", this);
+                Debug.LogError("[NextGenWorkshop] LobbyPanel needs DemoSessionService and DemoRoleService references.", this);
                 enabled = false;
                 return;
             }

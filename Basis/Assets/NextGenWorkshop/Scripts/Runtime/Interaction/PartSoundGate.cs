@@ -1,6 +1,6 @@
-using DNPDemo.Audio;
+using NextGenWorkshop.Audio;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// Decides the sounds of the part changes in <see cref="InteractionRunner"/>, so that one operation plays one sound

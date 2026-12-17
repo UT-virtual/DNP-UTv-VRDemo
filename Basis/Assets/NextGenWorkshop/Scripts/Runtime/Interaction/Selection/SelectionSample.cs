@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>One sphere of a range selection: where the pen tip was, and the selection radius at that moment. World space.</summary>
     public readonly struct SelectionSample

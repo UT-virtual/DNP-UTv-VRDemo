@@ -1,7 +1,7 @@
-using DNPDemo.Environment;
+using NextGenWorkshop.Environment;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Background
+namespace NextGenWorkshop.Interaction.Background
 {
     /// <summary>
     /// Runs <see cref="BackgroundPart"/> through the <see cref="BackgroundPanel"/>. While the part is current, its
@@ -29,7 +29,7 @@ namespace DNPDemo.Interaction.Background
         {
             if (_panel == null)
             {
-                Debug.LogError("[DNPDemo] BackgroundTool needs a BackgroundPanel reference.", this);
+                Debug.LogError("[NextGenWorkshop] BackgroundTool needs a BackgroundPanel reference.", this);
             }
         }
 

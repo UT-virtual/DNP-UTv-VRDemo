@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using DNPDemo.Interaction;
-using DNPDemo.Venus;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Venus;
 using UnityEngine;
 
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>
     /// Shows <see cref="Version"/> on the <see cref="VenusStatue"/> bound to <see cref="StatueKey"/> (the main statue or the
@@ -48,7 +48,7 @@ namespace DNPDemo.Scenario.Cues
             }
             if (!target.TryGetComponent(out VenusStatue statue))
             {
-                Debug.LogWarning($"[DNPDemo] キー「{StatueKey}」のオブジェクトに VenusStatue がありません。", target);
+                Debug.LogWarning($"[NextGenWorkshop] キー「{StatueKey}」のオブジェクトに VenusStatue がありません。", target);
                 return;
             }
             // Bounds set for a change that does not happen would carry over to the next one.

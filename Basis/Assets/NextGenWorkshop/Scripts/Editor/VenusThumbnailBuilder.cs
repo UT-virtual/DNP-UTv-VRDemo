@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.IO;
-using DNPDemo.Interaction.History;
-using DNPDemo.Venus;
+using NextGenWorkshop.Interaction.History;
+using NextGenWorkshop.Venus;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Renders every version of the catalog to a square PNG with a transparent background and sets it as the version's
@@ -25,7 +25,7 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class VenusThumbnailBuilder
     {
-        public const string Folder = DNPDemoProjectSetup.Root + "/Art/Venus/Thumbnails";
+        public const string Folder = NextGenWorkshopProjectSetup.Root + "/Art/Venus/Thumbnails";
         public const int Size = 256;
 
         // The statue faces -Z. Yaw moves the camera round to her left (+X), the side of the arm the scenario changes most;
@@ -33,13 +33,13 @@ namespace DNPDemo.Editor
         static readonly Quaternion ViewRotation = Quaternion.Euler(10f, -50f, 0f);
         const float Margin = 1.06f;
 
-        [MenuItem("DNP Demo/Create/Venus Thumbnails")]
+        [MenuItem("NextGen Workshop/Create/Venus Thumbnails")]
         public static void CreateFromMenu()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<VenusVersionCatalog>(VenusAssetBuilder.CatalogPath);
             if (catalog == null)
             {
-                Debug.LogError($"[DNPDemo] {VenusAssetBuilder.CatalogPath} がありません。DNP Demo/Create/Venus Versions で作成してください。");
+                Debug.LogError($"[NextGenWorkshop] {VenusAssetBuilder.CatalogPath} がありません。NextGen Workshop/Create/Venus Versions で作成してください。");
                 return;
             }
             Create(catalog);
@@ -83,7 +83,7 @@ namespace DNPDemo.Editor
                 }
                 if (!hasBounds)
                 {
-                    Debug.LogWarning("[DNPDemo] サムネイルを作れるバージョンのモデルがありません。");
+                    Debug.LogWarning("[NextGenWorkshop] サムネイルを作れるバージョンのモデルがありません。");
                     return;
                 }
 
@@ -118,7 +118,7 @@ namespace DNPDemo.Editor
                 EditorUtility.SetDirty(version);
             }
             AssetDatabase.SaveAssets();
-            Debug.Log($"[DNPDemo] {rendered.Count} バージョン分のサムネイルを {Folder} に作成しました。");
+            Debug.Log($"[NextGenWorkshop] {rendered.Count} バージョン分のサムネイルを {Folder} に作成しました。");
         }
 
         /// <summary>An orthographic camera along <see cref="ViewRotation"/> that just holds <paramref name="bounds"/>.</summary>

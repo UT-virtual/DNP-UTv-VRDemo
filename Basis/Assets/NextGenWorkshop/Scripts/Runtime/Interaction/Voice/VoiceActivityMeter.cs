@@ -1,4 +1,4 @@
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>
     /// Adds up how long the microphone level stays above a threshold during one press of the trigger. The time does not

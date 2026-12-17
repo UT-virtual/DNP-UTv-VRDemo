@@ -1,11 +1,11 @@
 using System;
 using System.IO;
-using DNPDemo.Environment;
+using NextGenWorkshop.Environment;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Bakes each environment preset's panorama into its lighting: the cubemap used as its reflection, and the spherical
@@ -16,7 +16,7 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class EnvironmentLightingBaker
     {
-        public const string ReflectionFolder = DNPDemoProjectSetup.Root + "/Art/Environment/Reflections";
+        public const string ReflectionFolder = NextGenWorkshopProjectSetup.Root + "/Art/Environment/Reflections";
         /// <summary>Edge length of a cubemap face. Glossy reflections need little detail, and Quest samples it on every lit pixel.</summary>
         public const int FaceSize = 128;
         /// <summary>The layout baked for the importer, twice the face size tall; the importer scales its faces down to <see cref="FaceSize"/>.</summary>
@@ -24,11 +24,11 @@ namespace DNPDemo.Editor
         public const int SourceHeight = FaceSize * 2;
         const int MaxSupersampling = 8;
 
-        [MenuItem("DNP Demo/Setup/Bake Environment Lighting")]
+        [MenuItem("NextGen Workshop/Setup/Bake Environment Lighting")]
         public static void BakeFromMenu()
         {
             BakePresets();
-            Debug.Log("[DNPDemo] Environment lighting is baked.");
+            Debug.Log("[NextGenWorkshop] Environment lighting is baked.");
         }
 
         public static void BakePresets()

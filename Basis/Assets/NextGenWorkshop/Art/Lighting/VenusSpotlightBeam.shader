@@ -1,6 +1,6 @@
 // Uses the unit pyramid from Faked Volumetrics. CircleVolume is a linear, centered profile
 // derived from the blue circle in the sample's baked volume. Its U coordinate is radial distance.
-Shader "DNPDemo/Venus Spotlight Beam"
+Shader "NextGenWorkshop/Venus Spotlight Beam"
 {
     Properties
     {

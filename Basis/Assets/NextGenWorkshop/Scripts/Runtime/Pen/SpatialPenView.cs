@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using Basis.Scripts.BasisSdk.Highlight;
 using Basis.Scripts.BasisSdk.Interactions;
 using Basis.Scripts.Device_Management.Devices;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 using UnityEngine;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>
     /// One pen in the world. Grabbing, holding and the pose across devices are Basis's pickup
@@ -93,7 +93,7 @@ namespace DNPDemo.Pen
             ApplyRendererVisibility();
             if (_pickup == null)
             {
-                Debug.LogError("[DNPDemo] SpatialPenView: BasisPickupInteractable が設定されていません。", this);
+                Debug.LogError("[NextGenWorkshop] SpatialPenView: BasisPickupInteractable が設定されていません。", this);
                 return;
             }
             _pickup.CanHoverInjected.Add(CanBeGrabbed);
@@ -140,7 +140,7 @@ namespace DNPDemo.Pen
             }
             if (_extensionIndex < 0)
             {
-                Debug.LogError($"[DNPDemo] SpatialPenView: PenBody にブレンドシェイプ {_extensionBlendShape} がありません。", this);
+                Debug.LogError($"[NextGenWorkshop] SpatialPenView: PenBody にブレンドシェイプ {_extensionBlendShape} がありません。", this);
             }
 
             if (_microphone != null && _micIndicatorMaterial != null)
@@ -149,12 +149,12 @@ namespace DNPDemo.Pen
             }
             if (_micIndicatorIndex < 0)
             {
-                Debug.LogError("[DNPDemo] SpatialPenView: PenMicrophone にインジケーターのマテリアルが見つかりません。", this);
+                Debug.LogError("[NextGenWorkshop] SpatialPenView: PenMicrophone にインジケーターのマテリアルが見つかりません。", this);
             }
 
             if (_eraser == null)
             {
-                Debug.LogError("[DNPDemo] SpatialPenView: PenEraser が設定されていません。", this);
+                Debug.LogError("[NextGenWorkshop] SpatialPenView: PenEraser が設定されていません。", this);
             }
 
             if (_manipulator != null)
@@ -269,7 +269,7 @@ namespace DNPDemo.Pen
                 BasisOwnershipResult result = await _poseSync.TakeOwnershipAsync();
                 if (!result.Success)
                 {
-                    Debug.LogWarning("[DNPDemo] SpatialPenView: ペンの姿勢の所有権を取得できませんでした。相手の端末ではペンが元の位置に戻らないことがあります。", this);
+                    Debug.LogWarning("[NextGenWorkshop] SpatialPenView: ペンの姿勢の所有権を取得できませんでした。相手の端末ではペンが元の位置に戻らないことがあります。", this);
                 }
             }
             catch (Exception exception)

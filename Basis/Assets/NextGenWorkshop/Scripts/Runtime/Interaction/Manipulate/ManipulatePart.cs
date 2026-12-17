@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     /// <summary>How a manipulated object may move.</summary>
     public enum ManipulateConstraintKind

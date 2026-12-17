@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
     /// <summary>
     /// The set shape of a guide that a player traces with the pen (step 11: from the left shoulder to the front of the

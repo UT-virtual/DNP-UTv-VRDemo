@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Editor;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.History;
-using DNPDemo.Scenario;
-using DNPDemo.Venus;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.History;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Venus;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>The history panel's parts that run without a scene: stepping through versions, the part, the payload and the preview fit.</summary>
     public class HistoryTests

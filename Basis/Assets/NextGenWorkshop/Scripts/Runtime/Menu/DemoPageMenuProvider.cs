@@ -1,7 +1,7 @@
 using Basis.BasisUI;
 using UnityEngine;
 
-namespace DNPDemo.Menu
+namespace NextGenWorkshop.Menu
 {
     /// <summary>A menu entry that opens a tall page beside the hotbar, like the Basis settings pages.</summary>
     public abstract class DemoPageMenuProvider : DemoPanelMenuProvider

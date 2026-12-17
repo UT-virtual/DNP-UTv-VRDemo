@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.Linq;
-using DNPDemo.Editor;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Scenario;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static DNPDemo.Editor.ScholarAvatarBuilder;
+using static NextGenWorkshop.Editor.ScholarAvatarBuilder;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
     /// The scholar variants show their VRoid model, stand on the floor in the idle pose, voice and subtitle at the
-    /// model's mouth and head, and move its mouth with uLipSync. Rebuilt with DNP Demo/Create/Scholar Avatars.
+    /// model's mouth and head, and move its mouth with uLipSync. Rebuilt with NextGen Workshop/Create/Scholar Avatars.
     /// </summary>
     public class ScholarAvatarPrefabTests
     {
@@ -131,7 +131,7 @@ namespace DNPDemo.Tests
         public void VariantKeepsTheModelBounds(ScholarAvatar scholar)
         {
             List<string> overrides = FindBoundsOverrides(LoadVariant(scholar));
-            Assert.IsEmpty(overrides, $"{scholar.VariantPath} overrides the bounds of the model (run DNP Demo/Create/Scholar Avatars/2. Build Scholar Prefabs): {string.Join(", ", overrides)}");
+            Assert.IsEmpty(overrides, $"{scholar.VariantPath} overrides the bounds of the model (run NextGen Workshop/Create/Scholar Avatars/2. Build Scholar Prefabs): {string.Join(", ", overrides)}");
         }
 
         [Test]
@@ -146,11 +146,11 @@ namespace DNPDemo.Tests
         [Test]
         public void MainSceneKeepsTheModelBounds()
         {
-            Scene scene = SceneManager.GetSceneByPath(DNPDemoProjectSetup.MainScenePath);
+            Scene scene = SceneManager.GetSceneByPath(NextGenWorkshopProjectSetup.MainScenePath);
             bool openedByTest = false;
             if (!scene.isLoaded)
             {
-                scene = EditorSceneManager.OpenScene(DNPDemoProjectSetup.MainScenePath, OpenSceneMode.Additive);
+                scene = EditorSceneManager.OpenScene(NextGenWorkshopProjectSetup.MainScenePath, OpenSceneMode.Additive);
                 openedByTest = true;
             }
             try
@@ -164,7 +164,7 @@ namespace DNPDemo.Tests
                     }
                 }
                 Assert.IsEmpty(overrides,
-                    $"{DNPDemoProjectSetup.MainScenePath} overrides the bounds of the scholar models; revert them in the Inspector: {string.Join(", ", overrides)}");
+                    $"{NextGenWorkshopProjectSetup.MainScenePath} overrides the bounds of the scholar models; revert them in the Inspector: {string.Join(", ", overrides)}");
             }
             finally
             {
@@ -191,7 +191,7 @@ namespace DNPDemo.Tests
         static GameObject LoadModel(ScholarAvatar scholar)
         {
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(scholar.ModelPrefabPath);
-            Assert.IsNotNull(model, $"{scholar.ModelPrefabPath} (import it with DNP Demo/Create/Scholar Avatars)");
+            Assert.IsNotNull(model, $"{scholar.ModelPrefabPath} (import it with NextGen Workshop/Create/Scholar Avatars)");
             return model;
         }
 

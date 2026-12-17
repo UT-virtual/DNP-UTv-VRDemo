@@ -1,4 +1,4 @@
-namespace DNPDemo.BasisPolicy
+namespace NextGenWorkshop.BasisPolicy
 {
     /// <summary>
     /// Keeps the microphone muted so nothing is ever sent as voice chat. Whatever tries to unmute it (a button, a menu,

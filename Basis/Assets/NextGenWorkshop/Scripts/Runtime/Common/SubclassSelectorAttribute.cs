@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo
+namespace NextGenWorkshop
 {
     /// <summary>
     /// Put on a <c>[SerializeReference]</c> field (or list) to pick its concrete type from a dropdown in the inspector.

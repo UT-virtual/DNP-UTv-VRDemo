@@ -1,21 +1,21 @@
 using System;
 using System.IO;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// The effect materials and their default look: the selection volume, the pen lines, the manipulation ghost and the
     /// statue's version change (dissolve and scan line). The builders create each material from here when it is missing;
-    /// the menu "DNP Demo/Setup/Reset Effect Materials" puts the existing ones back on their shader with the defaults
+    /// the menu "NextGen Workshop/Setup/Reset Effect Materials" puts the existing ones back on their shader with the defaults
     /// (values tuned by hand are overwritten, so run it only to start over).
     /// </summary>
     public static class EffectMaterials
     {
-        const string InteractionArt = DNPDemoProjectSetup.Root + "/Art/Interaction";
-        const string VenusTextures = DNPDemoProjectSetup.Root + "/Art/Venus/Textures";
+        const string InteractionArt = NextGenWorkshopProjectSetup.Root + "/Art/Interaction";
+        const string VenusTextures = NextGenWorkshopProjectSetup.Root + "/Art/Venus/Textures";
 
         public const string NoiseTexturePath = VenusTextures + "/T_DissolveNoise.png";
         const int NoiseSize = 128;
@@ -103,7 +103,7 @@ namespace DNPDemo.Editor
 
         static readonly Definition[] All = { Selection, Stroke, Ghost, Transition };
 
-        [MenuItem("DNP Demo/Setup/Reset Effect Materials")]
+        [MenuItem("NextGen Workshop/Setup/Reset Effect Materials")]
         public static void ResetAllFromMenu()
         {
             if (!EditorUtility.DisplayDialog("Reset Effect Materials",
@@ -117,7 +117,7 @@ namespace DNPDemo.Editor
             }
             UseTransitionPropertyNames();
             AssetDatabase.SaveAssets();
-            Debug.Log("[DNPDemo] Reset the effect materials to their defaults.");
+            Debug.Log("[NextGenWorkshop] Reset the effect materials to their defaults.");
         }
 
         /// <summary>The material of <paramref name="definition"/>, created with the defaults when missing.</summary>
@@ -132,7 +132,7 @@ namespace DNPDemo.Editor
             Configure(material, definition);
             Directory.CreateDirectory(Path.GetDirectoryName(definition.MaterialPath));
             AssetDatabase.CreateAsset(material, definition.MaterialPath);
-            Debug.Log($"[DNPDemo] Created {definition.MaterialPath}");
+            Debug.Log($"[NextGenWorkshop] Created {definition.MaterialPath}");
             return material;
         }
 
@@ -238,7 +238,7 @@ namespace DNPDemo.Editor
                 importer.alphaSource = TextureImporterAlphaSource.None;
                 importer.SaveAndReimport();
             }
-            Debug.Log($"[DNPDemo] Created {NoiseTexturePath}");
+            Debug.Log($"[NextGenWorkshop] Created {NoiseTexturePath}");
             return AssetDatabase.LoadAssetAtPath<Texture2D>(NoiseTexturePath);
         }
 

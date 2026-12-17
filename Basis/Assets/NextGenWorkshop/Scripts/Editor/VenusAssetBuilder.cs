@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Generates the placeholder model of every statue version (docs/PLAN.md §2.5, §3), the <see cref="VenusVersion"/>
@@ -20,9 +20,9 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class VenusAssetBuilder
     {
-        const string DataFolder = DNPDemoProjectSetup.Root + "/Data/Venus";
-        const string ModelFolder = DNPDemoProjectSetup.Root + "/Art/Venus/Placeholders";
-        const string MaterialFolder = DNPDemoProjectSetup.Root + "/Art/Venus/Materials";
+        const string DataFolder = NextGenWorkshopProjectSetup.Root + "/Data/Venus";
+        const string ModelFolder = NextGenWorkshopProjectSetup.Root + "/Art/Venus/Placeholders";
+        const string MaterialFolder = NextGenWorkshopProjectSetup.Root + "/Art/Venus/Materials";
 
         public const string CatalogPath = DataFolder + "/VenusVersions.asset";
         public const string MarbleMaterialPath = MaterialFolder + "/M_MarblePlaceholder.mat";
@@ -30,9 +30,9 @@ namespace DNPDemo.Editor
         public const string MirrorMaterialPath = MaterialFolder + "/M_MirrorPlaceholder.mat";
         public const string TransitionShaderPath = MaterialFolder + "/ModelTransition.shader";
         public const string TransitionMaterialPath = MaterialFolder + "/M_ModelTransition.mat";
-        public const string TransitionProfilePath = DNPDemoProjectSetup.Root + "/Data/Venus/ModelTransitionProfile.asset";
-        public const string StatuePrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/Statue_Original.prefab";
-        public const string ComparisonTablePrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/ComparisonTable.prefab";
+        public const string TransitionProfilePath = NextGenWorkshopProjectSetup.Root + "/Data/Venus/ModelTransitionProfile.asset";
+        public const string StatuePrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/Statue_Original.prefab";
+        public const string ComparisonTablePrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/ComparisonTable.prefab";
 
         public const string ArmlessId = "armless";
         public const string Ver10Id = "v1.0";
@@ -196,7 +196,7 @@ namespace DNPDemo.Editor
             }),
         };
 
-        [MenuItem("DNP Demo/Create/Venus Versions")]
+        [MenuItem("NextGen Workshop/Create/Venus Versions")]
         public static void CreateFromMenu()
         {
             EditorGUIUtility.PingObject(CreateIfMissing());
@@ -226,7 +226,7 @@ namespace DNPDemo.Editor
             Directory.CreateDirectory(DataFolder);
             AssetDatabase.CreateAsset(catalog, CatalogPath);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[DNPDemo] Created {CatalogPath}");
+            Debug.Log($"[NextGenWorkshop] Created {CatalogPath}");
             EnsureModelTransitionAssets();
             EnsureModelTransitionComponents();
             return catalog;
@@ -237,7 +237,7 @@ namespace DNPDemo.Editor
             Shader shader = AssetDatabase.LoadAssetAtPath<Shader>(TransitionShaderPath);
             if (shader == null)
             {
-                Debug.LogWarning($"[DNPDemo] {TransitionShaderPath} を読み込めません。", null);
+                Debug.LogWarning($"[NextGenWorkshop] {TransitionShaderPath} を読み込めません。", null);
                 return;
             }
 
@@ -318,14 +318,14 @@ namespace DNPDemo.Editor
             version.Initialize(definition.Id, definition.DisplayName, CreateModel(definition), parent, definition.StartsBranch);
             Directory.CreateDirectory(DataFolder);
             AssetDatabase.CreateAsset(version, definition.VersionPath);
-            Debug.Log($"[DNPDemo] Created {definition.VersionPath}");
+            Debug.Log($"[NextGenWorkshop] Created {definition.VersionPath}");
             return version;
         }
 
         /// <summary>
         /// Builds the placeholder model of the version <paramref name="id"/> again from its definition and overwrites the
         /// prefab in place, so the version asset keeps referring to it. For when a placeholder's definition changes; the
-        /// thumbnail is not retaken (DNP Demo/Create/Venus Thumbnails).
+        /// thumbnail is not retaken (NextGen Workshop/Create/Venus Thumbnails).
         /// </summary>
         public static GameObject RebuildPlaceholderModel(string id)
         {
@@ -352,7 +352,7 @@ namespace DNPDemo.Editor
                 definition.Build(new Builder(root.transform));
                 Directory.CreateDirectory(ModelFolder);
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, definition.ModelPath);
-                Debug.Log($"[DNPDemo] Created {definition.ModelPath}");
+                Debug.Log($"[NextGenWorkshop] Created {definition.ModelPath}");
                 return prefab;
             }
             finally
@@ -384,7 +384,7 @@ namespace DNPDemo.Editor
             if (material.HasProperty("_Metallic")) material.SetFloat("_Metallic", 0.8f);
             if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", 0.75f);
             AssetDatabase.CreateAsset(material, MirrorMaterialPath);
-            Debug.Log($"[DNPDemo] Created {MirrorMaterialPath}");
+            Debug.Log($"[NextGenWorkshop] Created {MirrorMaterialPath}");
             return material;
         }
 

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>
     /// One owner's hold on the Basis microphone. While held the microphone records even though it stays muted
@@ -41,12 +41,12 @@ namespace DNPDemo.Interaction.Voice
             }
             IsCapturing = true;
 #if BASIS_DISABLE_MICROPHONE
-            Debug.LogWarning("[DNPDemo] マイクが無効なビルドのため、音声を取り込めません。");
+            Debug.LogWarning("[NextGenWorkshop] マイクが無効なビルドのため、音声を取り込めません。");
 #else
             if (Microphone.devices.Length == 0 && !_reportedNoDevice)
             {
                 _reportedNoDevice = true;
-                Debug.LogWarning("[DNPDemo] マイクが見つからないため、音声を取り込めません。");
+                Debug.LogWarning("[NextGenWorkshop] マイクが見つからないため、音声を取り込めません。");
             }
             BasisLocalMicrophoneDriver.AddCaptureHold();
 #endif

@@ -3,7 +3,7 @@ using Basis.Scripts.Drivers;
 using Basis.Scripts.TransformBinders.BoneControl;
 using UnityEngine;
 
-namespace DNPDemo.Presentation
+namespace NextGenWorkshop.Presentation
 {
     /// <summary>
     /// Keeps a world-space panel just above one of the local player's hands (<see cref="Side"/>), always turned to face

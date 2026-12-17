@@ -1,8 +1,8 @@
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>Gives objects a scenario key from editor code (builders and installers).</summary>
     public static class ScenarioBindingEditor

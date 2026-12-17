@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
-using DNPDemo.Editor;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Interaction.Selection;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Scenario;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Selection;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Scenario.Cues;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class ScenarioDataTests
     {

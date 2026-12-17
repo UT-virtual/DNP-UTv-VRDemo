@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
     /// 非均一スケール禁止の検証。
@@ -12,8 +12,8 @@ namespace DNPDemo.Tests
     /// </summary>
     public class DetectionZoneScaleValidationTests
     {
-        // プロジェクト内でのパス（Basis/Assets/DNPDemo は Assets/DNPDemo）
-        private const string PrefabSearchRoot = "Assets/DNPDemo";
+        // プロジェクト内でのパス（Basis/Assets/NextGenWorkshop は Assets/NextGenWorkshop）
+        private const string PrefabSearchRoot = "Assets/NextGenWorkshop";
 
         private readonly List<GameObject> _created = new List<GameObject>();
 

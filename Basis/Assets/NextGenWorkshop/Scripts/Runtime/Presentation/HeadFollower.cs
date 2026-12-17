@@ -1,7 +1,7 @@
 using Basis.Scripts.Drivers;
 using UnityEngine;
 
-namespace DNPDemo.Presentation
+namespace NextGenWorkshop.Presentation
 {
     /// <summary>
     /// Keeps a world-space panel in front of the local player's view, following head turns with a lag so it

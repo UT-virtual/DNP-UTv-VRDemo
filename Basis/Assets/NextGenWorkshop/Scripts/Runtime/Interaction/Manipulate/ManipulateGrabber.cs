@@ -1,7 +1,7 @@
 using System;
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     /// <summary>
     /// Grabs a manipulated object with the local pen and drags it within its constraint.

@@ -1,8 +1,8 @@
 using System;
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Stroke.Testing
+namespace NextGenWorkshop.Interaction.Stroke.Testing
 {
     /// <summary>
     /// Lets drawing be tried in a test scene without a session, roles or scenario. In draw mode the pen draws lines and
@@ -54,14 +54,14 @@ namespace DNPDemo.Interaction.Stroke.Testing
             ApplyZoneVisibility();
             if (_pen == null || _view == null)
             {
-                Debug.LogError("[DNPDemo] StrokeTestHarness: SpatialPenController と StrokeView を設定してください。", this);
+                Debug.LogError("[NextGenWorkshop] StrokeTestHarness: SpatialPenController と StrokeView を設定してください。", this);
                 return;
             }
             _start = DetectionVolumes.Find(_startZone);
             _end = DetectionVolumes.Find(_endZone);
             if (_start == null || _end == null)
             {
-                Debug.LogError("[DNPDemo] StrokeTestHarness: ガイドの始点・終点に判定ゾーンがありません。", this);
+                Debug.LogError("[NextGenWorkshop] StrokeTestHarness: ガイドの始点・終点に判定ゾーンがありません。", this);
             }
             _recorder = new StrokeRecorder(_pen, _view, _set);
             _recorder.Finished += HandleFinished;
@@ -101,7 +101,7 @@ namespace DNPDemo.Interaction.Stroke.Testing
                 _recorder.Listen(PenMode.Draw);
             }
             ApplyZoneVisibility();
-            Debug.Log($"[DNPDemo] 線画のテスト：判定を {goal} に切り替えました。", this);
+            Debug.Log($"[NextGenWorkshop] 線画のテスト：判定を {goal} に切り替えました。", this);
             GoalChanged?.Invoke(goal);
         }
 
@@ -123,7 +123,7 @@ namespace DNPDemo.Interaction.Stroke.Testing
             StrokeVerdict verdict = _goal == StrokeGoal.Guide
                 ? StrokeJudge.Guide(line.Points, _start, _end, _view.Width * 0.5f)
                 : StrokeJudge.Sketch(_set, _minExtent);
-            Debug.Log($"[DNPDemo] 線画のテスト（{_goal}）：{verdict}（この線 {StrokeMessage.Append(line, 0).Length} バイト、全体 {StrokeMessage.Snapshot(_set).Length} バイト）", this);
+            Debug.Log($"[NextGenWorkshop] 線画のテスト（{_goal}）：{verdict}（この線 {StrokeMessage.Append(line, 0).Length} バイト、全体 {StrokeMessage.Snapshot(_set).Length} バイト）", this);
             if (_goal == StrokeGoal.Guide && !verdict.Succeeded)
             {
                 _set.Remove(line.Id);
@@ -134,7 +134,7 @@ namespace DNPDemo.Interaction.Stroke.Testing
 
         void HandleErased(StrokeLine line)
         {
-            Debug.Log($"[DNPDemo] 線画のテスト：線 {line.Id} を消しました（残り {_set.Lines.Count} 本）。", this);
+            Debug.Log($"[NextGenWorkshop] 線画のテスト：線 {line.Id} を消しました（残り {_set.Lines.Count} 本）。", this);
         }
     }
 }

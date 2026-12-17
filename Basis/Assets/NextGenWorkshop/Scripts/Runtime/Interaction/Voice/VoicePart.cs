@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>
     /// Voice command, recognised by loudness rather than by words: while the trigger of the pen in voice mode is held, the

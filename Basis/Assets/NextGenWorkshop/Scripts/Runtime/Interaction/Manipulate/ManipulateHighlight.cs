@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Basis.Scripts.BasisSdk.Highlight;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     /// <summary>
     /// Lights up a manipulated object with Basis's highlight (the same outline as a hovered pen) while the pen's tip can

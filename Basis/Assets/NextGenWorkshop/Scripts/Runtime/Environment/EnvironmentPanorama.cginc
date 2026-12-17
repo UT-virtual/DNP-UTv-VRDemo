@@ -6,8 +6,8 @@
 //   u = frac(atan2(x, z) / 2pi + rotation / 360 + 0.5),  v = asin(y) / pi + 0.5
 // and its inverse DirectionFromUv (rotation 0). EnvironmentPresetTests keeps a C# copy of both, and of
 // GroundProjectedDirection, to check them.
-#ifndef DNPDEMO_ENVIRONMENT_PANORAMA_INCLUDED
-#define DNPDEMO_ENVIRONMENT_PANORAMA_INCLUDED
+#ifndef NEXTGENWORKSHOP_ENVIRONMENT_PANORAMA_INCLUDED
+#define NEXTGENWORKSHOP_ENVIRONMENT_PANORAMA_INCLUDED
 
 #include "UnityCG.cginc"
 

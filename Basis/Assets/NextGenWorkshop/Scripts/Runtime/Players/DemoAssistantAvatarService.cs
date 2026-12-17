@@ -1,9 +1,9 @@
 using System.Collections;
 using Basis.Scripts.BasisSdk.Players;
-using DNPDemo.Roles;
+using NextGenWorkshop.Roles;
 using UnityEngine;
 
-namespace DNPDemo.Players
+namespace NextGenWorkshop.Players
 {
     /// <summary>
     /// Applies the assistant avatar for the locally assigned scenario role.
@@ -21,7 +21,7 @@ namespace DNPDemo.Players
         {
             if (_roleService == null)
             {
-                Debug.LogError("[DNPDemo] DemoAssistantAvatarService needs a DemoRoleService reference.", this);
+                Debug.LogError("[NextGenWorkshop] DemoAssistantAvatarService needs a DemoRoleService reference.", this);
                 return;
             }
 
@@ -55,7 +55,7 @@ namespace DNPDemo.Players
 
             if (BasisLocalPlayer.Instance == null)
             {
-                Debug.LogWarning("[DNPDemo] Local player is not initialized; waiting for it before applying the avatar.", this);
+                Debug.LogWarning("[NextGenWorkshop] Local player is not initialized; waiting for it before applying the avatar.", this);
                 StartCoroutine(WaitForLocalPlayerAndApply(addressableKey));
                 return;
             }
@@ -97,14 +97,14 @@ namespace DNPDemo.Players
                 if (isActiveAndEnabled && loadGeneration == _loadGeneration)
                 {
                     _loadedAddressableKey = addressableKey;
-                    Debug.Log($"[DNPDemo] Applied assistant avatar: {addressableKey}", this);
+                    Debug.Log($"[NextGenWorkshop] Applied assistant avatar: {addressableKey}", this);
                 }
             }
             catch (System.Exception exception)
             {
                 if (isActiveAndEnabled && loadGeneration == _loadGeneration)
                 {
-                    Debug.LogError($"[DNPDemo] Failed to apply assistant avatar '{addressableKey}'. {exception}", this);
+                    Debug.LogError($"[NextGenWorkshop] Failed to apply assistant avatar '{addressableKey}'. {exception}", this);
                 }
             }
         }

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>The thresholds a selection is judged by (see <see cref="SelectionJudge"/>).</summary>
     public readonly struct SelectionCriteria

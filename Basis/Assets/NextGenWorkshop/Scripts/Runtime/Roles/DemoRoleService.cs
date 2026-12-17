@@ -6,7 +6,7 @@ using Basis.Scripts.BasisSdk.Players;
 using Basis.Scripts.Networking;
 using Basis.Scripts.Networking.NetworkedAvatar;
 
-namespace DNPDemo.Roles
+namespace NextGenWorkshop.Roles
 {
     /// <summary>
     /// The single place that decides which role each device plays and whether it drives the scenario.

@@ -1,23 +1,23 @@
-using DNPDemo.Audio;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Background;
-using DNPDemo.Interaction.Hint;
-using DNPDemo.Interaction.History;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Interaction.Selection;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Operator;
-using DNPDemo.Pen;
-using DNPDemo.Players;
-using DNPDemo.Presentation;
-using DNPDemo.Roles;
-using DNPDemo.Scenario;
-using DNPDemo.TaskHud;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Background;
+using NextGenWorkshop.Interaction.Hint;
+using NextGenWorkshop.Interaction.History;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Selection;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Operator;
+using NextGenWorkshop.Pen;
+using NextGenWorkshop.Players;
+using NextGenWorkshop.Presentation;
+using NextGenWorkshop.Roles;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.TaskHud;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// Builds the scenario engine into the DemoSystems prefab and wires every reference inside it: director, stage,
@@ -32,12 +32,12 @@ namespace DNPDemo.Editor
     /// </summary>
     public static class ScenarioInstaller
     {
-        public const string DemoSystemsPrefabPath = DNPDemoProjectSetup.Root + "/Prefabs/DemoSystems.prefab";
+        public const string DemoSystemsPrefabPath = NextGenWorkshopProjectSetup.Root + "/Prefabs/DemoSystems.prefab";
         public const string ScenarioObjectName = "Scenario";
         public const string InteractionObjectName = "Interaction";
         public const string SoundEffectsObjectName = "SoundEffects";
 
-        [MenuItem("DNP Demo/Setup/Install Scenario Into DemoSystems Prefab")]
+        [MenuItem("NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab")]
         public static void Install()
         {
             if (AssetDatabase.LoadAssetAtPath<GameObject>(DemoSystemsPrefabPath) == null)
@@ -79,11 +79,11 @@ namespace DNPDemo.Editor
                 if (changed)
                 {
                     PrefabUtility.SaveAsPrefabAsset(root, DemoSystemsPrefabPath);
-                    Debug.Log($"[DNPDemo] Installed the scenario into {DemoSystemsPrefabPath}.");
+                    Debug.Log($"[NextGenWorkshop] Installed the scenario into {DemoSystemsPrefabPath}.");
                 }
                 else
                 {
-                    Debug.Log($"[DNPDemo] {DemoSystemsPrefabPath} already has everything installed.");
+                    Debug.Log($"[NextGenWorkshop] {DemoSystemsPrefabPath} already has everything installed.");
                 }
             }
             finally
@@ -212,7 +212,7 @@ namespace DNPDemo.Editor
             var pen = root.GetComponentInChildren<SpatialPenController>(true);
             if (pen == null)
             {
-                Debug.LogWarning($"[DNPDemo] {DemoSystemsPrefabPath} に SpatialPenController がないため、TaskHud は左手に固定されます。ペンを手動で設定してください。");
+                Debug.LogWarning($"[NextGenWorkshop] {DemoSystemsPrefabPath} に SpatialPenController がないため、TaskHud は左手に固定されます。ペンを手動で設定してください。");
             }
             WorldUiBuilder.Assign(hud, "_pen", pen);
             return true;
@@ -265,7 +265,7 @@ namespace DNPDemo.Editor
             var pen = root.GetComponentInChildren<SpatialPenController>(true);
             if (spawn == null || pen == null)
             {
-                Debug.LogWarning($"[DNPDemo] {DemoSystemsPrefabPath} に DemoSpawnService か SpatialPenController がないため、VisitorReset の参照を手動で設定してください。");
+                Debug.LogWarning($"[NextGenWorkshop] {DemoSystemsPrefabPath} に DemoSpawnService か SpatialPenController がないため、VisitorReset の参照を手動で設定してください。");
             }
             WorldUiBuilder.Assign(reset, "_spawn", spawn);
             WorldUiBuilder.Assign(reset, "_pen", pen);
@@ -326,7 +326,7 @@ namespace DNPDemo.Editor
             var pen = root.GetComponentInChildren<SpatialPenController>(true);
             if (pen == null)
             {
-                Debug.LogWarning($"[DNPDemo] {DemoSystemsPrefabPath} に SpatialPenController がないため、{toolName} のペンを手動で設定してください。");
+                Debug.LogWarning($"[NextGenWorkshop] {DemoSystemsPrefabPath} に SpatialPenController がないため、{toolName} のペンを手動で設定してください。");
             }
             return pen;
         }
@@ -396,7 +396,7 @@ namespace DNPDemo.Editor
 
         static void Fail(string message)
         {
-            EditorUtility.DisplayDialog("DNP Demo", message, "OK");
+            EditorUtility.DisplayDialog("NextGen Workshop", message, "OK");
         }
     }
 }

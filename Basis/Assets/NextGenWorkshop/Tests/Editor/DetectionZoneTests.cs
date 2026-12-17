@@ -1,8 +1,8 @@
 using NUnit.Framework;
 using UnityEngine;
-using DNPDemo.Interaction;
+using NextGenWorkshop.Interaction;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class DetectionZoneTests
     {

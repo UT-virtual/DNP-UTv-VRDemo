@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using Basis;
 using Basis.Network.Core;
-using DNPDemo.Roles;
+using NextGenWorkshop.Roles;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// Owns scenario progress and keeps it in step across devices.
@@ -81,14 +81,14 @@ namespace DNPDemo.Scenario
         {
             if (_scenario == null || _roles == null)
             {
-                Debug.LogError("[DNPDemo] ScenarioDirector needs ScenarioData and DemoRoleService references.", this);
+                Debug.LogError("[NextGenWorkshop] ScenarioDirector needs ScenarioData and DemoRoleService references.", this);
                 enabled = false;
                 return;
             }
             List<string> problems = _scenario.Validate();
             foreach (string problem in problems)
             {
-                Debug.LogError($"[DNPDemo] {_scenario.name}: {problem}", _scenario);
+                Debug.LogError($"[NextGenWorkshop] {_scenario.name}: {problem}", _scenario);
             }
             _progress = new ScenarioProgress(_scenario.Steps.Count);
         }
@@ -171,7 +171,7 @@ namespace DNPDemo.Scenario
         {
             if (command == OperatorCommand.JumpTo)
             {
-                Debug.LogError("[DNPDemo] Use RequestJumpTo to jump to a step.", this);
+                Debug.LogError("[NextGenWorkshop] Use RequestJumpTo to jump to a step.", this);
                 return;
             }
             RequestCommand(command, -1);
@@ -214,7 +214,7 @@ namespace DNPDemo.Scenario
             }
             if (!_allRolesPresent)
             {
-                Debug.Log($"[DNPDemo] Scenario step {stepIndex} ({CurrentStep.Id}) holds until both players are present.");
+                Debug.Log($"[NextGenWorkshop] Scenario step {stepIndex} ({CurrentStep.Id}) holds until both players are present.");
                 return;
             }
             Advance(_progress.Next());
@@ -277,7 +277,7 @@ namespace DNPDemo.Scenario
             SetResumeStep(ScenarioCheckpoint.ResolveResumeIndex(_scenario.Steps, ScenarioCheckpoint.Load()));
             if (_resumeStepIndex >= 0)
             {
-                Debug.Log($"[DNPDemo] The previous run stopped at step {_resumeStepIndex} ({_scenario.Steps[_resumeStepIndex].Id}); it can be resumed from the operator panel.");
+                Debug.Log($"[NextGenWorkshop] The previous run stopped at step {_resumeStepIndex} ({_scenario.Steps[_resumeStepIndex].Id}); it can be resumed from the operator panel.");
             }
             Advance(_progress.Start());
             if (_allRolesPresent && _resumeStepIndex < 0 && CurrentStep.Completion == StepCompletion.PlayersReady)
@@ -298,7 +298,7 @@ namespace DNPDemo.Scenario
                 // Leaving the lobby by any route starts a run, so the interrupted one is no longer on offer.
                 SetResumeStep(-1);
             }
-            Debug.Log($"[DNPDemo] Scenario step {_progress.StepIndex} ({CurrentStep.Id}), seq {_progress.Sequence}");
+            Debug.Log($"[NextGenWorkshop] Scenario step {_progress.StepIndex} ({CurrentStep.Id}), seq {_progress.Sequence}");
             if (_resumeStepIndex < 0)
             {
                 // While an interrupted run is on offer (only ever in the lobby), the stored step is still that run's.

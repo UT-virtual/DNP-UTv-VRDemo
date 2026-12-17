@@ -1,7 +1,7 @@
 using Basis.Scripts.Drivers;
 using UnityEngine;
 
-namespace DNPDemo.Presentation
+namespace NextGenWorkshop.Presentation
 {
     /// <summary>Turns a world-space panel around the vertical axis so its front faces the local player's view.</summary>
     public sealed class FaceCamera : MonoBehaviour

@@ -1,9 +1,9 @@
 {
-    "name": "DNPDemo.Tests.Editor",
-    "rootNamespace": "DNPDemo.Tests",
+    "name": "NextGenWorkshop.Tests.Editor",
+    "rootNamespace": "NextGenWorkshop.Tests",
     "references": [
-        "DNPDemo.Runtime",
-        "DNPDemo.Editor",
+        "NextGenWorkshop.Runtime",
+        "NextGenWorkshop.Editor",
         "Basis Framework",
         "BasisSDK",
         "Unity.TextMeshPro",

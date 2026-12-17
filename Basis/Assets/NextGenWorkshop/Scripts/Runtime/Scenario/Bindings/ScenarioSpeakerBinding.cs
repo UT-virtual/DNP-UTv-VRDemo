@@ -1,7 +1,7 @@
-using DNPDemo.Presentation;
+using NextGenWorkshop.Presentation;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// Declares where a speaker's lines are voiced and subtitled. Put it on the speaker's object (a scholar, the narrator);

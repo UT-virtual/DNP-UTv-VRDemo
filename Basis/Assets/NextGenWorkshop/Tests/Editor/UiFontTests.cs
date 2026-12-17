@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.IO;
-using DNPDemo.Editor;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Background;
-using DNPDemo.Interaction.History;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Lobby;
-using DNPDemo.Menu;
-using DNPDemo.Operator;
-using DNPDemo.Scenario;
-using DNPDemo.TaskHud;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Background;
+using NextGenWorkshop.Interaction.History;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Lobby;
+using NextGenWorkshop.Menu;
+using NextGenWorkshop.Operator;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.TaskHud;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
     /// The UI font is a static SDF generated from a character set file. Characters added to the file appear only after
@@ -22,7 +22,7 @@ namespace DNPDemo.Tests
     /// </summary>
     public class UiFontTests
     {
-        const string FontFolder = DNPDemoProjectSetup.Root + "/UI/Fonts";
+        const string FontFolder = NextGenWorkshopProjectSetup.Root + "/UI/Fonts";
         const string FontAssetPath = FontFolder + "/NotoSansJP-Regular SDF.asset";
         const string CharacterSetPath = FontFolder + "/JapaneseCharacterSet-3353.txt";
 

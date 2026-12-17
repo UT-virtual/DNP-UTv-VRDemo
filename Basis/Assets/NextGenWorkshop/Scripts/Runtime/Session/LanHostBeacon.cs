@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace DNPDemo.Session
+namespace NextGenWorkshop.Session
 {
     /// <summary>
     /// Periodically broadcasts a <see cref="LanBeaconPacket"/> on the local network while Player A hosts.
@@ -27,7 +27,7 @@ namespace DNPDemo.Session
             }
             catch (SocketException e)
             {
-                Debug.LogWarning($"[DNPDemo] Host beacon could not open a socket: {e.Message}");
+                Debug.LogWarning($"[NextGenWorkshop] Host beacon could not open a socket: {e.Message}");
                 return;
             }
             _cts = new CancellationTokenSource();
@@ -68,7 +68,7 @@ namespace DNPDemo.Session
                     // Typically "network unreachable" while Wi-Fi reconnects; keep trying, but log once per outage.
                     if (!warned)
                     {
-                        Debug.LogWarning($"[DNPDemo] Host beacon send failed: {e.Message}");
+                        Debug.LogWarning($"[NextGenWorkshop] Host beacon send failed: {e.Message}");
                         warned = true;
                     }
                 }

@@ -1,4 +1,4 @@
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// What moves a step on to the next one. Whatever the condition, the operator can always move it on

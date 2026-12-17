@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     /// <summary>One line drawn in the air: world-space points in drawing order, under an id unique within its set.</summary>
     public sealed class StrokeLine

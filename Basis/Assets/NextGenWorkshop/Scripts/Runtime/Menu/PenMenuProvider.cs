@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using Basis.BasisUI;
-using DNPDemo.Interaction;
-using DNPDemo.Pen;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Pen;
 
-namespace DNPDemo.Menu
+namespace NextGenWorkshop.Menu
 {
     /// <summary>Menu entry for choosing the pen's mode. Opens a bar with one button per mode above the hotbar.</summary>
     public sealed class PenMenuProvider : DemoBarMenuProvider

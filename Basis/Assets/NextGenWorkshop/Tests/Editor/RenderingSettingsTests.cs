@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class RenderingSettingsTests
     {

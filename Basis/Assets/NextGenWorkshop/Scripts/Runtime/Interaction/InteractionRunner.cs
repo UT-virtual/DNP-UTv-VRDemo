@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using Basis;
 using Basis.Network.Core;
-using DNPDemo.Audio;
-using DNPDemo.Roles;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Audio;
+using NextGenWorkshop.Roles;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// Runs the interaction parts of the current step (<see cref="ScenarioStep.Interaction"/>) on every device.
@@ -89,7 +89,7 @@ namespace DNPDemo.Interaction
         {
             if (_director == null || _roles == null)
             {
-                Debug.LogError("[DNPDemo] InteractionRunner needs ScenarioDirector and DemoRoleService references.", this);
+                Debug.LogError("[NextGenWorkshop] InteractionRunner needs ScenarioDirector and DemoRoleService references.", this);
                 enabled = false;
                 return;
             }
@@ -321,7 +321,7 @@ namespace DNPDemo.Interaction
             {
                 if (_reportedMissingTools.Add(step.Id + "/" + _progress.PartIndex))
                 {
-                    Debug.LogWarning($"[DNPDemo] ステップ {step.Id} のパート {_progress.PartIndex}（{part}）を実行できるツールがありません。運営スキップで進めてください。", this);
+                    Debug.LogWarning($"[NextGenWorkshop] ステップ {step.Id} のパート {_progress.PartIndex}（{part}）を実行できるツールがありません。運営スキップで進めてください。", this);
                 }
             }
             else

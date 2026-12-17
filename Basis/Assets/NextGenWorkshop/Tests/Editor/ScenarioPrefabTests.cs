@@ -1,18 +1,18 @@
 using System.Collections.Generic;
 using System.Text;
 using Basis.Scripts.UI;
-using DNPDemo.Editor;
-using DNPDemo.Operator;
-using DNPDemo.Players;
-using DNPDemo.Scenario;
-using DNPDemo.TaskHud;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Operator;
+using NextGenWorkshop.Players;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.TaskHud;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class ScenarioPrefabTests
     {
@@ -20,7 +20,7 @@ namespace DNPDemo.Tests
         public void OperatorPanelIsOnUILayer()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ScenarioPrefabBuilder.OperatorPanelPath);
-            Assert.IsNotNull(prefab, $"{ScenarioPrefabBuilder.OperatorPanelPath} (create it from DNP Demo/Create/Scenario Prefabs)");
+            Assert.IsNotNull(prefab, $"{ScenarioPrefabBuilder.OperatorPanelPath} (create it from NextGen Workshop/Create/Scenario Prefabs)");
 
             int uiLayer = LayerMask.NameToLayer(WorldUiBuilder.UILayerName);
             foreach (Transform t in prefab.GetComponentsInChildren<Transform>(true))
@@ -67,7 +67,7 @@ namespace DNPDemo.Tests
                      })
             {
                 Assert.IsNotNull(so.FindProperty(field).objectReferenceValue,
-                    $"OperatorPanel.{field} is not set (run DNP Demo/Setup/Install Scenario Into DemoSystems Prefab).");
+                    $"OperatorPanel.{field} is not set (run NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab).");
             }
             var restart = (Button)so.FindProperty("_restartButton").objectReferenceValue;
             Assert.AreEqual(ScenarioPrefabBuilder.OperatorRestartLabel, restart.GetComponentInChildren<TMP_Text>(true).text);
@@ -80,7 +80,7 @@ namespace DNPDemo.Tests
             Assert.IsNotNull(source);
             OperatorPanel panel = FindDemoSystemsOperatorPanel();
             Assert.AreEqual(((RectTransform)source.transform).sizeDelta, ((RectTransform)panel.transform).sizeDelta,
-                "The operator panel in DemoSystems keeps an old size (run DNP Demo/Setup/Install Scenario Into DemoSystems Prefab).");
+                "The operator panel in DemoSystems keeps an old size (run NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab).");
         }
 
         /// <summary>
@@ -144,7 +144,7 @@ namespace DNPDemo.Tests
             var systems = AssetDatabase.LoadAssetAtPath<GameObject>(ScenarioInstaller.DemoSystemsPrefabPath);
             Assert.IsNotNull(systems, ScenarioInstaller.DemoSystemsPrefabPath);
             var panel = systems.GetComponentInChildren<OperatorPanel>(true);
-            Assert.IsNotNull(panel, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(panel, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
             return panel;
         }
 
@@ -154,7 +154,7 @@ namespace DNPDemo.Tests
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ScenarioInstaller.DemoSystemsPrefabPath);
             Assert.IsNotNull(prefab);
             var reset = prefab.GetComponentInChildren<VisitorReset>(true);
-            Assert.IsNotNull(reset, "Install it from DNP Demo/Setup/Install Scenario Into DemoSystems Prefab.");
+            Assert.IsNotNull(reset, "Install it from NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab.");
             var so = new SerializedObject(reset);
             foreach (string field in new[] { "_director", "_spawn", "_pen" })
             {
@@ -166,7 +166,7 @@ namespace DNPDemo.Tests
         public void TaskHudIsWiredAndIsNoLaserTarget()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(ScenarioPrefabBuilder.TaskHudPath);
-            Assert.IsNotNull(prefab, $"{ScenarioPrefabBuilder.TaskHudPath} (create it from DNP Demo/Create/Scenario Prefabs)");
+            Assert.IsNotNull(prefab, $"{ScenarioPrefabBuilder.TaskHudPath} (create it from NextGen Workshop/Create/Scenario Prefabs)");
 
             var view = prefab.GetComponent<TaskHudView>();
             Assert.IsNotNull(view);

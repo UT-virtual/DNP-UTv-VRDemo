@@ -1,7 +1,7 @@
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class ScenarioProgressTests
     {

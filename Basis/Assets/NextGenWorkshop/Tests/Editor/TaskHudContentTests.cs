@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using DNPDemo.Interaction;
-using DNPDemo.Scenario;
-using DNPDemo.TaskHud;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.TaskHud;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class TaskHudContentTests
     {

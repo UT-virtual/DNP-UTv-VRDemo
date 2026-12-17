@@ -2,7 +2,7 @@
 // floor uses it: the sky projects the panorama's floor onto the scene's floor (EnvironmentPanorama.cginc), and this
 // surface lays the statue's shadow over it. The shadow colour is what the floor is multiplied by where the light is fully
 // blocked; the light's shadow strength lightens it.
-Shader "DNPDemo/Environment Shadow Receiver"
+Shader "NextGenWorkshop/Environment Shadow Receiver"
 {
     Properties
     {

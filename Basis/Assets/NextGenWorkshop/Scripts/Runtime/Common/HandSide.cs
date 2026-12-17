@@ -1,6 +1,6 @@
 using Basis.Scripts.TransformBinders.BoneControl;
 
-namespace DNPDemo
+namespace NextGenWorkshop
 {
     /// <summary>Left or right hand of the local player.</summary>
     public enum HandSide : byte

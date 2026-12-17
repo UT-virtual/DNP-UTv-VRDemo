@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Basis.BasisUI;
-using DNPDemo.Menu;
+using NextGenWorkshop.Menu;
 
-namespace DNPDemo.BasisPolicy
+namespace NextGenWorkshop.BasisPolicy
 {
     /// <summary>
     /// Leaves only the demo's entries on the Basis main menu. Every other <see cref="BasisMenuActionProvider{TMenu}"/>

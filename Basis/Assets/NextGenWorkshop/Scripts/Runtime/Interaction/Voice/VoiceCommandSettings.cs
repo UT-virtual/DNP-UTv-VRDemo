@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>
     /// The level above which the microphone counts as speech in voice commands. It depends on the venue's noise, so it is
@@ -18,7 +18,7 @@ namespace DNPDemo.Interaction.Voice
         public const float MinThresholdDecibels = -70f;
         public const float MaxThresholdDecibels = -10f;
 
-        const string ThresholdKey = "DNPDemo.VoiceCommand.ThresholdDb";
+        const string ThresholdKey = "NextGenWorkshop.VoiceCommand.ThresholdDb";
 
         static float? _thresholdDecibels;
 

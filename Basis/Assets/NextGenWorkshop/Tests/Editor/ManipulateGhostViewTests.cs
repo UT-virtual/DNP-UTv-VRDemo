@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using DNPDemo.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Manipulate;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     /// <summary>
     /// <see cref="ManipulateGhostView"/> draws the object as it looks at each moment, at the pose it should reach.

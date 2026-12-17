@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 
-namespace DNPDemo.Editor
+namespace NextGenWorkshop.Editor
 {
     /// <summary>
     /// アプリのバージョンを固定し、どのビルドもヘッドセットに入っているアプリへ上書きインストールできるようにする。

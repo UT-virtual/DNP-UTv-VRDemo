@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Pen
+namespace NextGenWorkshop.Pen
 {
     /// <summary>
     /// Shape of the pen model (<c>Art/Pen/FBXs/Pen.fbx</c>) and the rules that derive its pose-independent geometry

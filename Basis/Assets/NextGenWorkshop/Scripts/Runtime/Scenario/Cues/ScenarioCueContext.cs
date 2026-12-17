@@ -1,4 +1,4 @@
-namespace DNPDemo.Scenario.Cues
+namespace NextGenWorkshop.Scenario.Cues
 {
     /// <summary>What a cue can reach while it plays: the scene bindings and the scenario-wide settings.</summary>
     public sealed class ScenarioCueContext

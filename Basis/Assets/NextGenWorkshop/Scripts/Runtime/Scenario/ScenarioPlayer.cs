@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using DNPDemo.Scenario.Cues;
+using NextGenWorkshop.Scenario.Cues;
 using UnityEngine;
 
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// Plays the current step on this device. On every step change it cuts the running playback, resets the
@@ -24,7 +24,7 @@ namespace DNPDemo.Scenario
         {
             if (_director == null || _stage == null)
             {
-                Debug.LogError("[DNPDemo] ScenarioPlayer needs ScenarioDirector and ScenarioStage references.", this);
+                Debug.LogError("[NextGenWorkshop] ScenarioPlayer needs ScenarioDirector and ScenarioStage references.", this);
                 enabled = false;
                 return;
             }

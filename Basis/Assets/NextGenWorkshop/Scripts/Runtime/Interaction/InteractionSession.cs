@@ -1,7 +1,7 @@
 using Basis.Network.Core;
-using DNPDemo.Audio;
+using NextGenWorkshop.Audio;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// A tool's handle on one part of one step. Once the part stops being current (completed, or the step moved on)

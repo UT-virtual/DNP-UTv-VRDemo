@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// Base class of the pen tools (selection, stroke, manipulate, voice, history panel, background panel). <see cref="InteractionRunner"/>

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using DNPDemo.Venus;
+using NextGenWorkshop.Venus;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// Where each reached version sits in the branch view of the history panel, worked out from the versions reached so

@@ -2,7 +2,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 
-namespace DNPDemo.Session
+namespace NextGenWorkshop.Session
 {
     /// <summary>Finds this device's IPv4 address on the LAN, for display on the lobby panel.</summary>
     public static class LocalAddressResolver

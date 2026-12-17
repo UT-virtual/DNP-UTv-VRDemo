@@ -1,4 +1,4 @@
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>Who delivers a line. Each speaker is bound to a voice source and a subtitle view by a <see cref="ScenarioSpeakerBinding"/> in the scene.</summary>
     public enum ScenarioSpeaker : byte

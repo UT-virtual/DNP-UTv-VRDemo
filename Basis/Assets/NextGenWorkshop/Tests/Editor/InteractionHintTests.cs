@@ -1,17 +1,17 @@
 using System.Collections.Generic;
-using DNPDemo.Editor;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Hint;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Interaction.Selection;
-using DNPDemo.Interaction.Stroke;
-using DNPDemo.Interaction.Voice;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Editor;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Hint;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Interaction.Selection;
+using NextGenWorkshop.Interaction.Stroke;
+using NextGenWorkshop.Interaction.Voice;
+using NextGenWorkshop.Scenario;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class InteractionHintTests
     {

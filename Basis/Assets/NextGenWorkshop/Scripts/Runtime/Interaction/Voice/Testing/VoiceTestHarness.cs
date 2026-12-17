@@ -1,8 +1,8 @@
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 using TMPro;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Voice.Testing
+namespace NextGenWorkshop.Interaction.Voice.Testing
 {
     /// <summary>
     /// Lets voice commands be tried in a test scene without a session, roles or scenario. While the pen in voice mode has
@@ -29,7 +29,7 @@ namespace DNPDemo.Interaction.Voice.Testing
         {
             if (_pen == null)
             {
-                Debug.LogError("[DNPDemo] VoiceTestHarness: SpatialPenController を設定してください。", this);
+                Debug.LogError("[NextGenWorkshop] VoiceTestHarness: SpatialPenController を設定してください。", this);
                 return;
             }
             _listener = new VoiceCommandListener(_pen) { RequiredSpeechSeconds = _requiredSpeechSeconds };
@@ -73,7 +73,7 @@ namespace DNPDemo.Interaction.Voice.Testing
         void HandleFinished(VoiceUtterance utterance)
         {
             _lastResult = utterance.Recognized ? $"{VoiceCommandTool.ResultPrefix}「{_transcript}」（完了）" : VoiceCommandTool.RetryStatus;
-            Debug.Log($"[DNPDemo] 音声指示のテスト：{(utterance.Recognized ? "成功" : "失敗")}（必要 {_requiredSpeechSeconds:0.##} 秒）{utterance}", this);
+            Debug.Log($"[NextGenWorkshop] 音声指示のテスト：{(utterance.Recognized ? "成功" : "失敗")}（必要 {_requiredSpeechSeconds:0.##} 秒）{utterance}", this);
         }
 
         void HandleAbandoned() => _lastResult = "中断しました";

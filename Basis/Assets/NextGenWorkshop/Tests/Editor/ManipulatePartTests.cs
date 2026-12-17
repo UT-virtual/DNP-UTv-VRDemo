@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using DNPDemo.Interaction;
-using DNPDemo.Interaction.Manipulate;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Interaction;
+using NextGenWorkshop.Interaction.Manipulate;
+using NextGenWorkshop.Scenario;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class ManipulatePartTests
     {

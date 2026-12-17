@@ -1,6 +1,6 @@
 {
-    "name": "DNPDemo.Runtime",
-    "rootNamespace": "DNPDemo",
+    "name": "NextGenWorkshop.Runtime",
+    "rootNamespace": "NextGenWorkshop",
     "references": [
         "Basis Framework",
         "BasisCommon",

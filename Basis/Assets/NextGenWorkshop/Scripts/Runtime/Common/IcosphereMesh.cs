@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace DNPDemo.Common
+namespace NextGenWorkshop.Common
 {
     /// <summary>
     /// Builds a unit icosphere (radius 1, centred at the origin): an icosahedron whose faces are split

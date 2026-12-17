@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>Converts between a linear RMS level (1 = full scale) and decibels relative to full scale (dBFS).</summary>
     public static class AudioLevel

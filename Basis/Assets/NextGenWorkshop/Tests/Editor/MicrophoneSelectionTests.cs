@@ -1,7 +1,7 @@
-using DNPDemo.Interaction.Voice;
+using NextGenWorkshop.Interaction.Voice;
 using NUnit.Framework;
 
-namespace DNPDemo.Tests
+namespace NextGenWorkshop.Tests
 {
     public class MicrophoneSelectionTests
     {

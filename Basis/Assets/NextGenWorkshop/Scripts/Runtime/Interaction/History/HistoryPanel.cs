@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Presentation;
-using DNPDemo.Scenario;
-using DNPDemo.Venus;
+using NextGenWorkshop.Presentation;
+using NextGenWorkshop.Scenario;
+using NextGenWorkshop.Venus;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DNPDemo.Interaction.History
+namespace NextGenWorkshop.Interaction.History
 {
     /// <summary>
     /// The history panel: opened from「モデルの履歴」on the main menu (<see cref="Menu.HistoryMenuProvider"/>), it is put in

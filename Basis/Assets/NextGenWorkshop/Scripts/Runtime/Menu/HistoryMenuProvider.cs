@@ -1,8 +1,8 @@
 using Basis.BasisUI;
-using DNPDemo.Interaction.History;
+using NextGenWorkshop.Interaction.History;
 using UnityEngine;
 
-namespace DNPDemo.Menu
+namespace NextGenWorkshop.Menu
 {
     /// <summary>Menu entry that closes the main menu and opens the history panel (<see cref="HistoryPanel"/>) in front of the view.</summary>
     public sealed class HistoryMenuProvider : DemoMenuProvider
@@ -19,7 +19,7 @@ namespace DNPDemo.Menu
             HistoryPanel panel = HistoryPanel.Active;
             if (panel == null)
             {
-                Debug.LogWarning("[DNPDemo] シーンに HistoryPanel がないため、履歴パネルを開けません。");
+                Debug.LogWarning("[NextGenWorkshop] シーンに HistoryPanel がないため、履歴パネルを開けません。");
                 return;
             }
             BasisMainMenu.Close();

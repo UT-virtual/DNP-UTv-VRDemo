@@ -1,4 +1,4 @@
-namespace DNPDemo.Scenario
+namespace NextGenWorkshop.Scenario
 {
     /// <summary>
     /// State of a keyed object (<see cref="ScenarioObjectBinding"/>) that the stage cannot restore by itself, such as the

@@ -6,7 +6,7 @@ using System.Net.Sockets;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace DNPDemo.Session
+namespace NextGenWorkshop.Session
 {
     /// <summary>A host found through its beacon.</summary>
     public sealed class DiscoveredHost
@@ -60,7 +60,7 @@ namespace DNPDemo.Session
             }
             catch (SocketException e)
             {
-                Debug.LogWarning($"[DNPDemo] Host discovery could not listen on UDP {discoveryPort}: {e.Message}");
+                Debug.LogWarning($"[NextGenWorkshop] Host discovery could not listen on UDP {discoveryPort}: {e.Message}");
                 _multicastLock.Release();
                 return false;
             }
@@ -141,7 +141,7 @@ namespace DNPDemo.Session
                     {
                         return;
                     }
-                    Debug.LogWarning($"[DNPDemo] Host discovery receive failed: {e.Message}");
+                    Debug.LogWarning($"[NextGenWorkshop] Host discovery receive failed: {e.Message}");
                     continue;
                 }
                 if (LanBeaconPacket.TryDecode(result.Buffer, result.Buffer.Length, out LanBeaconPacket packet))

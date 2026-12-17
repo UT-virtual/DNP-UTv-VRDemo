@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     /// <summary>
     /// The finished lines a stroke part ended with, copied out of the tool's <see cref="StrokeSet"/> so they outlive the

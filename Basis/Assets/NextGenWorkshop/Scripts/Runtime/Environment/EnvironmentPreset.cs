@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Environment
+namespace NextGenWorkshop.Environment
 {
     /// <summary>
     /// How a preset sets the spot light's activation. Keep leaves it as it is, so lights switched by other cues survive the
@@ -47,7 +47,7 @@ namespace DNPDemo.Environment
 
     /// <summary>
     /// Ambient light. Trilight and Flat use the colours, as Unity does. Skybox uses the spherical harmonics baked from the
-    /// preset's panorama (DNP Demo/Setup/Bake Environment Lighting) scaled by the intensity, so it needs no capture at
+    /// preset's panorama (NextGen Workshop/Setup/Bake Environment Lighting) scaled by the intensity, so it needs no capture at
     /// runtime. As in Unity, the intensity only scales Skybox.
     /// </summary>
     [Serializable]
@@ -63,7 +63,7 @@ namespace DNPDemo.Environment
 
     /// <summary>
     /// Environment reflection, applied as the scene's custom reflection. The cubemap is baked from the preset's panorama in
-    /// the Editor (DNP Demo/Setup/Bake Environment Lighting), so switching presets needs no capture at runtime.
+    /// the Editor (NextGen Workshop/Setup/Bake Environment Lighting), so switching presets needs no capture at runtime.
     /// </summary>
     [Serializable]
     public struct ReflectionSettings
@@ -141,7 +141,7 @@ namespace DNPDemo.Environment
         }
     }
 
-    [CreateAssetMenu(menuName = "DNP Demo/Environment Preset", fileName = "EnvironmentPreset")]
+    [CreateAssetMenu(menuName = "NextGen Workshop/Environment Preset", fileName = "EnvironmentPreset")]
     public sealed class EnvironmentPreset : ScriptableObject
     {
         [Tooltip("Name shown to players, such as on the background panel.")]

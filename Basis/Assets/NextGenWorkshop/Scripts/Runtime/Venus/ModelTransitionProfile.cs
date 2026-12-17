@@ -1,11 +1,11 @@
 using UnityEngine;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
-    [CreateAssetMenu(menuName = "DNP Demo/Model Transition Profile", fileName = "ModelTransitionProfile")]
+    [CreateAssetMenu(menuName = "NextGen Workshop/Model Transition Profile", fileName = "ModelTransitionProfile")]
     public sealed class ModelTransitionProfile : ScriptableObject
     {
-        /// <summary>Properties of DNPDemo/ModelTransition that <see cref="ModelTransition"/> drives.</summary>
+        /// <summary>Properties of NextGenWorkshop/ModelTransition that <see cref="ModelTransition"/> drives.</summary>
         public const string DefaultDissolvePropertyName = "_Cutoff";
         public const string DefaultScanLinePropertyName = "_ScanFade";
 

@@ -1,6 +1,6 @@
 using System;
 
-namespace DNPDemo.Interaction.Manipulate
+namespace NextGenWorkshop.Interaction.Manipulate
 {
     public enum ManipulateMessageKind : byte
     {

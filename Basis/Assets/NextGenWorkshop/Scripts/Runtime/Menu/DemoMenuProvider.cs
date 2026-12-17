@@ -1,6 +1,6 @@
 using Basis.BasisUI;
 
-namespace DNPDemo.Menu
+namespace NextGenWorkshop.Menu
 {
     /// <summary>
     /// Base for the demo's own buttons on the Basis main menu hotbar (opened with Y).

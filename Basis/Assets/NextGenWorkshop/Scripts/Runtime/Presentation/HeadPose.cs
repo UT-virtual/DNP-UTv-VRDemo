@@ -1,7 +1,7 @@
 using Basis.Scripts.Drivers;
 using UnityEngine;
 
-namespace DNPDemo.Presentation
+namespace NextGenWorkshop.Presentation
 {
     /// <summary>Placement of world-space UI relative to the local player's view.</summary>
     public static class HeadPose

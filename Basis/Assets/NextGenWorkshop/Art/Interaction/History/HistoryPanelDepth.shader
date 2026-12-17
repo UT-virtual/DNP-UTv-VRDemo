@@ -1,7 +1,7 @@
 // Writes a mesh to depth only (no colour). Drawn over the history panel after the preview model, so objects behind the
 // panel that draw later (transparent ones) are hidden by it.
-// See DNPDemo.Interaction.History.HistoryRenderQueues for the order it is drawn in.
-Shader "DNPDemo/HistoryPanelDepth"
+// See NextGenWorkshop.Interaction.History.HistoryRenderQueues for the order it is drawn in.
+Shader "NextGenWorkshop/HistoryPanelDepth"
 {
     SubShader
     {

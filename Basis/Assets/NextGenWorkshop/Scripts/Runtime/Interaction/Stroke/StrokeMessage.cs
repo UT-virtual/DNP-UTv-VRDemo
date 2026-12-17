@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static DNPDemo.Interaction.PayloadCodec;
+using static NextGenWorkshop.Interaction.PayloadCodec;
 
-namespace DNPDemo.Interaction.Stroke
+namespace NextGenWorkshop.Interaction.Stroke
 {
     public enum StrokeMessageKind : byte
     {

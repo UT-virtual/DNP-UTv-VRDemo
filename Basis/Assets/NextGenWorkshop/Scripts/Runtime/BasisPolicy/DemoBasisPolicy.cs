@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace DNPDemo.BasisPolicy
+namespace NextGenWorkshop.BasisPolicy
 {
     /// <summary>
     /// Turns off the Basis features a visitor could trigger by accident during the demo, before any scene loads.

@@ -1,7 +1,7 @@
 using TMPro;
 using UnityEngine;
 
-namespace DNPDemo.Presentation
+namespace NextGenWorkshop.Presentation
 {
     /// <summary>Large text in front of the view (for example "WORKSHOP COMPLETE") that fades in and out.</summary>
     public sealed class BannerView : MonoBehaviour

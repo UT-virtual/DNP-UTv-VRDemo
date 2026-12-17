@@ -1,6 +1,6 @@
 // Ghost of the object being moved (ManipulateGhostView): translucent, with the edges that face away from the viewer
 // brightened (fresnel) so its outline reads against the statue. No depth writes, so the object behind stays visible.
-Shader "DNPDemo/ManipulateGhost"
+Shader "NextGenWorkshop/ManipulateGhost"
 {
     Properties
     {

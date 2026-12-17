@@ -1,7 +1,7 @@
 using System;
-using DNPDemo.Pen;
+using NextGenWorkshop.Pen;
 
-namespace DNPDemo.Interaction.Voice
+namespace NextGenWorkshop.Interaction.Voice
 {
     /// <summary>
     /// Turns presses of the pen's trigger in voice mode into utterances, shared by <see cref="VoiceCommandTool"/> and

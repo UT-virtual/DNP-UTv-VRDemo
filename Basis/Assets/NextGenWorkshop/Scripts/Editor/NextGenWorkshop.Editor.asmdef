@@ -1,8 +1,8 @@
 {
-    "name": "DNPDemo.Editor",
-    "rootNamespace": "DNPDemo.Editor",
+    "name": "NextGenWorkshop.Editor",
+    "rootNamespace": "NextGenWorkshop.Editor",
     "references": [
-        "DNPDemo.Runtime",
+        "NextGenWorkshop.Runtime",
         "BasisSDK",
         "Basis Framework",
         "UnityEngine.UI",

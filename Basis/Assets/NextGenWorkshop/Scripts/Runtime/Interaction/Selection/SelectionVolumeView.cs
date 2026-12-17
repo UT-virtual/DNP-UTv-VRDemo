@@ -1,14 +1,14 @@
 using System.Collections.Generic;
-using DNPDemo.Common;
+using NextGenWorkshop.Common;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace DNPDemo.Interaction.Selection
+namespace NextGenWorkshop.Interaction.Selection
 {
     /// <summary>
     /// Draws a range selection: one sphere per <see cref="SelectionSample"/>, rendered with GPU instancing
     /// (<see cref="Graphics.RenderMeshInstanced"/>) in a single draw call. The material
-    /// (<c>Art/Interaction/Selection/SelectionVolume.mat</c>, shader <c>DNPDemo/SelectionVolume</c>) blends each pixel
+    /// (<c>Art/Interaction/Selection/SelectionVolume.mat</c>, shader <c>NextGenWorkshop/SelectionVolume</c>) blends each pixel
     /// once, so the spheres read as one translucent volume.
     /// <para>
     /// Positions are world space; the view does not follow its own transform.
@@ -21,7 +21,7 @@ namespace DNPDemo.Interaction.Selection
         // Instanced draws are limited per call; larger selections are drawn in chunks.
         const int MaxInstancesPerDraw = 1023;
 
-        [Tooltip("Material with the DNPDemo/SelectionVolume shader and GPU instancing enabled.")]
+        [Tooltip("Material with the NextGenWorkshop/SelectionVolume shader and GPU instancing enabled.")]
         [SerializeField] Material _material;
 
         [Tooltip("Subdivisions of the sphere mesh. 2 gives 320 triangles.")]
@@ -44,13 +44,13 @@ namespace DNPDemo.Interaction.Selection
         {
             if (_material == null)
             {
-                Debug.LogError("[DNPDemo] SelectionVolumeView: マテリアルが設定されていません。", this);
+                Debug.LogError("[NextGenWorkshop] SelectionVolumeView: マテリアルが設定されていません。", this);
                 enabled = false;
                 return;
             }
             if (!_material.enableInstancing)
             {
-                Debug.LogWarning("[DNPDemo] SelectionVolumeView: マテリアルの GPU インスタンシングが無効です。", this);
+                Debug.LogWarning("[NextGenWorkshop] SelectionVolumeView: マテリアルの GPU インスタンシングが無効です。", this);
             }
             _baseColor = _material.HasProperty(BaseColorId) ? _material.GetColor(BaseColorId) : Color.red;
             _block = new MaterialPropertyBlock();

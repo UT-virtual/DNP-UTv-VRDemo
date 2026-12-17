@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DNPDemo.Scenario;
+using NextGenWorkshop.Scenario;
 using UnityEngine;
 
-namespace DNPDemo.Venus
+namespace NextGenWorkshop.Venus
 {
     /// <summary>
     /// A statue that shows one <see cref="VenusVersion"/> at a time: the main statue, or the one on the comparison table.
@@ -110,7 +110,7 @@ namespace DNPDemo.Venus
             GameObject prefab = version.GetModelPrefab(_useStageModels);
             if (prefab == null)
             {
-                Debug.LogWarning($"[DNPDemo] {version.name} にモデルが設定されていません。", this);
+                Debug.LogWarning($"[NextGenWorkshop] {version.name} にモデルが設定されていません。", this);
                 _models[version] = null;
                 return null;
             }

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Session
+namespace NextGenWorkshop.Session
 {
     /// <summary>
     /// LAN session parameters shared by the host and the joining client.
@@ -14,13 +14,13 @@ namespace DNPDemo.Session
         public ushort ServerPort = 4296;
 
         [Tooltip("Password of the hosted Basis server. Player B joins with the same value.")]
-        public string Password = "dnputv-demo";
+        public string Password = "utv-workshop";
 
         [Tooltip("UDP port used for the host beacon broadcast.")]
         public ushort DiscoveryPort = 4297;
 
         [Tooltip("Name carried in the beacon, shown in the host list when several hosts are found.")]
-        public string SessionName = "DNP UTv Demo";
+        public string SessionName = "NextGen Workshop";
 
         [Min(0.2f)]
         public float BeaconIntervalSeconds = 1f;

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace DNPDemo.Interaction
+namespace NextGenWorkshop.Interaction
 {
     /// <summary>
     /// Stand-in for a part whose tool does not exist yet: the actor presses a button <see cref="RequiredPresses"/> times.
