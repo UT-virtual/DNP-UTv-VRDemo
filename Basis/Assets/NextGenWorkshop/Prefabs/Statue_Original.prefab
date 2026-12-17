@@ -225,7 +225,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 0
   _radius: 0.057
   _height: 0.4
@@ -242,7 +242,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Apple
 --- !u!1 &1729570065716330055
 GameObject:
@@ -288,7 +288,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 1
   _radius: 0.106
   _height: 0.40566432
@@ -305,7 +305,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Zone_RightHandMirror
 --- !u!1 &1933161702565379485
 GameObject:
@@ -495,7 +495,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Spawn_HandMirror
 --- !u!1 &2027032620527377680
 GameObject:
@@ -632,7 +632,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 2
   _radius: 0.15
   _height: 0.4
@@ -649,7 +649,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Focus_RightArm
 --- !u!1 &2707060048037421043
 GameObject:
@@ -697,7 +697,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 1
   _radius: 0.09
   _height: 0.47994685
@@ -714,7 +714,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: HandMirror
 --- !u!114 &3894866938495142679
 MonoBehaviour:
@@ -727,7 +727,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c91bb541becc22c49a0d6bffd3ca9baa, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.ScaleInEffect
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.ScaleInEffect
   _visual: {fileID: 2840233581076323501}
 --- !u!1 &3340862045696180772
 GameObject:
@@ -773,7 +773,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 0
   _radius: 0.15
   _height: 0.4
@@ -790,7 +790,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Zone_ChestFront
 --- !u!1 &3619416453151185515
 GameObject:
@@ -835,7 +835,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Goal_AppleUnderHand
 --- !u!1 &3681459372190531582
 GameObject:
@@ -1004,7 +1004,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 1
   _radius: 0.145
   _height: 0.8515867
@@ -1021,7 +1021,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Zone_RightArmToMirror
 --- !u!1 &4281485684785652597
 GameObject:
@@ -1067,7 +1067,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 1
   _radius: 0.105
   _height: 0.5513287
@@ -1084,7 +1084,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: LeftArmProxy_Grab
 --- !u!1 &4325064730231031131
 GameObject:
@@ -1163,7 +1163,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Statue
 --- !u!114 &7468074679915290557
 MonoBehaviour:
@@ -1176,7 +1176,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a77f630d4667c24d8a1c99d036c12f3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Venus.VenusStatue
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Venus.VenusStatue
   _catalog: {fileID: 11400000, guid: 9c2a980c0d65f3a48ac8a004af509a1e, type: 2}
   _baseline: {fileID: 11400000, guid: 087eaacacc066274594bede7571779a4, type: 2}
   _modelRoot: {fileID: 0}
@@ -1193,7 +1193,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66bebe4b03b11bd4fa50dd37811d6e57, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Venus.ModelTransition
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Venus.ModelTransition
   _profile: {fileID: 11400000, guid: 0b836ad806ea00d4d96694c429640e6b, type: 2}
 --- !u!1 &4536247610281841881
 GameObject:
@@ -1242,7 +1242,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: LeftArmProxy
 --- !u!1 &4701117017728069212
 GameObject:
@@ -1411,7 +1411,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Goal_MirrorRightHand
 --- !u!1 &5653223441628214011
 GameObject:
@@ -1457,7 +1457,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 1
   _radius: 0.105
   _height: 0.50885797
@@ -1474,7 +1474,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Zone_LeftUpperArm
 --- !u!1 &6167622747244047954
 GameObject:
@@ -1609,7 +1609,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Pivot_RightWrist
 --- !u!1 &6375948098964656693
 GameObject:
@@ -1798,7 +1798,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Guide_LeftArmCurve
 --- !u!114 &8263184999983401919
 MonoBehaviour:
@@ -1811,7 +1811,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e536a14955880ad4a9a7723ca12eaf65, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Venus.GuideCurve
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Venus.GuideCurve
   _start: {fileID: 8701041382863446130}
   _end: {fileID: 8550756039959146056}
   _startHandle: {x: 0.32976985, y: 1.5313582, z: 0.018110562}
@@ -1830,7 +1830,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 259a4a497e130d34e8a9f85f69647c68, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Venus.GuideSnapEffect
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Venus.GuideSnapEffect
   _glow: {fileID: 7973825667030313127}
   _head: {fileID: 2692007485376185431}
   _fadeSeconds: 0.6
@@ -1877,7 +1877,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Pivot_LeftShoulder
 --- !u!1 &7018786479762613970
 GameObject:
@@ -1924,7 +1924,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: RightHandProxy
 --- !u!1 &7130337417252917392
 GameObject:
@@ -2110,7 +2110,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: GuideLine_LeftArm
 --- !u!120 &7323575774715188537
 LineRenderer:
@@ -2354,7 +2354,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 0
   _radius: 0.14
   _height: 0.4
@@ -2371,7 +2371,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Zone_LeftShoulder
 --- !u!1 &7993966709972574173
 GameObject:
@@ -2417,7 +2417,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 1
   _radius: 0.093
   _height: 0.34788305
@@ -2434,7 +2434,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: RightHandProxy_Grab
 --- !u!1 &8722013639303169748
 GameObject:
@@ -2480,7 +2480,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 2
   _radius: 0.15
   _height: 0.4
@@ -2497,7 +2497,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Focus_LeftArm
 --- !u!1 &9085760220882168509
 GameObject:
@@ -2543,7 +2543,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcaed0574ee23d249bbd0c62be6d1def, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DetectionZone
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DetectionZone
   _shapeType: 1
   _radius: 0.11
   _height: 0.56132877
@@ -2560,5 +2560,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Zone_LeftForearm

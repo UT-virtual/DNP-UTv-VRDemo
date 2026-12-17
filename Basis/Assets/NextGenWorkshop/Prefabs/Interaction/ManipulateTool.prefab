@@ -44,7 +44,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66292671dc797f440abf2cedfc0d012f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Manipulate.ManipulateGhostView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Manipulate.ManipulateGhostView
   _material: {fileID: 2100000, guid: e6c63f7830516a549b5f41feca501901, type: 2}
 --- !u!114 &7873679203604846880
 MonoBehaviour:
@@ -57,7 +57,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9a8d44a617569b49b68cc025bd28fe3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Manipulate.ManipulateTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Manipulate.ManipulateTool
   _pen: {fileID: 0}
   _stage: {fileID: 0}
   _ghost: {fileID: 1071078430273870581}

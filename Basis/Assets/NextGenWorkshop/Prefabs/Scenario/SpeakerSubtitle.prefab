@@ -480,7 +480,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5ac351c575a36f4089d696ef1403258, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.SubtitleView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.SubtitleView
   _group: {fileID: 3701254243163812123}
   _speakerText: {fileID: 1978592760881107818}
   _bodyText: {fileID: 3476950340166057654}
@@ -495,4 +495,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aed64b5d45829684bac24076ad028d72, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.FaceCamera
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.FaceCamera

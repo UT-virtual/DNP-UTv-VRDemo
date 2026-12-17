@@ -51,7 +51,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cc353c9c87736848bde80bb20a720d9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.InteractionRunner
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.InteractionRunner
   HasNetworkID: 0
   IsOwnedLocallyOnServer: 0
   IsOwnedLocallyOnClient: 0
@@ -110,7 +110,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f16f00f52811adb47958d0315d3134d4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Roles.DemoRoleService
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Roles.DemoRoleService
   HasNetworkID: 0
   IsOwnedLocallyOnServer: 0
   IsOwnedLocallyOnClient: 0
@@ -256,7 +256,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d374dd2a60e20a842a7c15aa5c0054e8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioSpeakerBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioSpeakerBinding
   _speaker: 0
   _voice: {fileID: 4792869543772179415}
   _subtitle: {fileID: 6752206103574108090}
@@ -310,7 +310,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20426fdb8df37c54bbc3ea1e4b09f3e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Players.DemoAssistantAvatarService
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Players.DemoAssistantAvatarService
   _roleService: {fileID: 155232889495195380}
   _playerAAddressableKey: AssistantA
   _playerBAddressableKey: AssistantB
@@ -357,12 +357,12 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c4f622311f3b3c4cb94a5c002ca6703, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Session.DemoSessionService
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Session.DemoSessionService
   _settings:
     ServerPort: 4296
-    Password: dnputv-demo
+    Password: utv-workshop
     DiscoveryPort: 4297
-    SessionName: DNP UTv Demo
+    SessionName: NextGen Workshop
     BeaconIntervalSeconds: 1
     HostExpirySeconds: 3.5
     PeerLimit: 2
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20643c836e909b94bb8eae58e8fe0c95, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioDirector
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioDirector
   HasNetworkID: 0
   IsOwnedLocallyOnServer: 0
   IsOwnedLocallyOnClient: 0
@@ -504,7 +504,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6d0f9cf599e70e4594b5d2e74378b66, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioStage
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioStage
   _effects: {fileID: 571984059327579538}
   _catalog: {fileID: 11400000, guid: b2921e5201ea43a4db2e89a54a125810, type: 2}
   _banner: {fileID: 2587707539051054735}
@@ -519,7 +519,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f25eb6e71e99fb847bc46ad2a902b38a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioPlayer
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioPlayer
   _director: {fileID: 1978633991536262902}
   _stage: {fileID: 3240398646132276269}
 --- !u!114 &3241206757808814713
@@ -533,7 +533,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98c554a7bf726e74b89bb542374bde1f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Operator.OperatorInput
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Operator.OperatorInput
   _panel: {fileID: 4949422391456844076}
   _director: {fileID: 1978633991536262902}
   _holdSeconds: 2
@@ -548,7 +548,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 55daaa8ac594af841af5557033c447d8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Players.VisitorReset
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Players.VisitorReset
   _director: {fileID: 1978633991536262902}
   _spawn: {fileID: 4131973661878953836}
   _pen: {fileID: 3860300835675763750}
@@ -853,7 +853,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 87efae0cdf4fa2744b6d4cbf3e43d75a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Audio.SePlayer
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Audio.SePlayer
   _catalog: {fileID: 11400000, guid: b2921e5201ea43a4db2e89a54a125810, type: 2}
   _source: {fileID: 8123583874929022144}
   _stage: {fileID: 3240398646132276269}
@@ -900,7 +900,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3aa8570f58e859447b49ed576df05555, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Players.DemoSpawnService
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Players.DemoSpawnService
   _roleService: {fileID: 155232889495195380}
   _lobbySpawn: {fileID: 0}
   _playerASpawn: {fileID: 4556701546642822440}
@@ -951,7 +951,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4545fc6971abb3844a955dbeabc16fd2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Pen.SpatialPenController
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Pen.SpatialPenController
   _radiusFullRangeSeconds: 1.5
   _extensionFullRangeSeconds: 1.5
 --- !u!114 &7177373001870550533
@@ -965,7 +965,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75226e867b4e14646a28707ddb79cf70, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Pen.SpatialPenSync
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Pen.SpatialPenSync
   HasNetworkID: 0
   IsOwnedLocallyOnServer: 0
   IsOwnedLocallyOnClient: 0
@@ -1051,7 +1051,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9a8d44a617569b49b68cc025bd28fe3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Manipulate.ManipulateTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Manipulate.ManipulateTool
 --- !u!4 &9051184299870818189 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9005019584490533333, guid: ced14ae7f816b1d4a8069320e29ed654, type: 3}
@@ -1137,7 +1137,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fdc1224d2f46ae1479f1551418e03dc9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Stroke.StrokeTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Stroke.StrokeTool
 --- !u!1001 &1155359147024147702
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1230,7 +1230,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80d3590808ae46a448b52fc102112ae7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.History.HistoryTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.History.HistoryTool
 --- !u!1001 &1771436058584492876
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1411,7 +1411,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1dc95e1bf657b494595ecf17c3852749, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DummyInteractionTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DummyInteractionTool
 --- !u!1001 &2528637010261957254
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1499,7 +1499,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ba21fc3a718f7f459c8b43d674982ce, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Pen.SpatialPenView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Pen.SpatialPenView
 --- !u!4 &5142677938759911867 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7226574946629325629, guid: 4aac1bbc93c72fc4ebe50c30be5e30d8, type: 3}
@@ -1693,7 +1693,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5ac351c575a36f4089d696ef1403258, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.SubtitleView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.SubtitleView
 --- !u!1001 &2999114830398077382
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1781,7 +1781,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ba21fc3a718f7f459c8b43d674982ce, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Pen.SpatialPenView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Pen.SpatialPenView
 --- !u!4 &5608965795514133243 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7226574946629325629, guid: 4aac1bbc93c72fc4ebe50c30be5e30d8, type: 3}
@@ -1907,7 +1907,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c0962e3d85625e41b87a6b3f2dc2159, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.BannerView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.BannerView
 --- !u!1001 &4484530826333724576
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2015,7 +2015,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a49121df4885c8049b285550d2faa5a1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Operator.OperatorPanel
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Operator.OperatorPanel
 --- !u!224 &7514927924279891166 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6230204686900972414, guid: 8637e9b97890a7945aa641d21d9334e8, type: 3}
@@ -2279,7 +2279,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ee3cb54388a16f14fbfd6caf299b0ca5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Voice.VoiceCommandTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Voice.VoiceCommandTool
 --- !u!1001 &6647294694358578557
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2375,7 +2375,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d169ab32247bb6146a158daade4c70a5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Background.BackgroundTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Background.BackgroundTool
 --- !u!4 &9164928916701062053 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2526432549018326744, guid: d70c432114117c44bbd3d9aaf3458bff, type: 3}
@@ -2461,7 +2461,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7dce9e1ffc98f145ace6c7f41d110b3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Hint.InteractionHintPresenter
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Hint.InteractionHintPresenter
 --- !u!1001 &6894968842100390714
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2537,7 +2537,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e4af11aa4bdc51489b02f4a7e685f35, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Selection.SelectionTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Selection.SelectionTool
 --- !u!4 &3680512422023139052 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7835162934981277142, guid: ad2b958fc9e77934b9032242fe699a01, type: 3}

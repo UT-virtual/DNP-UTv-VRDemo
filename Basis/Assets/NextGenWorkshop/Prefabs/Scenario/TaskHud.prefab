@@ -607,7 +607,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc2918ac01044c742ab23200e592f346, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.HandFollower
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.HandFollower
   _side: 0
   _heightAboveHand: 0.08
   _handFollowSharpness: 20
@@ -937,7 +937,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f7dde0fffe68c64ca19e7621dbc3d64, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.TaskHud.TaskHudView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.TaskHud.TaskHudView
   _runner: {fileID: 0}
   _hints: {fileID: 0}
   _pen: {fileID: 0}

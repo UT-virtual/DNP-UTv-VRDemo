@@ -45,7 +45,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d374dd2a60e20a842a7c15aa5c0054e8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioSpeakerBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioSpeakerBinding
   _speaker: 1
   _voice: {fileID: 3570821782855553431}
   _subtitle: {fileID: 1065878349377391266}
@@ -398,4 +398,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5ac351c575a36f4089d696ef1403258, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.SubtitleView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.SubtitleView

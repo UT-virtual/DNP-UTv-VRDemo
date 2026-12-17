@@ -44,7 +44,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 844094beec132244ca29bea641409154, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Selection.SelectionVolumeView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Selection.SelectionVolumeView
   _material: {fileID: 2100000, guid: 4916672e3a8bf434cad351b44e103af5, type: 2}
   _sphereSubdivisions: 2
 --- !u!114 &5937439504409323866
@@ -58,7 +58,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e4af11aa4bdc51489b02f4a7e685f35, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Selection.SelectionTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Selection.SelectionTool
   _pen: {fileID: 0}
   _stage: {fileID: 0}
   _view: {fileID: 8465546310566507594}

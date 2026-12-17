@@ -224,7 +224,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c0962e3d85625e41b87a6b3f2dc2159, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.BannerView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.BannerView
   _group: {fileID: 3873048030137060991}
   _text: {fileID: 3093421846040801208}
 --- !u!114 &8083665951029174358
@@ -238,7 +238,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 492deb0b997e4b14bb39e2b9360b9141, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.HeadFollower
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.HeadFollower
   _distance: 2
   _heightOffset: 0.05
   _followSharpness: 2

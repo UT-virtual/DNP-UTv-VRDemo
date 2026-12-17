@@ -87,7 +87,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5ac351c575a36f4089d696ef1403258, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.SubtitleView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.SubtitleView
   _group: {fileID: 2654398388068173107}
   _speakerText: {fileID: 1394992313924179443}
   _bodyText: {fileID: 6820819010890715494}
@@ -102,7 +102,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 492deb0b997e4b14bb39e2b9360b9141, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.HeadFollower
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.HeadFollower
   _distance: 1.2
   _heightOffset: -0.35
   _followSharpness: 4

@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1dc95e1bf657b494595ecf17c3852749, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.DummyInteractionTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.DummyInteractionTool
   _content: {fileID: 1097986283696306467}
   _statusText: {fileID: 2989489643371635203}
   _pressButton: {fileID: 243807641544172326}
@@ -179,7 +179,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 492deb0b997e4b14bb39e2b9360b9141, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Presentation.HeadFollower
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Presentation.HeadFollower
   _distance: 1.1
   _heightOffset: -0.25
   _followSharpness: 4

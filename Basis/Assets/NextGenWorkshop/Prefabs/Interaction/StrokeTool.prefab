@@ -45,7 +45,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 74167f7d66afa784a879fa387a7953c3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Stroke.StrokeView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Stroke.StrokeView
   _material: {fileID: 2100000, guid: 3b93aa65fba808045880f9799d969207, type: 2}
   _width: 0.006
 --- !u!114 &4676643550493186002
@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fdc1224d2f46ae1479f1551418e03dc9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Stroke.StrokeTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Stroke.StrokeTool
   _pen: {fileID: 0}
   _stage: {fileID: 0}
   _view: {fileID: 8966141469986845793}
@@ -76,5 +76,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Strokes

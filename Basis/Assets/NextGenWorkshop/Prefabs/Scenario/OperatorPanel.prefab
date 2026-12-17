@@ -350,7 +350,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a49121df4885c8049b285550d2faa5a1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Operator.OperatorPanel
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Operator.OperatorPanel
   _director: {fileID: 0}
   _openDistance: 0.7
   _openHeightOffset: -0.15
@@ -893,7 +893,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca7e3b74e1747fc46b4c733dfc1f79ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Operator.MicrophoneThresholdControl
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Operator.MicrophoneThresholdControl
   _deviceText: {fileID: 7889646647903826359}
   _switchDeviceButton: {fileID: 3782977178435595188}
   _levelText: {fileID: 8443539143403122018}

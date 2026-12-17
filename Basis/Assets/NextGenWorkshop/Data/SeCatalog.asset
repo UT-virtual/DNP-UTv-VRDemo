@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 49b3f5d4fa060464fa8ebe0a40cce65f, type: 3}
   m_Name: SeCatalog
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Audio.SeCatalog
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Audio.SeCatalog
   _masterVolume: 0.3
   _entries:
   - Event: 0

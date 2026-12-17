@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3cd81d1d1b96fa48b6fb603b9bda47e, type: 3}
   m_Name: Venus_Ver3_1
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Venus.VenusVersion
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Venus.VenusVersion
   _id: v3.1
   _displayName: Ver 3.1
   _model: {fileID: 6669115512093714437, guid: 0d6099c098c739d45950850ca32f90e8, type: 3}

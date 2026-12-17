@@ -44,7 +44,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e27ea4c1ad73a6459f866a817fb6d74, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Hint.HintZoneView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Hint.HintZoneView
   _material: {fileID: 2100000, guid: 9518d874fc6b505468f53bad142a1754, type: 2}
   _color: {r: 1, g: 0.85, b: 0.2, a: 1}
   _minAlpha: 0.08
@@ -62,7 +62,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7dce9e1ffc98f145ace6c7f41d110b3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Hint.InteractionHintPresenter
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Hint.InteractionHintPresenter
   _runner: {fileID: 0}
   _stage: {fileID: 0}
   _zoneView: {fileID: 794761848044999794}

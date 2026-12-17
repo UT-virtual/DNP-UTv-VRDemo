@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Environment
 --- !u!114 &3205201650079626418
 MonoBehaviour:
@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa5fa6e8c763a004684fb4e7e58efaa9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Environment.EnvironmentController
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Environment.EnvironmentController
   _baselinePreset: {fileID: 11400000, guid: 2a358f46b3f95304a85760ac2137e470, type: 2}
   _directionalLight: {fileID: 240152703250384453}
   _spotLight: {fileID: 1429037978030560603}
@@ -177,7 +177,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 998c79d74c621ac4593d08c949a4e71a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Scenario.ScenarioObjectBinding
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Scenario.ScenarioObjectBinding
   _key: Spotlight
 --- !u!1 &6405910418325534444
 GameObject:

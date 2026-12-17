@@ -180,7 +180,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a77f630d4667c24d8a1c99d036c12f3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Venus.VenusStatue
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Venus.VenusStatue
   _catalog: {fileID: 11400000, guid: 9c2a980c0d65f3a48ac8a004af509a1e, type: 2}
   _baseline: {fileID: 0}
   _modelRoot: {fileID: 0}
@@ -456,7 +456,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b5b675e3ac3c01445bc776faee80e7e1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.History.HistoryTreeView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.History.HistoryTreeView
   _content: {fileID: 3375462087064909447}
   _lines: {fileID: 1463393504788062691}
   _cards: {fileID: 5694986186400500088}
@@ -1131,7 +1131,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 375cb86fbf2b51a42a6b66cbe2c268b5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.History.HistoryPanel
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.History.HistoryPanel
   _director: {fileID: 0}
   _statueKey: Statue
   _openDistance: 0.8
@@ -1231,7 +1231,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 80d3590808ae46a448b52fc102112ae7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.History.HistoryTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.History.HistoryTool
   _panel: {fileID: 8261584018507642002}
   _stage: {fileID: 0}
 --- !u!1 &3968707887343084441
@@ -1283,7 +1283,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18d2cff449f269f48906fca33d6032cf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.History.HistoryTreeCard
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.History.HistoryTreeCard
   _button: {fileID: 1941013886584180855}
   _thumbnail: {fileID: 7556827952235717216}
   _label: {fileID: 2983476133204490179}
@@ -1591,7 +1591,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e4fa7ccef1b2a9a46abbb2cd03a1d447, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.History.HistoryPreview
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.History.HistoryPreview
   _statue: {fileID: 4079439606106041555}
   _height: 0.26
   _spinDegreesPerSecond: 30

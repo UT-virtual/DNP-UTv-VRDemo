@@ -530,7 +530,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9caa99931b2b8b148aab01bc25871222, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Background.BackgroundCard
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Background.BackgroundCard
   _button: {fileID: 4023519021114160631}
   _thumbnail: {fileID: 693260169746062846}
   _label: {fileID: 5473113012156401398}
@@ -1738,7 +1738,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7db7a130dd43de54588380c3ce304270, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Background.BackgroundPanel
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Background.BackgroundPanel
   _openDistance: 0.8
   _openHeightOffset: -0.15
   _content: {fileID: 7862099014209237360}
@@ -1796,5 +1796,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d169ab32247bb6146a158daade4c70a5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Interaction.Background.BackgroundTool
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Interaction.Background.BackgroundTool
   _panel: {fileID: 7794403931949566681}

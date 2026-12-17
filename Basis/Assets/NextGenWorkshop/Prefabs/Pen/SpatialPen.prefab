@@ -115,7 +115,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5ba21fc3a718f7f459c8b43d674982ce, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: DNPDemo.Runtime::DNPDemo.Pen.SpatialPenView
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Pen.SpatialPenView
   _pickup: {fileID: 7213604981776616256}
   _grabCollider: {fileID: 2024456039131180972}
   _body: {fileID: 5619625676625715671}
