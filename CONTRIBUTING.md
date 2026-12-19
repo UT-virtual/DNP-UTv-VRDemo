@@ -58,18 +58,18 @@
 
 ## Editor テスト
 
-`Basis/Assets/DNPDemo/Tests/Editor/`（アセンブリ `DNPDemo.Tests.Editor`）に Editor テストがあります。PR を出す前に、すべて通ることを確認してください。
+`Basis/Assets/NextGenWorkshop/Tests/Editor/`（アセンブリ `NextGenWorkshop.Tests.Editor`）に Editor テストがあります。PR を出す前に、すべて通ることを確認してください。
 
 エディタで実行する場合:
 
 1. メニュー `Window > General > Test Runner` を開く。
-2. `EditMode` タブで `DNPDemo.Tests.Editor` を選び、`Run Selected` を押す。
+2. `EditMode` タブで `NextGenWorkshop.Tests.Editor` を選び、`Run Selected` を押す。
 
 コマンドラインで実行する場合（PowerShell、リポジトリのルートから。プロジェクトをエディタで開いている間は実行できません）:
 
 ```powershell
 & "<Unity のインストール先>\6000.5.10f1\Editor\Unity.exe" -batchmode -projectPath Basis `
-  -runTests -testPlatform EditMode -assemblyNames DNPDemo.Tests.Editor `
+  -runTests -testPlatform EditMode -assemblyNames NextGenWorkshop.Tests.Editor `
   -testResults "$PWD\Logs\editmode-results.xml" -logFile "$PWD\Logs\editmode.log"
 ```
 
@@ -79,7 +79,7 @@
 
 Basis を更新したときや、権限を使う機能を追加したときは、新規インストールした Quest で、起動からロビーまでに体験者が操作するダイアログが出ないことを確認してください。
 
-Development Build の APK では、`DialogProbe`（`Basis/Assets/DNPDemo/Scripts/Runtime/Diagnostics/`）が、Basis のパネルの開閉、通知一覧に回されたポップアップ、フォーカスの出入り、権限の状態をログに出します。Android の権限ダイアログは Unity からは見えないので、フォーカスを失った時刻と、権限の状態の変化から読み取ります。
+Development Build の APK では、`DialogProbe`（`Basis/Assets/NextGenWorkshop/Scripts/Runtime/Diagnostics/`）が、Basis のパネルの開閉、通知一覧に回されたポップアップ、フォーカスの出入り、権限の状態をログに出します。Android の権限ダイアログは Unity からは見えないので、フォーカスを失った時刻と、権限の状態の変化から読み取ります。
 
 PowerShell で、リポジトリのルートから実行します。
 
@@ -87,7 +87,7 @@ PowerShell で、リポジトリのルートから実行します。
 2. アプリをアンインストールしてから（権限の許可も消えます）、`-g` を付けずにインストールする。
 
    ```powershell
-   adb uninstall com.dnputv.vrdemo
+   adb uninstall com.utvirtual.nextgenworkshop
    adb install <APK のパス>
    ```
 
@@ -112,9 +112,9 @@ PowerShell で、リポジトリのルートから実行します。
 
 ## シーンとプレハブの構成
 
-`DNPDemo_Main.unity` は、機能ごとのプレハブを並べただけの構成です。普段の作業では、シーンではなく該当するプレハブを編集してください（プレハブをダブルクリックして開くか、シーン上のインスタンスで編集して Overrides から Apply する）。
+`NextGenWorkshop_Main.unity` は、機能ごとのプレハブを並べただけの構成です。普段の作業では、シーンではなく該当するプレハブを編集してください（プレハブをダブルクリックして開くか、シーン上のインスタンスで編集して Overrides から Apply する）。
 
-| シーンのルート | プレハブ（`Basis/Assets/DNPDemo/Prefabs/`） | 内容 |
+| シーンのルート | プレハブ（`Basis/Assets/NextGenWorkshop/Prefabs/`） | 内容 |
 |---|---|---|
 | BasisScene | （シーンに直接置く） | Basis のシーン定義、初期スポーン位置、カメラ |
 | Env_ExhibitionRoom | `Env_ExhibitionRoom.prefab` | 展示室。見た目は `Model`、床と壁の当たり判定は `Colliders` に分けてある。モデルを差し替えたら `Colliders` を見た目に合わせる。キー `ExhibitionRoom` を持ち、環境が展示室を隠すときは `EnvironmentController` が配下の Renderer をフェードする（当たり判定は残る） |
@@ -133,9 +133,9 @@ PowerShell で、リポジトリのルートから実行します。
 
 ## シーンの編集
 
-シーンファイル（`DNPDemo_Main.unity`）は複数人で同時に編集すると、マージで衝突しやすいファイルです。上の表のとおり、ほとんどの作業はプレハブの編集で済みます。
+シーンファイル（`NextGenWorkshop_Main.unity`）は複数人で同時に編集すると、マージで衝突しやすいファイルです。上の表のとおり、ほとんどの作業はプレハブの編集で済みます。
 
-- 編集を始める前に、チームのチャットで「DNPDemo_Main を編集します」と伝えてください。同時に編集するのは1人だけにします。
+- 編集を始める前に、チームのチャットで「NextGenWorkshop_Main を編集します」と伝えてください。同時に編集するのは1人だけにします。
 - 編集が終わったら、push してチャットで伝えてください。
 - 衝突したときは、UnityYAMLMerge で解決します（次の節）。
 
@@ -151,7 +151,7 @@ git mergetool --tool=unityyamlmerge -- <衝突したファイル>
 
 ## アセットの置き場所
 
-本デモのアセットは、すべて `Basis/Assets/DNPDemo/` 以下に置きます。
+本デモのアセットは、すべて `Basis/Assets/NextGenWorkshop/` 以下に置きます。
 
 | 種類 | 置き場所 |
 |---|---|
@@ -166,7 +166,7 @@ git mergetool --tool=unityyamlmerge -- <衝突したファイル>
 - 複数の機能で使う素材は `Art/Common/` に置きます。
 - Blender のファイル（`.blend`）は、Unity に読み込ませないよう、名前が `~` で終わるフォルダ（例: `Art/Venus/Models/Source~/`）に置きます。Unity は `.blend` を Blender 経由で読み込むため、Blender が入っていない PC ではインポートエラーになります。Unity に読み込ませるモデルは FBX で書き出してください。
 - VRM のファイル（`.vrm`）も、`~` で終わるフォルダ（例: `Art/Assistants/Source~/`）に置きます。UniVRM は `.vrm` がインポートされるたびに同じフォルダの `<名前>.prefab` を再生成するので、`Assets` 以下に置いたままだと、clone した PC で開いたときにプレハブへ加えた Basis の設定が消えます。コミットするのは生成されたプレハブとアセットです。VRM を差し替えるときは、`.vrm` を一時的にプレハブと同じフォルダへコピーしてプレハブを再生成し、ルートに `BasisAvatar` を付けて設定し、VRM のコンポーネント（`VRMSpringBone`、`VRMBlendShapeProxy` など）を外してから、`.vrm` を `Source~/` に戻します。VRM のコンポーネントは Basis が読み込むときに消してしまうためです。設定漏れは Editor テスト `AssistantAvatarPrefabTests` が検出します。
-- 学者A・B の VRM（`Art/Scholars/Source~/ScholarA.vrm`、`ScholarB.vrm`）は、手作業ではなくメニューで取り込みます。差し替えたら「DNP Demo/Create/Scholar Avatars/1. Import VRM Models」を実行し、コンソールに両方の Import complete が出てから「2. Build Scholar Prefabs」を実行します。2 は VRM のコンポーネントを外して待機アニメーションを付け、待機ポーズの足裏を床に合わせ、各メッシュの Bounds を待機ポーズの頂点に合わせ直し（ずれていると、近づいたときに顔や髪が消えます）、音源を口、字幕を頭の上に移し、uLipSync の母音（A/I/U/E/O）を顔の `Fcl_MTH_*` につなぎます。UniVRM はインポートのたびにモデルのプレハブを再生成するので、1 のあとは必ず 2 も実行してください。ずれや設定漏れは Editor テスト `ScholarAvatarPrefabTests` が検出します。
+- 学者A・B の VRM（`Art/Scholars/Source~/ScholarA.vrm`、`ScholarB.vrm`）は、手作業ではなくメニューで取り込みます。差し替えたら「NextGen Workshop/Create/Scholar Avatars/1. Import VRM Models」を実行し、コンソールに両方の Import complete が出てから「2. Build Scholar Prefabs」を実行します。2 は VRM のコンポーネントを外して待機アニメーションを付け、待機ポーズの足裏を床に合わせ、各メッシュの Bounds を待機ポーズの頂点に合わせ直し（ずれていると、近づいたときに顔や髪が消えます）、音源を口、字幕を頭の上に移し、uLipSync の母音（A/I/U/E/O）を顔の `Fcl_MTH_*` につなぎます。UniVRM はインポートのたびにモデルのプレハブを再生成するので、1 のあとは必ず 2 も実行してください。ずれや設定漏れは Editor テスト `ScholarAvatarPrefabTests` が検出します。
 - UI の日本語フォント（`UI/Fonts/NotoSansJP-Regular SDF.asset`）は、文字セット `UI/Fonts/JapaneseCharacterSet-3353.txt` から作った静的な SDF です。セットにない文字は □ で表示されます。UI や台詞に新しい文字や記号を使うときは、文字セットに加えてから SDF を再生成してください（フォントアセットを選び、インスペクターの Update Atlas Texture → Generate Font Atlas → Save）。再生成忘れは Editor テスト `UiFontTests` が検出します。作成設定の Get Font Features（`includeFontFeatures`）はオフにしています。この SDF ではカーニングが元のフォントの約 12 倍の値で取り込まれ、「Ver」の V と e が重なるためです。
 - Unity が自動で書き換えただけのファイルはコミットしません。例: Basis のフォントアセット（`Poppins-Regular SDF NamePlate.asset` など）、`ProjectSettings/QualitySettings.asset`、`UniversalRenderPipelineGlobalSettings.asset`、`AddressableAssetSettings.asset`。設定を意図して変えた場合だけコミットします。
 - `.meta` ファイルは Unity に生成させます。手で作らないでください。アセットを移動するときは、Unity のプロジェクトウィンドウで移動するか、`.meta` ごと移動してください（GUID が保たれ、参照が切れません）。
@@ -174,15 +174,15 @@ git mergetool --tool=unityyamlmerge -- <衝突したファイル>
 
 ## Git LFS
 
-> 注意: 仮素材の期間は、`Basis/Assets/DNPDemo/` のバイナリも通常の git で管理しています。以下の LFS の手順は現在使っていません（詳細は #60）。
+> 注意: 仮素材の期間は、`Basis/Assets/NextGenWorkshop/` のバイナリも通常の git で管理しています。以下の LFS の手順は現在使っていません（詳細は #60）。
 
-`Basis/Assets/DNPDemo/` 以下のバイナリ（3D モデル、画像、音声、動画、フォント、ライトマップなど）は Git LFS で管理します。対象の拡張子は [.gitattributes](.gitattributes) にあります。
+`Basis/Assets/NextGenWorkshop/` 以下のバイナリ（3D モデル、画像、音声、動画、フォント、ライトマップなど）は Git LFS で管理します。対象の拡張子は [.gitattributes](.gitattributes) にあります。
 
 - セットアップを済ませていれば、普段どおり `git add` するだけで LFS に入ります。`git lfs ls-files` で、LFS に入ったファイルを確認できます。
 - LFS を通さずにコミットされたバイナリがあると、PR の LFS Check が失敗します。その場合は、次のコマンドで LFS に再登録してコミットしてください。
 
   ```sh
-  git add --renormalize Basis/Assets/DNPDemo
+  git add --renormalize Basis/Assets/NextGenWorkshop
   ```
 
 - Basis 本体（`Basis/Packages/` など）は LFS の対象外です。upstream をマージしたときに、LFS を通していないバイナリが混ざらないようにするためです。
@@ -199,10 +199,10 @@ git switch -c feat/issue-<番号>-<概要> origin/main
 git restore --source=origin/<古いブランチ> -- <アセットのフォルダ> <アセットのフォルダ>.meta
 ```
 
-アセットが `Basis/Assets/DNPDemo/` の外にある場合は、Unity を開く前に、フォルダを `.meta` ごと `Basis/Assets/DNPDemo/` 以下の置き場所へ移します。そのうえで、次のように追加します。
+アセットが `Basis/Assets/NextGenWorkshop/` の外にある場合は、Unity を開く前に、フォルダを `.meta` ごと `Basis/Assets/NextGenWorkshop/` 以下の置き場所へ移します。そのうえで、次のように追加します。
 
 ```sh
-git add Basis/Assets/DNPDemo
+git add Basis/Assets/NextGenWorkshop
 git lfs status    # バイナリが「LFS」として追加されていることを確認する
 git commit
 git push -u origin HEAD

@@ -1,4 +1,4 @@
-# DNP×UTv VRデモ「ミロのヴィーナス・復元ワークショップ」
+# 次世代コミュニケーションワークショップ「ミロのヴィーナス・復元ワークショップ」
 
 Meta Quest 2台を LAN でつなぎ、2人の体験者（プレイヤーA・B）が考古学者と構造力学者の NPC の議論を空間ペンで形にしながら、腕のないミロのヴィーナスを VR 空間で復元していくデモです。
 
@@ -21,15 +21,15 @@ Built with [Basis](https://github.com/BasisVR/basis)
 2. リポジトリのルートで `sh tools/setup-git.sh` を実行する（Git LFS と UnityYAMLMerge の設定。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md)）。
 3. Unity で開く前に、[効果音（SE）の配置](#効果音seの配置) の手順で効果音を置く。
 4. Unity Hub で `Basis/` フォルダをプロジェクトとして開く（Unity 6000.5.10f1）。
-5. メニュー `DNP Demo > Setup > Run All` を実行する。Player Settings（アプリ名、Android のパッケージ名 `com.dnputv.vrdemo`）とビルドシーンの順序が設定されます。
+5. メニュー `NextGen Workshop > Setup > Run All` を実行する。Player Settings（アプリ名、Android のパッケージ名 `com.utvirtual.nextgenworkshop`）とビルドシーンの順序が設定されます。
 6. Build Profiles でプラットフォームを Android に切り替える。
 7. [リリース APK のビルド](#リリース-apk-のビルド) の手順で APK をビルドし、Quest にインストールする。
 
-ビルドの先頭シーンは `Assets/DNPDemo/Scenes/DNPDemo_Main.unity` です。
+ビルドの先頭シーンは `Assets/NextGenWorkshop/Scenes/NextGenWorkshop_Main.unity` です。
 
 ## 効果音（SE）の配置
 
-効果音の素材は再配布が禁止されているため、mp3 はリポジトリに含めていません（`.gitignore` で除外し、`.meta` だけを管理しています）。各自が配布元のサイトから入手して、`Basis/Assets/DNPDemo/Audio/SE/` に次のファイル名で置いてください。出典と利用規約は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にあります。
+効果音の素材は再配布が禁止されているため、mp3 はリポジトリに含めていません（`.gitignore` で除外し、`.meta` だけを管理しています）。各自が配布元のサイトから入手して、`Basis/Assets/NextGenWorkshop/Audio/SE/` に次のファイル名で置いてください。出典と利用規約は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にあります。
 
 | 配置するファイル名 | 用途 | 元ファイル名 | 配布元 |
 |---|---|---|---|
@@ -47,23 +47,23 @@ Built with [Basis](https://github.com/BasisVR/basis)
 
 - mp3 が無いまま Unity を開くと、Unity は対応する `.meta` を削除します。その削除をコミットすると GUID が変わり、シーンや Prefab の参照が切れます。必ず mp3 を置いてから Unity を開いてください。`.meta` が消えた場合は、コミットせずに `git restore` で戻してください。
 - 配置したあとに Unity を開き、9件の `.meta` が生成される（またはリポジトリの `.meta` が使われる）ことを確認してください。`.meta` は手で作りません。
-- mp3 を置いて Unity を開いたら、メニュー `DNP Demo > Setup > Install Sound Effects` を実行してください。
-- 全体の音量は `Basis/Assets/DNPDemo/Data/SeCatalog.asset` のマスター音量で変えます。
+- mp3 を置いて Unity を開いたら、メニュー `NextGen Workshop > Setup > Install Sound Effects` を実行してください。
+- 全体の音量は `Basis/Assets/NextGenWorkshop/Data/SeCatalog.asset` のマスター音量で変えます。
 - ビルドの前に9件そろっていることを確認してください。足りない SE は APK に入らず、その場面では無音になります。
-- シェーダーのマテリアルを既定値に戻すときは、メニュー `DNP Demo > Setup > Reset Effect Materials` を実行してください。手で調整した値は上書きされます。
+- シェーダーのマテリアルを既定値に戻すときは、メニュー `NextGen Workshop > Setup > Reset Effect Materials` を実行してください。手で調整した値は上書きされます。
 
 ## リリース APK のビルド
 
-展示で使う APK は、メニュー `DNP Demo > Build > Release APK` でビルドします。セットアップ（`DNP Demo > Setup > Run All`）の適用、Development Build の解除、出力先の決定までを一度に行います。
+展示で使う APK は、メニュー `NextGen Workshop > Build > Release APK` でビルドします。セットアップ（`NextGen Workshop > Setup > Run All`）の適用、Development Build の解除、出力先の決定までを一度に行います。
 
-- 出力先: `Builds/Release/DNPDemo_<日時>-<コミット>.apk`（例: `DNPDemo_20261125-1830-0861ec3.apk`）
+- 出力先: `Builds/Release/NextGenWorkshop_<日時>-<コミット>.apk`（例: `NextGenWorkshop_20261125-1830-0861ec3.apk`）
 - コミットしていない変更があると確認のダイアログが出ます。どのコードからビルドしたかを APK の名前で追えるよう、コミットしてからビルドしてください。
 - ビルドが終わると、続けて USB でつないでいる Quest すべてにインストールします（次の節のインストールスクリプトを実行します）。進捗は Console に出て、終わると結果がダイアログで表示されます。Quest をつないでいなければ、インストールは行いません。
 
 Unity を開かずにバッチモードでもビルドできます（Unity を閉じてから実行します）。バッチモードではビルドだけ行います。
 
 ```powershell
-& "<Unity.exe のパス>" -batchmode -quit -projectPath Basis -buildTarget Android -executeMethod DNPDemo.Editor.DemoReleaseBuild.BuildFromCommandLine -logFile Logs/release-build.log
+& "<Unity.exe のパス>" -batchmode -quit -projectPath Basis -buildTarget Android -executeMethod NextGenWorkshop.Editor.DemoReleaseBuild.BuildFromCommandLine -logFile Logs/release-build.log
 ```
 
 ### 署名
@@ -78,7 +78,7 @@ Android は、入っているアプリと署名が同じ APK しか上書きイ�
 - versionName は、リリース APK ではファイル名と同じ `<日時>-<コミット>` になります。Quest に入っているビルドは、次のコマンドで確認できます。
 
   ```powershell
-  adb shell dumpsys package com.dnputv.vrdemo | Select-String "versionName"
+  adb shell dumpsys package com.utvirtual.nextgenworkshop | Select-String "versionName"
   ```
 
 ## Quest へのインストール
@@ -126,14 +126,14 @@ Android は、入っているアプリと署名が同じ APK しか上書きイ�
 ## ディレクトリ構成
 
 ```
-DNP_UTv_VRDemo/
+NextGenWorkshop/
 ├─ Basis/                  Unity プロジェクト（Unity Hub で開く）
-│  └─ Assets/DNPDemo/      本デモのコードとアセット一式
+│  └─ Assets/NextGenWorkshop/      本デモのコードとアセット一式
 ├─ Basis Server/           Basis 標準の専用サーバー（リモート接続に対応するときに使う）
 └─ docs/                   開発プランと改造記録
 ```
 
-本デモ独自のコードとアセットは、すべて `Basis/Assets/DNPDemo/` 以下に置きます。
+本デモ独自のコードとアセットは、すべて `Basis/Assets/NextGenWorkshop/` 以下に置きます。
 
 ## ドキュメント
 
@@ -146,14 +146,14 @@ DNP_UTv_VRDemo/
 
 このリポジトリは [BasisVR/basis](https://github.com/BasisVR/basis) の `long-term-support-20260916` ブランチをベースにしています。本家の更新は git remote `upstream` から取り込みます。
 
-`Basis/Assets/DNPDemo/` 以外のファイル（Basis 本体）を変更したときは、upstream を merge するときに競合を確認できるよう、[docs/BASIS_PATCHES.md](docs/BASIS_PATCHES.md) に記録してください。
+`Basis/Assets/NextGenWorkshop/` 以外のファイル（Basis 本体）を変更したときは、upstream を merge するときに競合を確認できるよう、[docs/BASIS_PATCHES.md](docs/BASIS_PATCHES.md) に記録してください。
 
 本プロジェクトは Basis Project の公式プロジェクトではなく、Basis Project による承認も受けていません。
 
 ## ライセンス
 
 - Basis 由来の部分: MIT License（[LICENSE](LICENSE)）
-- 本デモ独自の部分（`Basis/Assets/DNPDemo/` 以下のコードとアセット）: © 2026 UT-Virtual. All rights reserved. 無断での複製・改変・再配布を禁じます。
+- 本デモ独自の部分（`Basis/Assets/NextGenWorkshop/` 以下のコードとアセット）: © 2026 UT-Virtual. All rights reserved. 無断での複製・改変・再配布を禁じます。
 - サードパーティのソフトウェア: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 "Basis"、"BasisVR"、"Basis Framework" の名称と Basis のロゴは Basis Project の商標です。使用については [TRADEMARK.md](TRADEMARK.md) に従ってください。

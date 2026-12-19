@@ -1,4 +1,4 @@
-# DNP×UTv VRデモ 開発プラン
+# 次世代コミュニケーションワークショップ 開発プラン
 
 対象シナリオ：『発掘現場の記憶と、空間で描く復元録』ver.4.0（[SCENARIO.md](SCENARIO.md)）
 実装範囲：全編（Opening 〜 結び、「WORKSHOP COMPLETE」表示まで）
@@ -15,23 +15,23 @@
 | マルチプレイ | LAN・最大2人。**プレイヤーA の Quest が Basis のホストモード（サーバーをプロセス内で起動）**、プレイヤーB がその IP に接続。ポート 4296 |
 | 会場ネットワーク | Quest 2台が端末同士で通信できるルーターを用意する（AP アイソレーションは無効にする） |
 | 体験形態 | 基本は立ったまま体験する。必要になったら Basis 標準の左スティック移動を有効にする |
-| ワールド | `Assets/DNPDemo/Scenes/DNPDemo_Main.unity` をビルドの先頭シーンにして直接起動する。シーンは機能ごとのプレハブ（DemoSystems、Lighting、環境、像、比較台、学者）を並べた構成にし、普段の作業はプレハブを編集する。シーンとプレハブは Unity 上で直接編集し、それを正とする（[CONTRIBUTING.md](../CONTRIBUTING.md)） |
+| ワールド | `Assets/NextGenWorkshop/Scenes/NextGenWorkshop_Main.unity` をビルドの先頭シーンにして直接起動する。シーンは機能ごとのプレハブ（DemoSystems、Lighting、環境、像、比較台、学者）を並べた構成にし、普段の作業はプレハブを編集する。シーンとプレハブは Unity 上で直接編集し、それを正とする（[CONTRIBUTING.md](../CONTRIBUTING.md)） |
 | プレイヤー間の会話 | 2人は同じ会場で声が届く距離にいるので、ボイスチャットは使わない（マイクはミュートのまま） |
 | 生成AI | 生成・修正の結果は事前に用意したバージョン（モデルとポーズ）で表現する。決まった操作を判定したら、遷移演出とともに次のバージョンへ切り替える |
 | 音声指示 | 疑似認識。音声入力モードのペンでトリガーを押している間だけマイクを取り込み、音量で発話を確認する。離したら台本の文を認識結果として表示する（§2.4）。音声は相手に送らない |
-| 独自コード | `Assets/DNPDemo/` 以下に置く（asmdef：`DNPDemo.Runtime` / `DNPDemo.Editor`） |
+| 独自コード | `Assets/NextGenWorkshop/` 以下に置く（asmdef：`NextGenWorkshop.Runtime` / `NextGenWorkshop.Editor`） |
 | ワールド UI | ワールド空間の uGUI には `BasisGraphicUIRayCaster` を付け、配下のオブジェクトをすべて `UI` レイヤーに置く。Basis は、レーザーが当たったコライダーが `UI` / `OverlayUI` レイヤーにあるときだけ、レーザーとカーソルを描画してボタン操作を通す |
 | Basis 本体の改造 | 必要最小限にとどめ、変更箇所はすべて [BASIS_PATCHES.md](BASIS_PATCHES.md) に記録する（upstream をマージするときの衝突対策） |
 
 ### リポジトリ構成
 
 ```
-DNP_UTv_VRDemo/            ← Basis フォークのルート
+NextGenWorkshop/            ← Basis フォークのルート
 ├─ Basis/                  ← Unity プロジェクト（これを Unity Hub で開く）
-│  └─ Assets/DNPDemo/      ← 本デモの全アセット・コード
-│     ├─ Scenes/           DNPDemo_Main.unity
+│  └─ Assets/NextGenWorkshop/      ← 本デモの全アセット・コード
+│     ├─ Scenes/           NextGenWorkshop_Main.unity
 │     ├─ Scripts/Runtime/  シナリオ・インタラクション・同期
-│     ├─ Scripts/Editor/   セットアップ・ビルド補助（メニュー「DNP Demo」）
+│     ├─ Scripts/Editor/   セットアップ・ビルド補助（メニュー「NextGen Workshop」）
 │     ├─ Art/              機能ごと（ExhibitionRoom, Venus, Scholars など）に Models, Materials, Textures
 │     ├─ Audio/            Voice（台詞）, SE, BGM
 │     ├─ Prefabs/ UI/ Data/（シナリオ定義・バージョン定義の ScriptableObject）
@@ -58,7 +58,7 @@ Basis の通信層（LiteNetLib / UDP）は、もともとインターネット�
 
 ### 2.1 起動〜接続
 
-1. APK を起動すると `DNPDemo_Main` がワールドとして読み込まれる（Basis の起動処理はシーンに依存しない）。
+1. APK を起動すると `NextGenWorkshop_Main` がワールドとして読み込まれる（Basis の起動処理はシーンに依存しない）。
 2. **ロビーパネル**（ワールド空間の uGUI。`BasisGraphicUIRayCaster` で Basis のレーザーから操作する）に「プレイヤーA（ホスト）」「プレイヤーB（参加）」の2つのボタンを出す。
    - A を選ぶと、`DemoSessionService` が人数上限2・デモ用パスワードで `BasisConnectionService.ConnectAsync(entry, name, isHostMode: true)` を呼ぶ。接続できたら UDP ビーコン（`LanHostBeacon`）を1秒ごとにブロードキャストし、パネルに自分の LAN の IP を表示する。
    - B を選ぶと、`LanHostScanner` がビーコンを待ち受ける。ホストが1台だけ見つかれば自動で接続し、複数なら一覧から選ばせる。受信している間は Android の `MulticastLock` を取得する。
@@ -109,7 +109,7 @@ ScenarioStage  … シーン側のインターフェース（効果音、バナ�
 - 音声クリップが未設定の台詞は、文字数から求めた時間（`LineTiming`）だけ字幕を出す。学者の字幕は頭上（`SubtitleAnchor`）、ナレーターの字幕は視界の下に追従して出す。
 - **運営用デバッグ操作**：左右のスティックを同時に2秒押し込むと、運営パネルが目の前に開く。次へ、戻る、任意のステップへの移動（◀ ▶ で選んで「移動」）、ロビーへ戻す（次の体験者へ）、中断したステップからの再開（再開候補があるときだけ表示）ができる。どちらの端末からでも操作でき、権限のない端末の操作は権限側へ送られる。エディタとデスクトップでは F9 でパネルの開閉、F10 で戻る、F11 で次へ。パネルには音声指示のしきい値の調整（§2.4）もある。運営の手順は [README.md](../README.md) の「運営の操作」にまとめている。
 - **次の体験者への交代**：結びは運営の操作で待機する。運営が「ロビーへ戻す」を押すとステップ0 に戻り、舞台はステップ番号から初期状態になる。ステップ番号で決まらないものは、`VisitorReset`（`Scripts/Runtime/Players/`、DemoSystems の `Scenario`）が、ロビーのステップに入るたびに各端末で戻す。自分のプレイヤーをロールの開始位置へ移動し（`DemoSpawnService.ReturnToRoleSpawn`）、自分のロールのペンを手から離して開始位置へ戻し、モードと半径を初期値にする（`SpatialPenController.ResetForNextVisitor`）。ペンは戻す端末が姿勢の同期の所有権を取るので、相手の端末でも元の位置に戻る。
-- シナリオ一式は DemoSystems プレハブの `Scenario` に置く。メニュー「DNP Demo/Setup/Install Scenario Into DemoSystems Prefab」で組み込む（データと UI プレハブがなければ先に生成する）。インストーラーは足りない部分（ツール、効果音の `SePlayer`、`VisitorReset`、運営パネルの欄）だけを追加するので、組み込むコンポーネントが増えたら再実行する。それ以外はプレハブ・データを直接編集する。
+- シナリオ一式は DemoSystems プレハブの `Scenario` に置く。メニュー「NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab」で組み込む（データと UI プレハブがなければ先に生成する）。インストーラーは足りない部分（ツール、効果音の `SePlayer`、`VisitorReset`、運営パネルの欄）だけを追加するので、組み込むコンポーネントが増えたら再実行する。それ以外はプレハブ・データを直接編集する。
 - キューが使う話者とキーがシーンにそろっていることは、Editor テスト（`ScenarioSceneBindingTests`）で検証する。
 
 ### 2.3 空間ペン
@@ -118,7 +118,7 @@ ScenarioStage  … シーン側のインターフェース（効果音、バナ�
 
 コードは `Scripts/Runtime/Pen/`。ペンは `Prefabs/Pen/SpatialPen.prefab`（ペンのモデルのバリアント。ピックアップ、同期、掴むためのコライダーを持つ）で、`DemoSystems/Pen` にプレイヤーA・B 用の2本（`Pen_PlayerA` / `Pen_PlayerB`）を置いている。ペンの開始位置は、DemoSystems 内の `Pen_PlayerA` / `Pen_PlayerB` の位置で決まる。
 
-ペン単体の動作確認には `Art/Pen/PenTestScene.unity` を使う。ネットワークへの接続もロールも不要で、再生すると `PenTestHarness`（`Scripts/Runtime/Pen/Testing/`）がシーン内のペンを `SpatialPenController` に渡す。掴む・離す、ホバー時のハイライト、トリガー、半径とペンの長さ、モードの切り替え（メニューとボタン）を確認できる。範囲選択も試せる：`SelectionTestHarness`（`Scripts/Runtime/Interaction/Selection/Testing/`）が、範囲選択モードでトリガーを押すたびに選択範囲を記録して表示し、離すと `SelectionTarget`（白い球と同じ大きさの球ゾーン）に対して判定して、結果をコンソールに出す。線画も試せる：`StrokeTestHarness`（`Scripts/Runtime/Interaction/Stroke/Testing/`）が、線画モードで描いた線を表示し、ペン尻の消しゴムで消せるようにする。離すたびに、ガイドなら `StrokeStart` から `StrokeEnd` まで届いたか、線画なら外接サイズを判定して、結果をコンソールと `StrokeTestPanel` に出す。ガイドと線画は、このパネルのボタン（VR ではレーザー、デスクトップではマウスで押す）で再生中に切り替えられる。切り替えると線はすべて消え、始点・終点の球はガイドのときだけ表示する。部位の操作も試せる：`ManipulateTestHarness`（`Scripts/Runtime/Interaction/Manipulate/Testing/`）が、物体移動モードのペンで右の箱（平行移動）と左の棒（支点まわりの回転）を掴めるようにし、目標の姿勢をゴーストで示す。離すたびに判定して結果をコンソールに出し、成功したら目標へスナップして、1.5 秒後に元の位置へ戻す。音声指示も試せる：`VoiceTestHarness`（`Scripts/Runtime/Interaction/Voice/Testing/`）が、音声入力モードでトリガーを押している間マイクを取り込み、左手前のテキスト（`VoiceTestStatus`）に音量としきい値を出す。有音が必要な長さに達した時点で認識結果を出し、離すと結果をコンソールに出す。端末間の同期とロールごとの表示は対象外で、`DNPDemo_Main` を2台で接続して確認する。
+ペン単体の動作確認には `Art/Pen/PenTestScene.unity` を使う。ネットワークへの接続もロールも不要で、再生すると `PenTestHarness`（`Scripts/Runtime/Pen/Testing/`）がシーン内のペンを `SpatialPenController` に渡す。掴む・離す、ホバー時のハイライト、トリガー、半径とペンの長さ、モードの切り替え（メニューとボタン）を確認できる。範囲選択も試せる：`SelectionTestHarness`（`Scripts/Runtime/Interaction/Selection/Testing/`）が、範囲選択モードでトリガーを押すたびに選択範囲を記録して表示し、離すと `SelectionTarget`（白い球と同じ大きさの球ゾーン）に対して判定して、結果をコンソールに出す。線画も試せる：`StrokeTestHarness`（`Scripts/Runtime/Interaction/Stroke/Testing/`）が、線画モードで描いた線を表示し、ペン尻の消しゴムで消せるようにする。離すたびに、ガイドなら `StrokeStart` から `StrokeEnd` まで届いたか、線画なら外接サイズを判定して、結果をコンソールと `StrokeTestPanel` に出す。ガイドと線画は、このパネルのボタン（VR ではレーザー、デスクトップではマウスで押す）で再生中に切り替えられる。切り替えると線はすべて消え、始点・終点の球はガイドのときだけ表示する。部位の操作も試せる：`ManipulateTestHarness`（`Scripts/Runtime/Interaction/Manipulate/Testing/`）が、物体移動モードのペンで右の箱（平行移動）と左の棒（支点まわりの回転）を掴めるようにし、目標の姿勢をゴーストで示す。離すたびに判定して結果をコンソールに出し、成功したら目標へスナップして、1.5 秒後に元の位置へ戻す。音声指示も試せる：`VoiceTestHarness`（`Scripts/Runtime/Interaction/Voice/Testing/`）が、音声入力モードでトリガーを押している間マイクを取り込み、左手前のテキスト（`VoiceTestStatus`）に音量としきい値を出す。有音が必要な長さに達した時点で認識結果を出し、離すと結果をコンソールに出す。端末間の同期とロールごとの表示は対象外で、`NextGenWorkshop_Main` を2台で接続して確認する。
 
 | 要素 | 仕様 |
 |---|---|
@@ -152,7 +152,7 @@ ScenarioStage  … シーン側のインターフェース（効果音、バナ�
 - 範囲選択の実装（`Scripts/Runtime/Interaction/Selection/`）
   - `SelectionPart` は対象ゾーンをキーの列（`TargetZoneKeys`）、はみ出しの許容率（`RequiredInsideRatio`）、被覆率（`RequiredCoverage`）で持つ。被覆率は `SelectionCoverage` が、ゾーンの外接ボックスに約 1000 点の格子を張り、ゾーン内の点のうち選択球に入る割合として求める。`DetectionZoneGroup` は1つのゾーンとして扱い、含まれるゾーン全体に対する被覆率を見る。キーで指すオブジェクトには `DetectionZoneGroup` か `DetectionZone` を付け、`ScenarioObjectBinding` でキーを登録する。キーの割り当て漏れは `ScenarioSceneBindingTests` が、キーの空や重複は `ScenarioData.Validate` が検出する。キーが1つでも解決できないパートは、判定が常に失敗する（運営スキップで進める）。
   - `SelectionSampler` は、前のサンプルから「半径 × 0.5」以上動いたら（半径の変化も移動にカウントする）サンプルを追加し、1フレームで大きく動いたときは間を補間する。1回の選択は最大 512 サンプル。判定は `SelectionJudge`、送信形式は `SelectionMessage`（1サンプル 8 バイト、最大約 4KB）。
-  - 表示は `SelectionVolumeView` が、低ポリの球（320 ポリゴン）を `Graphics.RenderMeshInstanced` で1回の描画呼び出しにまとめて描画する。シェーダー `DNPDemo/SelectionVolume`（`Art/Interaction/Selection/`）はステンシルの最上位ビットで各ピクセルを1回だけ描画するので、球の重なりが濃くならない。色は半透明で、全体がゆっくり明滅し、各球の縁を視線の向きに応じて明るく光らせる（フレネル）。
+  - 表示は `SelectionVolumeView` が、低ポリの球（320 ポリゴン）を `Graphics.RenderMeshInstanced` で1回の描画呼び出しにまとめて描画する。シェーダー `NextGenWorkshop/SelectionVolume`（`Art/Interaction/Selection/`）はステンシルの最上位ビットで各ピクセルを1回だけ描画するので、球の重なりが濃くならない。色は半透明で、全体がゆっくり明滅し、各球の縁を視線の向きに応じて明るく光らせる（フレネル）。
   - 押している途中でメニューからモードを変えると、その選択は判定せずに破棄する。
   - 確定した選択範囲は、次のパート（音声指示など）の間も表示し、ステップが進むと消す。次のパートの途中で再接続した端末には、確定済みの選択範囲は表示されない（`InteractionRunner` が現在のパート宛ての途中経過だけを配信するため）。
 - 線画の実装（`Scripts/Runtime/Interaction/Stroke/`）
@@ -195,7 +195,7 @@ ScenarioStage  … シーン側のインターフェース（効果音、バナ�
   - プレビューの像はキャンバスの奥（9cm）に置き、パネルの中に像が見える描画方法にする。描画順は `HistoryRenderQueues` にまとめている。
     - 背景（`HistoryPanelBackground.mat`、`UI/Default`、キュー 2450）は深度を書き込まずに描画する。
     - 像は、プレビュー用に複製したマテリアル（キュー 2460）で背景の後に描画するので、背景色が載らない。
-    - パネルと同じ形のクワッド（`Depth`、`DNPDemo/HistoryPanelDepth` シェーダー、キュー 2470）が深度だけを書き込み、後から描画されるスカイボックスや半透明物がパネルの裏から透けないようにする。
+    - パネルと同じ形のクワッド（`Depth`、`NextGenWorkshop/HistoryPanelDepth` シェーダー、キュー 2470）が深度だけを書き込み、後から描画されるスカイボックスや半透明物がパネルの裏から透けないようにする。
     - ラベルとボタンは通常の UI マテリアルで描画するので、像の上に重なり、手やペンには隠れる。
     - Basis のメニューの UI マテリアル（`BasisUI_main`）や背景のシェーダーは常に最前面に描画するため使わない。背景は近い暗色で代用している。
     - 既知の問題として、エディタのプレハブ編集画面（Prefab Mode）では、`Depth` のクワッドが有効な間、キャンバス全体が表示されない。ゲーム画面と通常のシーンビューでは正しく表示される。
@@ -231,7 +231,7 @@ InteractionRunner (BasisNetworkBehaviour、DemoSystems/Scenario/Interaction)
 
 - 各ツールは `InteractionPart` のサブクラスと `InteractionTool` のサブクラスを1組で実装し、`InteractionRunner` のツール一覧に登録する。
 - パートは、パラメータの検証（`Validate`）と、シーンに必要なキーの申告（`CollectRequirements`）を実装できる。`ScenarioData` の検証とキーの収集はこれを呼ぶ。
-- ツールは `ScenarioInstaller`（メニュー「DNP Demo/Setup/Install Scenario Into DemoSystems Prefab」）で DemoSystems に組み込む。インストーラーは足りないツールだけを追加するので、ツールを増やしたら再実行すればよい。
+- ツールは `ScenarioInstaller`（メニュー「NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab」）で DemoSystems に組み込む。インストーラーは足りないツールだけを追加するので、ツールを増やしたら再実行すればよい。
 - 全ステップの操作を本番のパートにしている。音声指示（ステップ3・7・13・15・21）はすべて `VoicePart`、履歴からの呼び出し（ステップ19）は `HistoryPart`、背景の適用（ステップ21）は `BackgroundPart`。シナリオの改訂で、ツールがまだない操作を試すときは、`DummyInteractionPart`（予定のパートのペンモードと手順文を持つ）と `DummyInteractionTool`（担当者が「完了」ボタンを規定回数押すと完了。エディタとデスクトップでは F8）で代用できる。
   - ステップ6：林檎（`Apple`）を範囲選択し、`Goal_AppleUnderHand` へ平行移動する。林檎は Ver 1.0 の左の手のひらにあり、ステップ4 の先頭のキューで表示する。ステップが進むと舞台が林檎を元の位置に戻すので、ステップ7 の先頭の `MatchPoseCue` が手の下に再配置する。
   - ステップ7：左手〜前腕（`Zone_LeftForearm`。Ver 1.0・1.1 の前腕から手を覆うカプセル）を範囲選択し、音声指示する。
@@ -254,7 +254,7 @@ InteractionRunner (BasisNetworkBehaviour、DemoSystems/Scenario/Interaction)
 | `VenusStatue` | バージョンを1つずつ表示する像。本体の像（`Statue_Original/StatueAnchor/Venus`、キー `Statue`）と比較台の像（`ComparisonTable/ModelAnchor`、キー `ComparisonStatue`）の2体がある。起動時にカタログの全バージョンのモデルを子として生成して非表示にしておき、バージョンの切り替えでは表示するモデルを切り替えるだけにする（デモ中に生成しない）。初期状態で表示するバージョン（`Baseline`）を持ち、本体は腕なし、比較台は空。舞台を初期状態に戻すと（`IStageResettable`）このバージョンに戻る。切り替えると `VersionChanged` で、前後のバージョンと演出するかどうか（キューの再生なら演出あり、ジャンプや途中参加での即時適用なら演出なし）を通知する。再生していない間は、シーンビューに `EditorPreview` のバージョンをギズモで描画するので、ゾーンや目標の配置に使える |
 | `VenusVersion`（ScriptableObject） | バージョンごとに、Id（`armless`、`v1.0` など。変えない）、表示名（「Ver 1.0」など）、全身モデル（プレハブ）への参照を持つ。胴体の位置・スケール・原点は全バージョンでそろえる。履歴パネルの一覧用に、派生元のバージョン（`Parent`。カタログでこのバージョンより前にあること）、新しいブランチかどうか（`StartsBranch`）、サムネイル（`Thumbnail`）も持つ |
 | ブランチ | 腕なし → Ver 1.0、Ver 1.0 から分かれる学者Bの案 Ver 1.1 → Ver 1.2、Ver 1.1 から分かれる Ver 2.0 → Ver 3.0 → Ver 3.1（Ver 1.2 は採用されず、Ver 2.0 は Ver 1.1 から作り直す） |
-| サムネイル | メニュー「DNP Demo/Create/Venus Thumbnails」が、全バージョンのモデルを同じ縮尺で、正面から像の左腕の側（+X。正面から見て右）へ 50° 回り込んで少し見下ろす向きに撮影し、`Art/Venus/Thumbnails/` に 256px の PNG（背景は透明）で保存して各バージョンに設定する。モデルを差し替えたら再実行する |
+| サムネイル | メニュー「NextGen Workshop/Create/Venus Thumbnails」が、全バージョンのモデルを同じ縮尺で、正面から像の左腕の側（+X。正面から見て右）へ 50° 回り込んで少し見下ろす向きに撮影し、`Art/Venus/Thumbnails/` に 256px の PNG（背景は透明）で保存して各バージョンに設定する。モデルを差し替えたら再実行する |
 | `VenusVersionCatalog`（ScriptableObject） | バージョンを到達する順に並べた一覧（`Data/Venus/VenusVersions.asset`）。像が起動時に生成する範囲を決める |
 | バージョンの一覧 | 腕なし → Ver 1.0 → Ver 1.1 → Ver 1.2 → Ver 2.0 → Ver 3.0 → Ver 3.1（§3） |
 | `StatueVersionCue` | 永続キュー。キーで指した像にバージョンを表示する（空なら何も表示しない）。操作で到達するバージョンは、操作が完了した次のステップの先頭に置く（ステップ0：腕なし、4：Ver 1.0、8：Ver 1.1、10：Ver 1.2、12：Ver 2.0、16：Ver 3.0、18：Ver 3.1。比較台はステップ19の先頭で台を表示し、ステップ20の先頭で Ver 1.0 を表示する）。バージョンはステップ番号から決まるので、同期は不要 |
@@ -263,7 +263,7 @@ InteractionRunner (BasisNetworkBehaviour、DemoSystems/Scenario/Interaction)
 | 本番モデル | 全バージョンの `VenusVersion.Model` は `Art/Venus/Models/` のプレハブを参照する。各プレハブは足元を原点に置き、高さを 1.91 m にそろえる。右腕を追加する前のバージョンは、Blender の元データと同じく右腕を非表示にする。Ver 3.0 と Ver 3.1 は共通のメッシュ構成を使い、FBX の軸と縮尺をそろえて同じ `Geometry` 変換で配置する。 |
 | 操作用モデル | 本体の像は `VenusVersion` に操作用モデルが設定されていればそのモデルを表示する。Ver 1.0 は林檎を分離したモデルを使い、ステップ4〜7では `Targets/Apple` が左手に乗り、操作で動く。履歴と比較台は林檎つきの全身モデルを表示する。 |
 | 小物の素材 | Ver 1.0 の操作用 FBX と編集元の `Source~/Venus_Ver1_0_Interaction.blend` は手と林檎のメッシュを持つ。単体の林檎はこの FBX を参照する。ステップ14〜15の単体の手鏡は Ver 3.0 の `Venus_HandMirror` メッシュとマテリアルを使い、手鏡を持つモデルに切り替わる時点で非表示になる。 |
-| 仮モデル | メニュー「DNP Demo/Create/Venus Versions」で、仮モデル、`VenusVersion`、カタログのうち足りないものを生成する。仮モデルの定義を更新するときは `VenusAssetBuilder.RebuildPlaceholderModel` で同じパスに再生成する。 |
+| 仮モデル | メニュー「NextGen Workshop/Create/Venus Versions」で、仮モデル、`VenusVersion`、カタログのうち足りないものを生成する。仮モデルの定義を更新するときは `VenusAssetBuilder.RebuildPlaceholderModel` で同じパスに再生成する。 |
 | 操作対象のオブジェクト | 部位ゾーン、目標マーカー、支点、林檎と手鏡の単体、腕と手のプロキシ、ガイドのカーブは `Statue_Original/StatueAnchor/Targets` に置き、バージョンのモデルとは分ける |
 | `MatchPoseCue` | 永続キュー。キーで指したオブジェクトを、別のキーのマーカーの位置と向きに置く。ペンで動かした結果を、次のステップ以降に表示するのに使う（ステップ7 の先頭で林檎を手の下へ、ステップ15 の先頭で手鏡を右手の位置へ） |
 | `PlaceAtSketchCue` | 永続キュー。指定したステップ（`SketchStepId`）の線画の外接ボックスの中心に、キーで指したオブジェクトを表示する。向きは置き場所のマーカーに合わせ、位置はマーカーから `MaxOffset` 以内に収める。線画は各端末の `StrokeTool.LastResult` から取得する（§2.4）。線画を見ていた端末はどれも同じ線を持つので位置がそろう。線画がない場合（運営のジャンプやスキップ、線画のパートが終わった後の途中参加）はマーカーの位置に出す。再生時は `ScaleInEffect`（子の見た目だけを拡大し、ステップが変わると `IStageResettable` で元の大きさに戻す）で出現させる。ステップ14 の先頭で、手鏡をステップ13 の線画の位置に出すのに使う |
@@ -305,11 +305,11 @@ InteractionRunner (BasisNetworkBehaviour、DemoSystems/Scenario/Interaction)
 
 環境光（Ambient）のソースは、展示室が Trilight（グラデーション）、神殿が Skybox。URP はどのソースでも `RenderSettings.ambientProbe`（球面調和関数、SH）で照らす。Skybox は、パノラマからベイクした SH に Intensity を掛けたものを `AmbientMode.Custom` で使う（Unity の Skybox モードは実行時に再生成する必要があるため使わない）。遷移中は画面に出ている SH から目標の SH へ Custom モードで補間するので、グラデーションと空のように異なるソースの間でもなめらかに変わる。Trilight の目標の SH は、色を一瞬適用して Unity の変換結果を取得し、遷移の終わりに Trilight モードへ戻しても見た目が変わらないようにする。Intensity は Unity と同じく Skybox にだけ効く。
 
-プリセットは「展示室」と「神殿（エーゲ海の青空と自然光）」の2つ。プリセットは表示名（`DisplayName`）を持ち、背景パネル（§2.4）のカードに使う。神殿のパノラマは JPEG（LDR）で、太陽の明るさを持たないため、背景と反射にだけ使う。像の陰影はディレクショナルライトと Ambient で作る。ディレクショナルライトは、パノラマ上の太陽の位置（u, v）から向きを決める。Skybox は u を方位 `360·(u−0.5) − 回転` 度（+Z から +X 方向）に、v を高度 `180·(v−0.5)` 度に置くので、ライトの Euler は（高度, 方位 − 180, 0）になる。Android の URP アセットはソフトシャドウに対応しないため、神殿の影は Hard にする。Unity は Skybox マテリアルのすべてのパスを描画するので、空のシェーダー（`EnvironmentCrossfadePanorama.shader`）は1パスだけにし、遷移のスナップショットは別のシェーダー（`Hidden/DNPDemo/Environment Panorama Snapshot`）でキャプチャする。パノラマの読み取りは両者で `EnvironmentPanorama.cginc` を共有する。DNPDemo_Main の SceneCamera は背景（Clear Flags）を Skybox にし、`EnvironmentController` が差し替える空がそのまま映るようにする。スナップショット用のシェーダーは名前で探さず、Lighting Prefab の `EnvironmentController` に参照を持たせる。
+プリセットは「展示室」と「神殿（エーゲ海の青空と自然光）」の2つ。プリセットは表示名（`DisplayName`）を持ち、背景パネル（§2.4）のカードに使う。神殿のパノラマは JPEG（LDR）で、太陽の明るさを持たないため、背景と反射にだけ使う。像の陰影はディレクショナルライトと Ambient で作る。ディレクショナルライトは、パノラマ上の太陽の位置（u, v）から向きを決める。Skybox は u を方位 `360·(u−0.5) − 回転` 度（+Z から +X 方向）に、v を高度 `180·(v−0.5)` 度に置くので、ライトの Euler は（高度, 方位 − 180, 0）になる。Android の URP アセットはソフトシャドウに対応しないため、神殿の影は Hard にする。Unity は Skybox マテリアルのすべてのパスを描画するので、空のシェーダー（`EnvironmentCrossfadePanorama.shader`）は1パスだけにし、遷移のスナップショットは別のシェーダー（`Hidden/NextGenWorkshop/Environment Panorama Snapshot`）でキャプチャする。パノラマの読み取りは両者で `EnvironmentPanorama.cginc` を共有する。NextGenWorkshop_Main の SceneCamera は背景（Clear Flags）を Skybox にし、`EnvironmentController` が差し替える空がそのまま映るようにする。スナップショット用のシェーダーは名前で探さず、Lighting Prefab の `EnvironmentController` に参照を持たせる。
 
 パノラマは視線の向きだけで読むと無限遠に貼られ、床がプレイヤーの目の高さや移動と無関係な角度に見える。そのためプリセットの地面投影（`GroundProjectionSettings`：有効、床上の原点、撮影時のカメラの高さ、半径、目の範囲）で、パノラマの床をプレイヤーが立つ床に置く。空のシェーダーは、目から出た視線を床の平面（原点の高さ）と、撮影カメラを中心とする半径の球で切り、先に当たった点を撮影カメラから見た向きでパノラマを読む。床と球は円で交わるので継ぎ目は出ない。撮影カメラの位置から見れば投影なしと同じ見た目で、それ以外の位置では床が床に留まって見える。目の位置はステレオの各目のカメラ位置を頂点シェーダーで読む。水平線より下に写った柱や壁の根元も床の平面に貼られるため、撮影位置から離れるほど近くの立体物が床へ流れて見える。そのため原点は体験者の立ち位置の近くに、半径は近くの柱の距離に合わせる。神殿は、撮影の高さを立った目の高さとして 1.6m とし、パノラマ正面（+Z）の水平線から 36° 下に写るモザイクの中心（1.6 / tan 36° ≈ 2.2m 先）が像の足元に来るよう、原点を (0, 0, −2.2) にしている。プレイヤーの開始位置（z = −1.6〜−2.2）はこの撮影位置の近くになる。柱の根元は水平線から 22〜28° 下（3〜4m 先）に写るので、半径は 4m にして柱が床との境で折れないようにしている。球の外から見ると神殿全体が泡のように見えるため、撮影位置からの水平距離が目の範囲（`EyeRange`、神殿は両プレイヤーの開始位置を含む 2.5m）を超えた目は、その高さのまま範囲の縁にいるものとして描画する。範囲の外では床が目と一緒に滑るが、空と遠景は普通のスカイボックスのように目についてきて、境目で見た目は飛ばない（撮影の高さはパノラマから決まらないため、実機で床の大きさが自然に見えるよう調整する値）。展示室は部屋の壁の陰になるので投影しない。スナップショットは投影なしのパノラマとしてベイクし、ブレンド割合の大きい側の地面投影を引き継いで描画する。静止した空から始まる遷移では正確で、遷移中の再指定では薄い側の床が少しずれる。
 
-`DNP Demo/Setup/Build Environment Presets` は、展示室の仮パノラマとプリセットを生成し、神殿パノラマのインポート設定（2D、sRGB、Mipmap、Wrap U=Repeat / V=Clamp、2の累乗に縮小しない、Android は最大 4096・ASTC 6x6）を適用し、反射のキューブマップをベイクし、Lighting / Env_ExhibitionRoom Prefab に `Environment` / `ExhibitionRoom` のバインディングを設定する。Env_ExhibitionRoom には `EnvironmentFadeGroup` を付け、部屋のすべての Renderer と、各マテリアルから作った透明マテリアルを登録する（URP Lit 以外のマテリアルはエラーにする）。FBX に埋め込まれたマテリアルは外部マテリアルと名前が重なることがあるため、透明マテリアルのファイル名にモデル名を付ける。反射と環境光だけを再ベイクするときは `DNP Demo/Setup/Bake Environment Lighting` を使う。パノラマを回転・露出を反映して 512×256 の緯度経度画像に縮小し（`Art/Environment/Reflections/`）、Cube（Glossy Reflection の畳み込み、面 128px）としてインポートする。同じ画像を SH に投影してプリセットに保存する。`SphericalHarmonicsL2.AddDirectionalLight` は独自の単位を持つため、一様な白い空の応答で割り、一様な放射輝度 L の空が L の環境光になるようにする（Unity の Skybox 環境光と一致することをテストで検証している）。インポーターの緯度経度レイアウトは空のシェーダーと同じく中央が +Z で、空と反射を同じ向きから描画して比較するテストで検証している。Env_Temple Prefab には影の床（半径 10m の円盤、`M_TempleFloor`、`DNPDemo/Environment Shadow Receiver`）を置き、ルートに `TempleFloor` のバインディングを設定する。この床は自分の色を持たず、メインライトの影の部分だけ、描画済みのパノラマの床に影の色を乗算する。影の色はパノラマ上の柱の影と日なたの明るさの比（リニア）から決め、ライトの影の強さ（0.85）で薄まった後に合うようにしてある。床の上面は、フェードアウト中の展示室の床（y = 0）と Zファイティングしないよう 1mm 下げる。神殿のパノラマ（`Art/Environment/Environment_Temple_Panorama.jpg`）は生成せず、ないときはエラーにする。共有シーンは編集しない。
+`NextGen Workshop/Setup/Build Environment Presets` は、展示室の仮パノラマとプリセットを生成し、神殿パノラマのインポート設定（2D、sRGB、Mipmap、Wrap U=Repeat / V=Clamp、2の累乗に縮小しない、Android は最大 4096・ASTC 6x6）を適用し、反射のキューブマップをベイクし、Lighting / Env_ExhibitionRoom Prefab に `Environment` / `ExhibitionRoom` のバインディングを設定する。Env_ExhibitionRoom には `EnvironmentFadeGroup` を付け、部屋のすべての Renderer と、各マテリアルから作った透明マテリアルを登録する（URP Lit 以外のマテリアルはエラーにする）。FBX に埋め込まれたマテリアルは外部マテリアルと名前が重なることがあるため、透明マテリアルのファイル名にモデル名を付ける。反射と環境光だけを再ベイクするときは `NextGen Workshop/Setup/Bake Environment Lighting` を使う。パノラマを回転・露出を反映して 512×256 の緯度経度画像に縮小し（`Art/Environment/Reflections/`）、Cube（Glossy Reflection の畳み込み、面 128px）としてインポートする。同じ画像を SH に投影してプリセットに保存する。`SphericalHarmonicsL2.AddDirectionalLight` は独自の単位を持つため、一様な白い空の応答で割り、一様な放射輝度 L の空が L の環境光になるようにする（Unity の Skybox 環境光と一致することをテストで検証している）。インポーターの緯度経度レイアウトは空のシェーダーと同じく中央が +Z で、空と反射を同じ向きから描画して比較するテストで検証している。Env_Temple Prefab には影の床（半径 10m の円盤、`M_TempleFloor`、`NextGenWorkshop/Environment Shadow Receiver`）を置き、ルートに `TempleFloor` のバインディングを設定する。この床は自分の色を持たず、メインライトの影の部分だけ、描画済みのパノラマの床に影の色を乗算する。影の色はパノラマ上の柱の影と日なたの明るさの比（リニア）から決め、ライトの影の強さ（0.85）で薄まった後に合うようにしてある。床の上面は、フェードアウト中の展示室の床（y = 0）と Zファイティングしないよう 1mm 下げる。神殿のパノラマ（`Art/Environment/Environment_Temple_Panorama.jpg`）は生成せず、ないときはエラーにする。共有シーンは編集しない。
 
 影の品質はプリセットの `ShadowQualitySettings`（Override、メインライトのシャドウマップ解像度、影の距離、カスケード数）で上書きできる。URP では影の解像度を Light ごとには持たず（`Light.shadowResolution` は Built-In 用）、URP アセットの値で決まるため、プリセットのライト設定には解像度を持たせない。Basis は影品質の設定（Quest の既定は Very Low：256px・5m・1カスケード）を `SMModuleShadowQualityURP` で URP アセットに書き込むため、神殿だけ Override を有効にし（2048px・8m・1カスケード）、展示室は Basis の値のまま使う。`EnvironmentController` は他の離散値と同じく遷移の t ≥ 0.5 で（`ApplyInstant` と舞台リセットでは即座に）切り替え、Override が有効になる最初の1回にその時点の値を退避してから書き込み、Override のないプリセットへ切り替えたら退避した値に戻す。Override 中は `LateUpdate` で値を比較し、パフォーマンスモードや品質変更で Basis に書き換えられたら再上書きし、そのとき Basis が書き込んだ値を新たな復元先にする。品質レベルの切り替えで URP アセット自体が替わったときは、元のアセットへ値を戻してから新しいアセットを上書きする。URP アセットはプロジェクトのアセットで、エディタの Play 中の変更が .asset に残るため、`OnDisable` / `OnDestroy` では必ず元の値に戻す。
 
@@ -332,7 +332,7 @@ InteractionRunner (BasisNetworkBehaviour、DemoSystems/Scenario/Interaction)
   - `InteractionHintPresenter`（`Scripts/Runtime/Interaction/Hint/`、DemoSystems の `Scenario/Interaction/InteractionHint`）が、`InteractionRunner.CurrentSession` が変わるたびに計時をやり直す。時間は端末ごとに計測し、通信はしない。役割が変わってパートがやり直しになったときも再計測する。ヒントはパートが終わるか、ステップが進むと消える。
   - ゾーンは `HintZoneView` が、形（球、カプセル、ボックス）の半透明の黄色で点滅させて描画する（`Art/Interaction/Hint/HintZone.mat`）。毎フレームゾーンの今の姿勢で描画するので、動かしている林檎にもついていく。非表示のゾーンは描画しない。
   - 文は「ヒント：」を付けて、タスク HUD の最後の行（`TaskHudView._hintText`）に出す。ヒント文に新しい文字を使ったら、UI フォントの文字セットに加える（`UiFontTests` が検出する）。
-  - 既存の DemoSystems と TaskHud プレハブには、メニュー「DNP Demo/Setup/Install Scenario Into DemoSystems Prefab」を再実行すると、足りないヒントのコンポーネントと HUD の行が追加される。
+  - 既存の DemoSystems と TaskHud プレハブには、メニュー「NextGen Workshop/Setup/Install Scenario Into DemoSystems Prefab」を再実行すると、足りないヒントのコンポーネントと HUD の行が追加される。
 
 ### 2.8 学者 NPC・ナレーター
 
@@ -360,7 +360,7 @@ SeDucking  … 台詞の再生中は効果音の音量を 0.3 倍に下げる（
 
 DemoSystems への組み込み（§2.2 の Install Scenario Into DemoSystems Prefab）のほかに、次のメニューがある。
 
-| メニュー「DNP Demo/Setup/…」 | 役割 |
+| メニュー「NextGen Workshop/Setup/…」 | 役割 |
 |---|---|
 | Assign Voice Clips | 現在の音声セット（`Audio/Voice/` の番号付き wav）を、再生順にシナリオの `LineCue` へ割り当てる。台詞とファイルの数が合わないときは何も変えない |
 | Install Sound Effects | `SeCatalog` を作成・更新し、シナリオにバージョンの効果音の `SoundCue` を追加し、DemoSystems に `SePlayer` を組み込む。mp3 を置いたあとに再実行すると、空のクリップを埋める |

@@ -12,11 +12,11 @@
 <!-- 文言は変えずに、チェックだけを入れてください。pr-checklist ワークフローがこの範囲を検査します。 -->
 - [ ] コミットメッセージが Conventional Commits に従っている
 - [ ] `.meta` ファイルは Unity が生成したものだけをコミットしている
-- [ ] バイナリ（モデル、テクスチャ、音声、フォントなど）は `Basis/Assets/DNPDemo/` 以下に置き、Git LFS に入っている
+- [ ] バイナリ（モデル、テクスチャ、音声、フォントなど）は `Basis/Assets/NextGenWorkshop/` 以下に置き、Git LFS に入っている
 - [ ] Unity が自動で書き換えただけのファイル（Basis のフォント、QualitySettings など）を含めていない
-- [ ] `Basis/Assets/DNPDemo/` 以外のファイル（Basis 本体）を変更した場合は、`docs/BASIS_PATCHES.md` に記録した
+- [ ] `Basis/Assets/NextGenWorkshop/` 以外のファイル（Basis 本体）を変更した場合は、`docs/BASIS_PATCHES.md` に記録した
 - [ ] シーンファイルを編集した場合は、編集前にチームのチャットで連絡した
-- [ ] Editor テスト（DNPDemo.Tests.Editor）がすべて通る
+- [ ] Editor テスト（NextGenWorkshop.Tests.Editor）がすべて通る
 <!-- required-checks-end -->
 
 ## 動作確認

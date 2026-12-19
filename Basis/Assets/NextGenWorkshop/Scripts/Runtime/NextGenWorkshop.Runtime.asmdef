@@ -1,0 +1,25 @@
+{
+    "name": "NextGenWorkshop.Runtime",
+    "rootNamespace": "NextGenWorkshop",
+    "references": [
+        "Basis Framework",
+        "BasisCommon",
+        "BasisSDK",
+        "BasisDebug",
+        "BasisNetworkCore",
+        "LiteNetLib",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

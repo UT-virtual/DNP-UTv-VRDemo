@@ -47,7 +47,7 @@
     <assembly fullname="BouncyCastle.Cryptography" preserve="all" />
     <assembly fullname="Cilbox" preserve="all" />
     <assembly fullname="Crypto" preserve="all" />
-    <assembly fullname="DNPDemo.Runtime" preserve="all" />
+    <assembly fullname="NextGenWorkshop.Runtime" preserve="all" />
     <assembly fullname="Did" preserve="all" />
     <assembly fullname="GPUUtilities" preserve="all" />
     <assembly fullname="Generator.Equals" preserve="all" />

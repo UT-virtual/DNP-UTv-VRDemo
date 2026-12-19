@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3cd81d1d1b96fa48b6fb603b9bda47e, type: 3}
+  m_Name: Venus_Ver3_1
+  m_EditorClassIdentifier: NextGenWorkshop.Runtime::NextGenWorkshop.Venus.VenusVersion
+  _id: v3.1
+  _displayName: Ver 3.1
+  _model: {fileID: 6669115512093714437, guid: 0d6099c098c739d45950850ca32f90e8, type: 3}
+  _stageModel: {fileID: 0}
+  _parent: {fileID: 11400000, guid: 4940cd742af61164eaa5972faf79652e, type: 2}
+  _startsBranch: 0
+  _thumbnail: {fileID: 2800000, guid: d6ffc1d0631ead847b38dc2b566d94df, type: 3}

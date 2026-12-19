@@ -1,0 +1,25 @@
+{
+    "name": "NextGenWorkshop.Editor",
+    "rootNamespace": "NextGenWorkshop.Editor",
+    "references": [
+        "NextGenWorkshop.Runtime",
+        "BasisSDK",
+        "Basis Framework",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "uLipSync.Runtime",
+        "UniVRM.Editor",
+        "UniGLTF"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

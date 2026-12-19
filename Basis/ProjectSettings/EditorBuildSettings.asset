@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/DNPDemo/Scenes/DNPDemo_Main.unity
+    path: Assets/NextGenWorkshop/Scenes/NextGenWorkshop_Main.unity
     guid: a343568466d398a48a6326ff54bd6012
   - enabled: 0
     path: Packages/com.basis.framework/Scenes/initialization.unity

@@ -5,17 +5,17 @@
 .DESCRIPTION
   署名が違うアプリ（別の PC でビルドしたもの）が入っているときは、アンインストールしてから再インストールする。
   終了コード: 0 = すべて成功、1 = 失敗あり、2 = インストールできる Quest がない。
-  Unity のメニュー DNP Demo > Build > Release APK からも、ビルドの後に呼ばれる（DemoQuestInstaller）。
+  Unity のメニュー NextGen Workshop > Build > Release APK からも、ビルドの後に呼ばれる（DemoQuestInstaller）。
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File tools\install-quest.ps1 Builds\Release\DNPDemo_20261125-1830-0861ec3.apk
+  powershell -ExecutionPolicy Bypass -File tools\install-quest.ps1 Builds\Release\NextGenWorkshop_20261125-1830-0861ec3.apk
 #>
 param(
     [Parameter(Mandatory = $true)]
     [string]$ApkPath
 )
 
-$package = 'com.dnputv.vrdemo'
+$package = 'com.utvirtual.nextgenworkshop'
 $permission = 'android.permission.RECORD_AUDIO'
 
 if (-not (Get-Command adb -ErrorAction SilentlyContinue)) {
